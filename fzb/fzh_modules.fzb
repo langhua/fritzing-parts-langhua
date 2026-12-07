@@ -45,6 +45,16 @@
         <instance moduleIdRef="WCH-LinkE" path="C:/Users/huaru/Documents/Fritzing/parts/user/WCH-LinkE.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="仪器（逻辑分析仪）">
+        <views>
+            <iconView layer="icon">
+                <geometry z="-1" x="-1" y="-1"/>
+            </iconView>
+        </views>
+        </instance>
+        <instance moduleIdRef="nanoDLA" path="C:/Users/huaru/Documents/Fritzing/parts/user/nanoDLA.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="显示">
         <views>
             <iconView layer="icon">

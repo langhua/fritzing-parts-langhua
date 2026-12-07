@@ -88,7 +88,9 @@ def main(argv):
     #   · ✗ **只对“整块都不带”成立** —— 半带半不带（声明了却没图 / 有图却没声明）
     #     照旧按通用规则判 ✗（那样是写错了，不是有意为之 ✓）。
     #   先例 = `WCH-LinkE`（载板面包板图里画“怎么烧录”用）。
-    TOOL_FAMILIES = {"programmer", "debugger"}
+    #   ★ 2026-12-08 加 `logic analyzer` ✓：`nanoDLA`（8ch USB 逻辑分析仪）同样**只在台面上用** ✓
+    #     —— 它是仪器、永远不会被焊到板上 ✗ ⇒ 同样只声明 breadboard + icon ✓。
+    TOOL_FAMILIES = {"programmer", "debugger", "logic analyzer"}
     is_tool = fam.lower() in TOOL_FAMILIES
 
     # ① 视图 → 实际 svg 文件

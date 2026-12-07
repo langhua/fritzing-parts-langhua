@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="21.048mm" height="51.048mm" viewBox="0 0 828.7 2009.8">
+ <g id="breadboard" transform="translate(214.3,210.0)">
+  <rect x="-154.3" y="-150.0" width="708.7" height="1653.5" rx="40" fill="#dfe6ea" fill-opacity="0.85" stroke="#b9c3c9" stroke-width="8"/>
+  <rect x="-99.3" y="300.0" width="598.7" height="873.5" rx="12" fill="#141419" stroke="none"/>
+  <rect x="-64.3" y="470.0" width="120" height="120" rx="10" fill="#2b2b33" stroke="#0a0a0f" stroke-width="5"/>
+  <rect x="-36.0" y="1473.5" width="472.0" height="266.2" fill="#cfd3d8" stroke="#9aa1a7" stroke-width="8"/>
+  <rect x="50.0" y="1523.5" width="300.0" height="196.2" fill="#e9e3d2" stroke="none"/>
+  <text x="0" y="0" transform="translate(200.0,820.0) rotate(90)" font-family="OCRA" font-size="72" fill="#f0f4f7" text-anchor="middle" stroke="none">nanoDLA</text>
+  <text x="0" y="0" transform="translate(0.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="end" stroke="none">CH0</text>
+  <text x="0" y="0" transform="translate(100.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="end" stroke="none">CH2</text>
+  <text x="0" y="0" transform="translate(200.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="end" stroke="none">CH4</text>
+  <text x="0" y="0" transform="translate(300.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="end" stroke="none">CH6</text>
+  <text x="0" y="0" transform="translate(400.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="end" stroke="none">GND</text>
+  <text x="0" y="0" transform="translate(0.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="start" stroke="none">CH1</text>
+  <text x="0" y="0" transform="translate(100.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="start" stroke="none">CH3</text>
+  <text x="0" y="0" transform="translate(200.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="start" stroke="none">CH5</text>
+  <text x="0" y="0" transform="translate(300.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="start" stroke="none">CH7</text>
+  <text x="0" y="0" transform="translate(400.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#1c1c22" text-anchor="start" stroke="none">GND</text>
+  <circle cx="0.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector0pin" connectorname="CH0" cx="0.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="100.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector1pin" connectorname="CH2" cx="100.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="200.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector2pin" connectorname="CH4" cx="200.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="300.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector3pin" connectorname="CH6" cx="300.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="400.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector4pin" connectorname="GND" cx="400.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="0.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector5pin" connectorname="CH1" cx="0.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="100.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector6pin" connectorname="CH3" cx="100.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="200.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector7pin" connectorname="CH5" cx="200.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="300.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector8pin" connectorname="CH7" cx="300.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="400.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector9pin" connectorname="GND" cx="400.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+ </g>
+</svg>

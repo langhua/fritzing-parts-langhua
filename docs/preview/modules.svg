@@ -7815,6 +7815,24 @@
   </svg>
   <text x="93.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">WCH-LinkE</text>
   <text x="93.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.44×16.68mm</text>
+  <svg id="p15" x="112.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+    <g id="p15_breadboard">
+        <rect x="10.5" y="1.5" width="11" height="21" rx="1.6" fill="#dfe6ea" stroke="#b9c3c9" stroke-width="0.8"/>
+        <rect x="12" y="4" width="8" height="16" rx="0.6" fill="#141419"/>
+        <rect x="13" y="22.5" width="6" height="6.5" fill="#cfd3d8" stroke="#9aa1a7" stroke-width="0.6"/>
+        <circle cx="11.80" cy="7.6" r="1.4" fill="#f7bf13" stroke="none"/>
+        <circle cx="11.80" cy="7.6" r="0.65" fill="#1a1a1a" stroke="none"/>
+        <circle cx="13.90" cy="7.6" r="1.4" fill="#f7bf13" stroke="none"/>
+        <circle cx="13.90" cy="7.6" r="0.65" fill="#1a1a1a" stroke="none"/>
+        <circle cx="16.00" cy="7.6" r="1.4" fill="#f7bf13" stroke="none"/>
+        <circle cx="16.00" cy="7.6" r="0.65" fill="#1a1a1a" stroke="none"/>
+        <circle cx="18.10" cy="7.6" r="1.4" fill="#f7bf13" stroke="none"/>
+        <circle cx="18.10" cy="7.6" r="0.65" fill="#1a1a1a" stroke="none"/>
+        <circle cx="20.20" cy="7.6" r="1.4" fill="#f7bf13" stroke="none"/>
+        <circle cx="20.20" cy="7.6" r="0.65" fill="#1a1a1a" stroke="none"/>
+      </g>
+  </svg>
+  <text x="127.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">nanoDLA</text>
   <text x="8" y="164" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b">格内按各自比例缩放（不同格不同比例）；下方数字 = icon 文件自己声明的尺寸</text>
   <text x="8" y="168" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b">本库新做的元件按实物 1:1 画；早年从 fritzing-parts 导入的图标可能是视觉比例</text>
 </svg>
