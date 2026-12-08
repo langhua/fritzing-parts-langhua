@@ -2,22 +2,23 @@
 """Generate a Fritzing part for the **SOT-23 → 2.54 mm 转接小板（7.5 × 10 mm）**。
 
 用户买到的现货（`佳芯维电子`）：绿油小板 **7.5 × 10 mm**，一端是 SOT-23 的 3 个 SMD 焊盘，
-另一端是 3 个 2.54 mm 过孔焊盘；**丝印左→右读 = `2 3 1`** ✓：
+另一端是 3 个 2.54 mm 过孔焊盘；**丝印左→右读 = `1 3 2`** ✓（★ 2026-12-08 用户量实物纠正：
+第一版照图纸写成 `2 3 1`，**1 / 2 是反的** ✗）：
 
     ┌──────────────┐   ↑ 10 mm
-    │   ▪     ▪    │   SOT-23 两个焊盘（pin 2 / pin 1）
+    │   ▪     ▪    │   SOT-23 两个焊盘（pin 1 / pin 2）
     │      ▪       │   SOT-23 一个焊盘（pin 3）
-    │  2   3   1   │   丝印编号：左 = pad 2、中 = pad 3、右 = pad 1
+    │  1   3   2   │   丝印编号：左 = pad 1、中 = pad 3、右 = pad 2
     │  ○   ○   ○   │   3 个 2.54 mm 过孔（插面包板）
     └──────────────┘
         ← 7.5 mm →
 
-⇒ 插进面包板以后，**三个脚落在同一行、脚序是 `2 3 1`**（不是 `1 2 3` ✗）——
+⇒ 插进面包板以后，**三个脚落在同一行、脚序是 `1 3 2`**（不是 `1 2 3` ✗，也不是 `2 3 1` ✗）——
   这跟"裸 SOT-23 直接插面包板"的假图完全不一样 ✗，也是本件存在的理由 ✓。
 
 Connectors (3) —— **按丝印编号**，方便对图查线：
-    connector0 = pad **1**（右）
-    connector1 = pad **2**（左）
+    connector0 = pad **1**（左）
+    connector1 = pad **2**（右）
     connector2 = pad **3**（中）
 ⇒ 板子上装 `BAT54S` 时：pad1 = `A1`、pad2 = `K2`、pad3 = 中点（`K1+A2`）✓
    （与 `BAT54S_SOT23_1` 的连接器编号一致 ✓ ⇒ 台架图上可以直接换件 ✓）
@@ -50,15 +51,15 @@ ICON_REF = "icon/%s_icon.svg" % PART_ID
 # ── 面包板视图几何（单位 = 0.001 in，与 core 件同口径：1 单位 = 0.072 单位/sketch）──
 BB_W, BB_H = 295.2756, 393.7008          # 7.5 mm × 10 mm
 PAD_Y = 50.0                             # 过孔焊盘那一行贴画布上缘 ⇒ 板子往**下**挂 ✓
-PAD_X = {"connector1pin": 47.6378,       # 左  = pad 2
+PAD_X = {"connector0pin": 47.6378,       # 左  = pad 1
          "connector2pin": 147.6378,      # 中  = pad 3
-         "connector0pin": 247.6378}      # 右  = pad 1
+         "connector1pin": 247.6378}      # 右  = pad 2
 PAD_NAME = {"connector0pin": "1", "connector1pin": "2", "connector2pin": "3"}
 
 
 # ---------------------------------------------------------- breadboard view
 def breadboard_svg():
-    """7.5×10 mm 绿板 + 3 个 2.54 mm 过孔 + 丝印 `2 3 1` + SOT-23 焊盘与走线。"""
+    """7.5×10 mm 绿板 + 3 个 2.54 mm 过孔 + 丝印 `1 3 2` + SOT-23 焊盘与走线。"""
     s = '<?xml version="1.0" encoding="utf-8"?>\n'
     s += ('<svg xmlns="http://www.w3.org/2000/svg" width="7.5mm" height="10mm" '
           'viewBox="0 0 %.4f %.4f">\n' % (BB_W, BB_H))
@@ -76,7 +77,7 @@ def breadboard_svg():
     for cx, cy in ((110.3, 290.0), (185.0, 290.0), (147.6378, 212.0)):
         s += ('  <rect x="%.4f" y="%.4f" width="44" height="46" rx="4" fill="#c9c9c9" '
               'stroke="#8c8c8c" stroke-width="2"/>\n' % (cx - 22, cy - 23))
-    # 丝印：pin1 圆点 + 编号 2 / 3 / 1（左→右）
+    # 丝印：pin1 圆点 + 编号 1 / 3 / 2（左→右）
     s += '  <circle cx="%.4f" cy="188" r="8" fill="#ffffff" stroke="none"/>\n' % 147.6378
     for cid, cx in sorted(PAD_X.items()):
         s += ('  <text x="%.4f" y="132" font-family="OCRA" font-size="58" fill="#ffffff" '
@@ -169,8 +170,8 @@ def pcb_svg():
     s += ('<svg xmlns="http://www.w3.org/2000/svg" width="7.5mm" height="10mm" '
           'viewBox="-3.75 -5 7.5 10">\n')
     s += ' <g id="copper1">\n  <g id="copper0">\n'
-    for cid, name, cx in (("connector0pad", "1", 2.54),
-                          ("connector1pad", "2", -2.54),
+    for cid, name, cx in (("connector0pad", "1", -2.54),
+                          ("connector1pad", "2", 2.54),
                           ("connector2pad", "3", 0.0)):
         s += ('   <circle id="%s" connectorname="%s" cx="%.2f" cy="3.5" r="1.0" '
               'fill="none" stroke="#f7bf13" stroke-width="0.5"/>\n' % (cid, name, cx))
@@ -179,7 +180,7 @@ def pcb_svg():
     s += ' <g id="silkscreen">\n'
     s += ('  <rect x="-3.75" y="-5" width="7.5" height="10" fill="none" stroke="#f0f0f0" '
           'stroke-width="0.12"/>\n')
-    for txt, tx in (("2", -2.54), ("3", 0.0), ("1", 2.54)):
+    for txt, tx in (("1", -2.54), ("3", 0.0), ("2", 2.54)):
         s += ('  <text x="%.2f" y="1.6" font-family="OCRA" font-size="0.9" fill="#f0f0f0" '
               'text-anchor="middle" stroke="none">%s</text>\n' % (tx, txt))
     s += ' </g>\n</svg>\n'
@@ -220,12 +221,12 @@ def fzp_xml():
         '  <property name="family">breakout board</property>\n'
         '  <property name="package">THT 3-pin (2.54mm)</property>\n'
         '  <property name="size">7.5 x 10 mm</property>\n'
-        '  <property name="pin order">2 3 1 (left to right)</property>\n'
+        '  <property name="pin order">1 3 2 (left to right)</property>\n'
         '  <property name="part number">SOT23-Adapter-7510</property>\n'
         ' </properties>\n'
         ' <description>SOT-23 to 2.54 mm breakout carrier, 7.5 x 10 mm. '
         'The three through-hole pads sit in ONE breadboard row; the order from left to '
-        'right is 2-3-1 (pad 1 = SOT-23 pin 1, pad 2 = pin 2, pad 3 = pin 3).</description>\n'
+        'right is 1-3-2 (pad 1 = SOT-23 pin 1, pad 2 = pin 2, pad 3 = pin 3).</description>\n'
         ' <views>\n'
         '  <iconView>\n'
         '   <layers image="%s">\n'
@@ -252,7 +253,7 @@ def fzp_xml():
         ' </views>\n'
         ' <connectors>\n'
         '  <connector id="connector0" name="1" type="male">\n'
-        '   <description>Pad 1 (right) - SOT-23 pin 1</description>\n'
+        '   <description>Pad 1 (left) - SOT-23 pin 1</description>\n'
         '   <views>\n'
         '    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>\n'
         '    <schematicView><p layer="schematic" svgId="connector0pin" '
@@ -262,7 +263,7 @@ def fzp_xml():
         '   </views>\n'
         '  </connector>\n'
         '  <connector id="connector1" name="2" type="male">\n'
-        '   <description>Pad 2 (left) - SOT-23 pin 2</description>\n'
+        '   <description>Pad 2 (right) - SOT-23 pin 2</description>\n'
         '   <views>\n'
         '    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>\n'
         '    <schematicView><p layer="schematic" svgId="connector1pin" '

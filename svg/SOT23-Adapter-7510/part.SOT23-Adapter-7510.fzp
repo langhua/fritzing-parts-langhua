@@ -10,10 +10,10 @@
   <property name="family">breakout board</property>
   <property name="package">THT 3-pin (2.54mm)</property>
   <property name="size">7.5 x 10 mm</property>
-  <property name="pin order">2 3 1 (left to right)</property>
+  <property name="pin order">1 3 2 (left to right)</property>
   <property name="part number">SOT23-Adapter-7510</property>
  </properties>
- <description>SOT-23 to 2.54 mm breakout carrier, 7.5 x 10 mm. The three through-hole pads sit in ONE breadboard row; the order from left to right is 2-3-1 (pad 1 = SOT-23 pin 1, pad 2 = pin 2, pad 3 = pin 3).</description>
+ <description>SOT-23 to 2.54 mm breakout carrier, 7.5 x 10 mm. The three through-hole pads sit in ONE breadboard row; the order from left to right is 1-3-2 (pad 1 = SOT-23 pin 1, pad 2 = pin 2, pad 3 = pin 3).</description>
  <views>
   <iconView>
    <layers image="icon/SOT23-Adapter-7510_icon.svg">
@@ -40,7 +40,7 @@
  </views>
  <connectors>
   <connector id="connector0" name="1" type="male">
-   <description>Pad 1 (right) - SOT-23 pin 1</description>
+   <description>Pad 1 (left) - SOT-23 pin 1</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
@@ -48,7 +48,7 @@
    </views>
   </connector>
   <connector id="connector1" name="2" type="male">
-   <description>Pad 2 (left) - SOT-23 pin 2</description>
+   <description>Pad 2 (right) - SOT-23 pin 2</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
