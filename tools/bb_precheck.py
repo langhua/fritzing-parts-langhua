@@ -263,6 +263,54 @@ def holes_of(sketch_text):
                 par[ra] = rb
     return board, hole, {h: find(h) for h in hole}
 
+def board_mirror(sroot, board):
+    """板件「孔 ↔ 插在里面的脚」的**双向镜像**是否一致 ⇒ (不一致清单, 期望表, 实际表)
+
+    ★★ 为什么要有这一条 ✗（2026-12-08 用户点孔点出来的 ✓）：
+      同一件事在 `.fz` 里写了**两遍** ——
+        ① 每只件自己的 `<connect>`（`layer="breadboardbreadboard"`）说"我插在 `pin29F`"✓；
+        ② 板件实例里那颗孔的 `<connect>` 说"我这儿插着 `D4.connector0`"✓。
+      改图脚本只改了一边 ✗ ⇒ 板件里留下**过期声明**（`pin29D` 还写着那根 `RC` 跳线、
+      `pin29E` 还写着 `D4`）⇒ Fritzing 按"孔"建网 ⇒ `bus29A-E` 被**假连接**并进 `RC`
+      ⇒ 用户点 `pin29A`，`pin29F`/`pin27A` 一起亮 ✗（而 ①–⑦ 全程都 ✓，因为它们只看件那一遍 ✗）。
+      ⇒ 判据：**两个方向必须一一对应**（孔里声明了、件那边没写 ✗；件写了、孔里没登记 ✗）。
+
+    返回的键是 `(视图, 孔名)`：同一个孔在 `breadboardView` / `schematicView` 里各有一份声明 ✓。
+    """
+    VIEWS = ("breadboardView", "schematicView", "pcbView")
+    bmi = (board.get("modelIndex") or "").strip()
+    want, got = {}, {}
+    for e in sroot.iter("instance"):
+        if (e.get("moduleIdRef") or "").startswith("Breadboard"):
+            continue
+        for vt in VIEWS:
+            v = _child(_child(e, "views"), vt)
+            if v is None:
+                continue
+            for cm in v.iter("connector"):
+                for cc in cm.iter("connect"):
+                    if (cc.get("layer") or "") != "breadboardbreadboard":
+                        continue
+                    if (cc.get("modelIndex") or "").strip() != bmi:
+                        continue                      # 只认"指向这块板"的那些 ✓
+                    want.setdefault((vt, cc.get("connectorId")), set()).add(
+                        (e.get("modelIndex"), cm.get("connectorId")))
+    for vt in VIEWS:
+        v = _child(_child(board, "views"), vt)
+        if v is None:
+            continue
+        for cm in v.iter("connector"):
+            for cc in cm.iter("connect"):
+                got.setdefault((vt, cm.get("connectorId")), set()).add(
+                    (cc.get("modelIndex"), cc.get("connectorId")))
+    bad = []
+    for k in sorted(set(want) | set(got)):
+        a, b = want.get(k, set()), got.get(k, set())
+        if a != b:
+            bad.append((k, a, b))
+    return bad, want, got
+
+
 def wire_ends_of(sroot):
     """⇒ {(件 modelIndex, 脚 connectorId): [(导线标题, 该导线**这一端**的坐标)]} ✓
 
@@ -528,6 +576,16 @@ def main(argv):
     if opened:
         print("   · 悬空 %d 只（**网表里没有它** ⇒ 设计如此 ✓ 不算错）：%s"
               % (len(opened), ", ".join(opened[:6])))
+    # ★★ ⑧ 板件孔声明 ↔ 各件孔连接（2026-12-08 加 ✓，用户"点 pin29A 却 pin29F 一起亮"点出来的 ✗）
+    mirror_bad, _want, _got = board_mirror(sroot, board)
+    ok &= rep("⑧", "板件的孔声明 = 各件自己的孔连接（双向一一对应）", mirror_bad,
+              "；".join("%s.%s 孔里=%s 件那边=%s" % (
+                  vt.replace("View", ""), h,
+                  sorted("%s/%s" % x for x in b) or "空",
+                  sorted("%s/%s" % x for x in a) or "空") for (vt, h), a, b in mirror_bad[:4]))
+    if mirror_bad:
+        print("      —— ✗ 过期/缺失的孔声明会让 Fritzing **按孔建网** ⇒ 两条 bus 被假连接并到一起 ✗"
+              "（修法：以**各件自己**的 `<connect>` 为准重写板件那一份 ✓）")
     print("⇒ %s **%s**" % ("✓" if ok else "✗",
                           "允许布线（摆位到位 ✓）" if ok else
                           "不准布线（先把脚落到孔上／把重叠的挪开 —— §A.4／§A.5 ✗）"))
