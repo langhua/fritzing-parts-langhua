@@ -143,5 +143,8 @@
         <instance moduleIdRef="BAT54S-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54S-Ada7510.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="BAT54-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54-Ada7510.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>

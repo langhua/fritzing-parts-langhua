@@ -128,6 +128,7 @@ SHEETS = {
  #   空板不能当器件用 ✗（之前台架图拿裸转接板冒充 `D4`，芯片其实没画）
  ("Cap-Adapter-SOT23-10", "Cap-Adapter-SOT23-10"),
  ("BAT54S-Ada7510", "BAT54S-Ada7510"),
+ ("BAT54-Ada7510", "BAT54-Ada7510"),
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),
         ("DSIC01LS-P", "DSIC01LS-P"), ("TS-D014", "TS-D014"),
         ("SMT-SW-PTS-820", "SMT-SW-PTS-820"),
