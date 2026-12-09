@@ -155,48 +155,56 @@ def breadboard_svg():
 
 
 def schematic_svg():
-    """**10 脚方框**（不是电容符号 ✗ —— 10 个过孔都是真脚就必须每只脚都有图形 ✓）
+    """**三只电容的原理图符号**（10 只脚照画，但画成"三对电容"而不是方框 ✓）
 
-    ★ 版式照抄 `SOT23-10-Adapter` 的原理图（同一套坐标 ⇒ `schem_check` 的"编号贴框外、
-      逆时针"那几条只可能一起过或一起挂 ✓）：左列 1..5 上→下、右列 6..10 下→上 ✓。
+    ★ 用户 2026-12-09 指出 ✗：原理图原来是个 10 脚**方框**，Fritzing 只在里面拉几条
+      "同网"的红线 ⇒ 看不出这是三只电容 ✗。⇒ 改成：
+        · 左列 `1,2,3` 与右列 `10,9,8` 三个高度各画**一只电容符号**（极板 ＋ 引线）✓
+        · `4/5`（左）`6/7`（右）只画一小段**空脚**（板上本来就没接 ✓）
+        · 底部一行注解 `254 pF = 160(1-10) + 47(2-9) + 47(3-8)` ✓
+      ⚠ Fritzing 仍会在 1-10 / 2-9 / 3-8 之间画它的"同网提示线"（件内 bus 决定的 ✗ 关不掉），
+        但那几条线现在正好**压在电容符号上**，看起来就是"这两只脚之间有个电容" ✓。
     """
+    ROWS = [18.0, 50.0, 82.0, 120.0, 150.0]              # 左列 1..5 / 右列 10..6 的高度 ✓
+    PLATE_A, PLATE_B = 56.0, 64.0                        # 电容两块极板 ✓
     s = ('<?xml version="1.0" encoding="utf-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.8in" '
-         'viewBox="0 0 100 160">\n')
+         '<svg xmlns="http://www.w3.org/2000/svg" width="0.6in" height="0.9in" '
+         'viewBox="0 0 120 180">\n')
     s += ' <g id="schematic">\n'
-    s += ('  <rect x="20" y="10" width="60" height="120" fill="#FFFFFF" stroke="#000000" '
-          'stroke-width="0.9"/>\n')
-    ys = [20.0, 40.0, 60.0, 80.0, 100.0]                  # 左列 1..5
-    for i, (cid, side, idx, name) in enumerate(CONN):
+    # ① 三只电容（`1-10` / `2-9` / `3-8`，落在第 0/1/2 行 ✓）
+    for row, (label, _r) in enumerate(CAPS):
+        y = ROWS[row]
+        s += ('  <line x1="22" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000000" '
+              'stroke-width="0.9"/>\n' % (y, PLATE_A, y))
+        s += ('  <line x1="%.1f" y1="%.1f" x2="98" y2="%.1f" stroke="#000000" '
+              'stroke-width="0.9"/>\n' % (PLATE_B, y, y))
+        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000000" '
+              'stroke-width="1.8"/>\n' % (PLATE_A, y - 10, PLATE_A, y + 10))
+        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000000" '
+              'stroke-width="1.8"/>\n' % (PLATE_B, y - 10, PLATE_B, y + 10))
+        s += ('  <text x="60" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+              'font-size="6.5" text-anchor="middle">%s pF</text>\n' % (y + 20, label))
+    # ② 10 只脚（每只都要有图形 ✓）；脚名 = 编号 ⇒ 只写一个号，写在引线上方 ✓
+    for cid, side, idx, name in CONN:
+        y = ROWS[idx]
         if side == "L":
-            y = ys[idx]
-            s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" '
-                  'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
-                  'x1="0.0" y1="%.1f" x2="20.0" y2="%.1f"/>\n' % (cid, name, y, y))
-            s += ('  <rect class="terminal" id="%sterminal" x="0.0" y="%.1f" width="0.0001" '
-                  'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
-                  % (cid, y))
-            s += ('  <text x="24.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
-                  'font-size="7" text-anchor="start">%s</text>\n' % (y + 3, name))
-            s += ('  <text x="8.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
-                  'font-size="7" text-anchor="middle">%s</text>\n' % (y - 3, name))
+            x_out, x_in, tx = 0.0, 22.0, 11.0
         else:
-            y = ys[idx]
-            s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" '
-                  'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
-                  'x1="100.0" y1="%.1f" x2="80.0" y2="%.1f"/>\n' % (cid, name, y, y))
-            s += ('  <rect class="terminal" id="%sterminal" x="100.0" y="%.1f" width="0.0001" '
-                  'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
-                  % (cid, y))
-            s += ('  <text x="76.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
-                  'font-size="7" text-anchor="end">%s</text>\n' % (y + 3, name))
-            s += ('  <text x="92.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
-                  'font-size="7" text-anchor="middle">%s</text>\n' % (y - 3, name))
-    # 值写在框外下方（框内的文字会被 schem_check 当成"引脚名" ✗ ⇒ 一个都不留在框里 ✓）
-    s += ('  <text x="50" y="136" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
-          'text-anchor="middle">%s (1-10)</text>\n' % "160pF")
-    s += ('  <text x="50" y="144" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
-          'text-anchor="middle">47pF (2-9) + 47pF (3-8)</text>\n')
+            x_out, x_in, tx = 120.0, 98.0, 109.0
+        s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" '
+              'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
+              'x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>\n'
+              % (cid, name, x_out, y, x_in, y))
+        s += ('  <rect class="terminal" id="%sterminal" x="%.1f" y="%.1f" width="0.0001" '
+              'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
+              % (cid, x_out, y))
+        s += ('  <text x="%.1f" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+              'font-size="6.5" text-anchor="middle">%s</text>\n' % (tx, y - 2.5, name))
+    # ③ 注解（框外 ✓）
+    s += ('  <text x="60" y="166" fill="#8C8C8C" font-family="DroidSans" font-size="6.5" '
+          'text-anchor="middle">C4 = %s</text>\n' % VALUE)
+    s += ('  <text x="60" y="174" fill="#8C8C8C" font-family="DroidSans" font-size="6" '
+          'text-anchor="middle">160(1-10) + 47(2-9) + 47(3-8)</text>\n')
     s += ' </g>\n</svg>\n'
     return s
 
