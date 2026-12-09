@@ -217,23 +217,32 @@ def schematic_svg():
 
 
 def pcb_svg():
+    """PCB 视图 = **三只 `0603` 的焊盘**（纵向排列对齐 ✓、**不做任何连线** ✓）
+
+    ★ 用户 2026-12-09 定 ✓：「PCB 应是三个 0603 电容的焊盘，纵向排列对齐，但不做任何连线」
+      ＋「PCB 不用写字的」✓ —— 所以 **PCB 视图里一个字都不写** ✗：
+      只有板框丝印 ＋ 三对 `0603` 焊盘 ✓，没有文字、没有走线 ✓。
+      ⚠ 所以 PCB 视图里**没有 10 个过孔的焊盘** ✓（过孔只在面包板图上表达 ✓）；
+        10 只脚在 `.fzp` 里也只有 breadboard/schematic 两个视图 ✓（本件不上 PCB ✓）。
+    ★ `0603` 焊盘规格（够画就行）：焊盘 **0.9 × 1.0 mm**、一对之间中心距 **1.6 mm** ✓、
+      三只之间 **2.6 mm** 间距 ✓，整体居中于 10.16 × 12.7 mm 板 ✓。
+    """
+    PAD_W, PAD_H, PAD_DX, ROW_DY = 0.9, 1.0, 0.8, 2.6
+    CX, Y0 = 10.16 / 2.0, 3.0
     s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
          '<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" '
          'viewBox="0 0 10.16 12.7">\n')
     s += ' <g id="copper1">\n  <g id="copper0">\n'
-    for cid, side, idx, _n in CONN:
-        cx = HOLE_X[side] / 1000.0 * 25.4
-        cy = HOLE_Y[idx] / 1000.0 * 25.4
-        s += ('   <circle id="%spad" connectorname="%s" cx="%.3f" cy="%.3f" r="1.0" '
-              'fill="none" stroke="#f7bf13" stroke-width="0.5"/>\n'
-              % (cid, _n, cx, cy))
-        s += '   <circle cx="%.3f" cy="%.3f" r="0.45" fill="#0d0d0d" stroke="none"/>\n' % (cx, cy)
+    for i in range(len(CAPS)):
+        cy = Y0 + i * ROW_DY
+        for sx in (-1, 1):
+            s += ('   <rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" rx="0.08" '
+                  'fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>\n'
+                  % (CX + sx * PAD_DX - PAD_W / 2, cy - PAD_H / 2, PAD_W, PAD_H))
     s += '  </g>\n </g>\n'
     s += ' <g id="silkscreen">\n'
     s += ('  <rect x="0.1" y="0.1" width="9.96" height="12.5" fill="none" stroke="#f0f0f0" '
           'stroke-width="0.12"/>\n')
-    s += ('  <text x="5.08" y="2.2" font-family="OCRA" font-size="1.1" fill="#f0f0f0" '
-          'text-anchor="middle" stroke="none">C4 %s (3x0603)</text>\n' % VALUE)
     s += ' </g>\n</svg>\n'
     return s
 
@@ -269,10 +278,8 @@ def fzp_xml():
             '    <breadboardView><p layer="breadboard" svgId="%spin"/></breadboardView>\n'
             '    <schematicView><p layer="schematic" svgId="%spin" '
             'terminalId="%sterminal"/></schematicView>\n'
-            '    <pcbView><p layer="copper0" svgId="%spad"/>'
-            '<p layer="copper1" svgId="%spad"/></pcbView>\n'
             '   </views>\n'
-            '  </connector>\n' % (cid, name, name, hx, hy, note, cid, cid, cid, cid, cid))
+            '  </connector>\n' % (cid, name, name, hx, hy, note, cid, cid, cid))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'

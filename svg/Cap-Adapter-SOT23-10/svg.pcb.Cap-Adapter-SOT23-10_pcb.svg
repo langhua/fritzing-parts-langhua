@@ -2,30 +2,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" viewBox="0 0 10.16 12.7">
  <g id="copper1">
   <g id="copper0">
-   <circle id="connector0pad" connectorname="1" cx="1.270" cy="1.270" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="1.270" cy="1.270" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector1pad" connectorname="2" cx="1.270" cy="3.810" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="1.270" cy="3.810" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector2pad" connectorname="3" cx="1.270" cy="6.350" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="1.270" cy="6.350" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector3pad" connectorname="4" cx="1.270" cy="8.890" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="1.270" cy="8.890" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector4pad" connectorname="5" cx="1.270" cy="11.430" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="1.270" cy="11.430" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector5pad" connectorname="6" cx="8.890" cy="11.430" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="8.890" cy="11.430" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector6pad" connectorname="7" cx="8.890" cy="8.890" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="8.890" cy="8.890" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector7pad" connectorname="8" cx="8.890" cy="6.350" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="8.890" cy="6.350" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector8pad" connectorname="9" cx="8.890" cy="3.810" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="8.890" cy="3.810" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector9pad" connectorname="10" cx="8.890" cy="1.270" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
-   <circle cx="8.890" cy="1.270" r="0.45" fill="#0d0d0d" stroke="none"/>
+   <rect x="3.830" y="2.500" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="2.500" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="3.830" y="5.100" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="5.100" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="3.830" y="7.700" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="7.700" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
   </g>
  </g>
  <g id="silkscreen">
   <rect x="0.1" y="0.1" width="9.96" height="12.5" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
-  <text x="5.08" y="2.2" font-family="OCRA" font-size="1.1" fill="#f0f0f0" text-anchor="middle" stroke="none">C4 254 pF (3x0603)</text>
  </g>
 </svg>
