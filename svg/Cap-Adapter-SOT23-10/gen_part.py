@@ -64,17 +64,19 @@ PIN_NUM = [("L", 0, "1"), ("L", 1, "2"), ("L", 2, "3"), ("L", 3, "4"), ("L", 4, 
 # ★ 2026-12-09 用户定（A 方案 ✓）：**10 个过孔全是真正的脚** ——
 #   只留 2 只脚时，另外 8 个孔在 Fritzing 里"永远是金色、插不插面包板都不变" ✗（用户截图指出 ✓）；
 #   做成 10 只脚后插进面包板全都变绿 ✓、点一下就亮网 ✓。
-#   代价：原理图符号从"电容符号"变成**10 脚方框**（Fritzing 要求每只脚在每个视图里都有图形 ✗ 绕不开），
-#        并加 **5+5 内部总线**（同侧 5 个焊盘是一个节点 ✓，就是板上那条铜箔）。
+#   代价：原理图符号从"电容符号"变成**10 脚方框**（Fritzing 要求每只脚在每个视图里都有图形 ✗ 绕不开）。
 CONN = [("connector0", "L", 0, "1"), ("connector1", "L", 1, "2"), ("connector2", "L", 2, "3"),
         ("connector3", "L", 3, "4"), ("connector4", "L", 4, "5"),
         ("connector5", "R", 4, "6"), ("connector6", "R", 3, "7"), ("connector7", "R", 2, "8"),
         ("connector8", "R", 1, "9"), ("connector9", "R", 0, "10")]
-# 内部总线：左列 5 个焊盘 = 一端、右列 5 个焊盘 = 另一端 ✓
-BUSES = [("bus_a", ["connector0", "connector1", "connector2", "connector3", "connector4"]),
-         ("bus_b", ["connector5", "connector6", "connector7", "connector8", "connector9"])]
-# 真正接线出去的两只（最下一排 ⇒ 与线圈内圈焊盘同一行 ✓）
-USED = ("connector4", "connector5")
+# ★★ 2026-12-09 用户再纠正 ✗✗：**板上没有 bus** —— 三只电容是**各自独立**的，
+#   ① `1–10` = 160 pF、② `2–9` = 47 pF、③ `3–8` = 47 pF；**其余 4 只脚（4/5/6/7）是空的、无效** ✓。
+#   （我第一版把"同侧 5 个焊盘连成一串"当成事实画进了图里 ✗ —— 那是**面包板那两列**干的事，
+#     不是板上铜箔 ✗。三只并联靠的是插进 `col2`/`col5` 两条 bus ⇒ 图上不能画板上 bus ✗。）
+BUSES = [("cap_160", ["connector0", "connector9"]),      # 1 – 10
+         ("cap_47a", ["connector1", "connector8"]),      # 2 – 9
+         ("cap_47b", ["connector2", "connector7"])]      # 3 – 8
+UNUSED = ("connector3", "connector4", "connector5", "connector6")   # 4/5/6/7 = 空脚 ✓
 
 CAP_Y = PAD_Y[4]                 # 电容焊在第 5 排（最下一排）的两个焊盘之间 ✓
 
@@ -94,11 +96,10 @@ def breadboard_svg():
     s += ' <g id="breadboard">\n'
     s += ('  <rect x="0" y="0" width="%.1f" height="%.1f" fill="#00aa44" '
           'stroke="#00772f" stroke-width="3"/>\n' % (W, H))
-    # 两条 bus：同侧 5 个焊盘用一条铜箔连起来（并联要点 ✓），再各自下到最下一排的过孔
+    # ★ 板上**没有 bus** ✓（用户纠正 ✗）：三只电容各自接一对焊盘 ——
+    #   ① `1–10`（第 1 排）160 pF、② `2–9`（第 2 排）47 pF、③ `3–8`（第 3 排）47 pF ✓
+    #   三只并联是**面包板那两列**把同侧焊盘连起来做成的 ✓ —— 图上不画板内 bus ✗
     for side in ("L", "R"):
-        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0a9b46" '
-              'stroke-width="12" stroke-linecap="round"/>\n'
-              % (PAD_X[side], PAD_Y[0], PAD_X[side], PAD_Y[-1]))
         s += ('  <path d="M %.1f,%.1f L %.1f,%.1f L %.1f,%.1f" fill="none" stroke="#0a9b46" '
               'stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>\n'
               % (PAD_X[side], CAP_Y, HOLE_X[side] + (30 if side == "L" else -30), CAP_Y,
@@ -122,6 +123,9 @@ def breadboard_svg():
         for ex in (cx - CAP_LEN / 2, cx + CAP_LEN / 2 - 13):
             s += ('  <rect x="%.1f" y="%.1f" width="13" height="%.1f" rx="2" fill="#d8d8d8" '
                   'stroke="#8c8c8c" stroke-width="2"/>\n' % (ex, cy - CAP_WID / 2, CAP_WID))
+        if label:
+            s += ('  <text x="%.1f" y="%.1f" font-family="OCRA" font-size="17" fill="#4a3418" '
+                  'text-anchor="middle" stroke="none">%s</text>\n' % (cx, cy + 6, label))
     # 过孔（10 个都画；只有最下一排两个是连接器 ✓）
     for side, idx, num in PIN_NUM:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
@@ -157,8 +161,8 @@ def schematic_svg():
       逆时针"那几条只可能一起过或一起挂 ✓）：左列 1..5 上→下、右列 6..10 下→上 ✓。
     """
     s = ('<?xml version="1.0" encoding="utf-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.7in" '
-         'viewBox="0 0 100 140">\n')
+         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.8in" '
+         'viewBox="0 0 100 160">\n')
     s += ' <g id="schematic">\n'
     s += ('  <rect x="20" y="10" width="60" height="120" fill="#FFFFFF" stroke="#000000" '
           'stroke-width="0.9"/>\n')
@@ -189,8 +193,10 @@ def schematic_svg():
             s += ('  <text x="92.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
                   'font-size="7" text-anchor="middle">%s</text>\n' % (y - 3, name))
     # 值写在框外下方（框内的文字会被 schem_check 当成"引脚名" ✗ ⇒ 一个都不留在框里 ✓）
-    s += ('  <text x="50" y="138" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
-          'text-anchor="middle">%s = 160+47+47</text>\n' % VALUE)
+    s += ('  <text x="50" y="136" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
+          'text-anchor="middle">%s (1-10)</text>\n' % "160pF")
+    s += ('  <text x="50" y="144" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
+          'text-anchor="middle">47pF (2-9) + 47pF (3-8)</text>\n')
     s += ' </g>\n</svg>\n'
     return s
 
@@ -238,8 +244,9 @@ def fzp_xml():
     conns = []
     for cid, side, idx, name in CONN:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
-        note = (" (used: cap terminal '%s')"
-                % ("A" if cid == "connector4" else "B")) if cid in USED else " (spare, same node as its column)"
+        note = (" (spare: not connected on the board)"
+                if cid in UNUSED else
+                " (cap terminal '%s')" % next(b for b, m in BUSES if cid in m))
         conns.append(
             '  <connector id="%s" name="%s" type="male">\n'
             '   <description>Header hole %s at %.2f, %.2f%s</description>\n'
