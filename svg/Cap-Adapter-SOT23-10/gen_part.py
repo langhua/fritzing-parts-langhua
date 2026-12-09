@@ -1,17 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Generate **`Cap-Adapter-SOT23-10`** —— `SOT23-10` 转接小板 ＋ 板上已焊一只 `0603` 电容。
+"""Generate **`Cap-Adapter-SOT23-10`** —— `SOT23-10` 转接小板 ＋ 板上**三只 `0603`** 并联成 254 pF。
 
-**为什么做成"一个整体件"** ✓（用户 2026-12-09 定 ✓，见 `data-acquisition.md` §10.24）：
-Fritzing 的**面包板视图**没法把一只 SMD 件"贴"到另一只件的焊盘上 ✗ ——
-把 `SOT23-10-Adapter` ＋ `C0603` 两个实例叠放画，只是位置重叠、挪一个就散 ✗。
+★ **为什么是三只**（用户 2026-12-09 ✓）：**没有 254 pF 这个单只规格** ✗ ——
+  目标是 `160 ∥ 47 ∥ 47 = 254 pF`（手上正好有这三只 `0603` C0G ✓）。
+  并联 ⇒ 走线要点：**同侧 5 个焊盘先连成一条 bus**（图上画成一条铜箔），三只再把两条 bus 桥起来 ✓。
+
+**为什么做成"一个整体件"** ✓（见 `data-acquisition.md` §10.24）：
+Fritzing 的**面包板视图**没法把 SMD 件"贴"到另一只件的焊盘上 ✗ ——
+把 `SOT23-10-Adapter` ＋ 几只 `C0603` 叠放画，只是位置重叠、挪一个就散 ✗。
 ⇒ 干脆把"板 ＋ 焊在上面的电容"做成**一个件**：器件画在丝印层、只暴露真正要用的两个孔 ✓。
 
 ```
         ●1（不用）            ●10（不用）
          ○ ┌────────────────┐ ○
-         ○ │ ▮▮    ┌──┐    ▮▮ │ ○
-         ○ │ ▮▮    │C4│    ▮▮ │ ○      ← 0603 焊在 `pin5`/`pin6` 那两个焊盘之间
-         ○ │ ▮▮    └──┘    ▮▮ │ ○
+         ○ │▮▮▓ 160 ▓▮▮     │ ○      ← 三只 0603 并联（长轴横跨两列，行距 0.95mm ✓）
+         ○ │▮▮▓  47 ▓▮▮     │ ○
+         ○ │▮▮▓  47 ▓▮▮     │ ○
         ●5 ───── 焊盘 ───── ●6         ← **这两只是连接器**（相距 7.62 mm = 3 × 2.54 ✓）
            └────────────────┘
               ← 10.16 mm →   ↑ 12.7 mm
@@ -29,7 +33,7 @@ import zipfile
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 PART_ID = "Cap-Adapter-SOT23-10"
-VALUE = "254 pF"                 # ★ Phase B 定值后改这一个常量、重跑即可 ✓
+VALUE = "254 pF"                 # ★ 三只并联（`CAPS`）的和 ⇒ Phase B 定值后改这一处 ＋ `CAPS` 重跑 ✓
 
 BB_SVG = "svg.breadboard.%s_breadboard.svg" % PART_ID
 ICON_SVG = "svg.icon.%s_icon.svg" % PART_ID
@@ -61,6 +65,14 @@ CONN = [("connector0", "L", 4, "1"), ("connector1", "R", 4, "2")]
 CAP_Y = PAD_Y[4]                 # 电容焊在第 5 排（最下一排）的两个焊盘之间 ✓
 
 
+# ── 板上三只 `0603`（150 + 47 + 47 ⇒ 254 pF；用**三只并联**，因为手上没有 254 pF 单只 ✓）──
+#   每只横跨两列焊盘（长轴沿 x）⇒ 三只在**前 3 排**并排，行距 0.95 mm > 0603 的 0.8 mm 宽 ✓
+#   型号 + 落在第几排（PAD_Y 的下标）
+CAPS = [("160", 0), ("47", 1), ("47", 2)]
+CAP_LEN, CAP_WID = 56.0, 28.0        # 0603 本体：1.6 × 0.8 mm ⇒ 56 × 28 单位 ✓
+CAP_Y = PAD_Y[4]                     # 只用于"两条 bus 走线要下到最下一排" ✓
+
+
 def breadboard_svg():
     s = '<?xml version="1.0" encoding="utf-8"?>\n'
     s += ('<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" '
@@ -68,28 +80,34 @@ def breadboard_svg():
     s += ' <g id="breadboard">\n'
     s += ('  <rect x="0" y="0" width="%.1f" height="%.1f" fill="#00aa44" '
           'stroke="#00772f" stroke-width="3"/>\n' % (W, H))
-    # 铜箔走线：最下一排两个焊盘 → 两个过孔
+    # 两条 bus：同侧 5 个焊盘用一条铜箔连起来（并联要点 ✓），再各自下到最下一排的过孔
     for side in ("L", "R"):
+        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0a9b46" '
+              'stroke-width="12" stroke-linecap="round"/>\n'
+              % (PAD_X[side], PAD_Y[0], PAD_X[side], PAD_Y[-1]))
         s += ('  <path d="M %.1f,%.1f L %.1f,%.1f L %.1f,%.1f" fill="none" stroke="#0a9b46" '
               'stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>\n'
               % (PAD_X[side], CAP_Y, HOLE_X[side] + (30 if side == "L" else -30), CAP_Y,
                  HOLE_X[side], HOLE_Y[4]))
-    # 其余 8 个孔不接线，只把 SMD 焊盘画出来 ✓
+    # 10 个 SMD 焊盘
     for side, idx, _n in PIN_NUM:
         px, py = PAD_X[side], PAD_Y[idx]
         s += ('  <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="#c9c9c9" '
               'stroke="#8c8c8c" stroke-width="2"/>\n'
               % (px - PAD_W / 2, py - PAD_H / 2, PAD_W, PAD_H))
-    # 电容（0603：米色本体 ＋ 两端银电极，横放）焊在最下一排两个焊盘之间
+    # 三只 0603 并联（米色本体 ＋ 两端银电极 ＋ 两端焊锡搭到焊盘上 ✓）
     cx = (PAD_X["L"] + PAD_X["R"]) / 2.0
-    s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b9b9b9" stroke-width="10"/>\n'
-          % (PAD_X["L"], CAP_Y, PAD_X["R"], CAP_Y))
-    s += ('  <rect x="%.1f" y="%.1f" width="56" height="30" rx="3" fill="#c9a26b" '
-          'stroke="#8c6b3c" stroke-width="2"/>\n' % (cx - 28, CAP_Y - 15))
-    s += ('  <rect x="%.1f" y="%.1f" width="13" height="30" rx="2" fill="#d8d8d8" '
-          'stroke="#8c8c8c" stroke-width="2"/>\n' % (cx - 28, CAP_Y - 15))
-    s += ('  <rect x="%.1f" y="%.1f" width="13" height="30" rx="2" fill="#d8d8d8" '
-          'stroke="#8c8c8c" stroke-width="2"/>\n' % (cx + 15, CAP_Y - 15))
+    for label, row in CAPS:
+        cy = PAD_Y[row]
+        for x1, x2 in ((PAD_X["L"], cx - CAP_LEN / 2), (cx + CAP_LEN / 2, PAD_X["R"])):
+            s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b9b9b9" '
+                  'stroke-width="10"/>\n' % (x1, cy, x2, cy))
+        s += ('  <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="#c9a26b" '
+              'stroke="#8c6b3c" stroke-width="2"/>\n'
+              % (cx - CAP_LEN / 2, cy - CAP_WID / 2, CAP_LEN, CAP_WID))
+        for ex in (cx - CAP_LEN / 2, cx + CAP_LEN / 2 - 13):
+            s += ('  <rect x="%.1f" y="%.1f" width="13" height="%.1f" rx="2" fill="#d8d8d8" '
+                  'stroke="#8c8c8c" stroke-width="2"/>\n' % (ex, cy - CAP_WID / 2, CAP_WID))
     # 过孔（10 个都画；只有最下一排两个是连接器 ✓）
     for side, idx, num in PIN_NUM:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
@@ -103,8 +121,11 @@ def breadboard_svg():
     # 丝印
     s += ('  <text x="%.1f" y="40" font-family="OCRA" font-size="24" fill="#ffffff" '
           'text-anchor="middle" stroke="none">SOT23-10</text>\n' % (W / 2))
-    s += ('  <text x="%.1f" y="130" font-family="OCRA" font-size="26" fill="#ffffff" '
-          'text-anchor="middle" stroke="none">C4 %s</text>\n' % (W / 2, VALUE))
+    s += ('  <text x="%.1f" y="112" font-family="OCRA" font-size="25" fill="#ffffff" '
+          'text-anchor="middle" stroke="none">C4 %s</text>\n'
+          % (W / 2, "+".join(v for v, _r in CAPS)))
+    s += ('  <text x="%.1f" y="150" font-family="OCRA" font-size="25" fill="#ffffff" '
+          'text-anchor="middle" stroke="none">= %s pF</text>\n' % (W / 2, VALUE.split()[0]))
     s += '  <circle cx="%.1f" cy="26" r="7" fill="#ffffff" stroke="none"/>\n' % HOLE_X["L"]
     for side, idx, num in PIN_NUM:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
@@ -168,7 +189,7 @@ def pcb_svg():
     s += ('  <rect x="0.1" y="0.1" width="9.96" height="12.5" fill="none" stroke="#f0f0f0" '
           'stroke-width="0.12"/>\n')
     s += ('  <text x="5.08" y="2.2" font-family="OCRA" font-size="1.1" fill="#f0f0f0" '
-          'text-anchor="middle" stroke="none">C4 %s</text>\n' % VALUE)
+          'text-anchor="middle" stroke="none">C4 %s (3x0603)</text>\n' % VALUE)
     s += ' </g>\n</svg>\n'
     return s
 
@@ -182,9 +203,10 @@ def icon_svg():
     for y in (7, 12, 17, 22, 27):
         s += '    <circle cx="10.6" cy="%.1f" r="1.6" fill="#f7bf13"/>\n' % y
         s += '    <circle cx="21.4" cy="%.1f" r="1.6" fill="#f7bf13"/>\n' % y
-    s += '    <rect x="12.2" y="19.4" width="3.2" height="5" fill="#43597d"/>\n'
-    s += '    <rect x="11.4" y="20.2" width="1.4" height="3.4" fill="#c9c9c9"/>\n'
-    s += '    <rect x="15" y="20.2" width="1.4" height="3.4" fill="#c9c9c9"/>\n'
+    for y in (10.6, 15.4, 20.2):
+        s += '    <rect x="12.2" y="%.1f" width="7.6" height="3.0" fill="#c9a26b"/>\n' % y
+        s += '    <rect x="11.6" y="%.1f" width="1.6" height="3.0" fill="#d8d8d8"/>\n' % y
+        s += '    <rect x="18.8" y="%.1f" width="1.6" height="3.0" fill="#d8d8d8"/>\n' % y
     s += '  </g>\n</svg>\n'
     return s
 
@@ -218,14 +240,16 @@ def fzp_xml():
         '  <property name="family">Capacitor</property>\n'
         '  <property name="package">0603 on 10.16 x 12.7 mm carrier</property>\n'
         '  <property name="capacitance" showInLabel="yes">%s</property>\n'
+        '  <property name="composition">160 pF + 47 pF + 47 pF (three 0603 in parallel)</property>\n'
         '  <property name="tolerance">±5%%</property>\n'
         '  <property name="dielectric">C0G/NP0</property>\n'
         '  <property name="voltage">50V</property>\n'
         '  <property name="part number">Cap-Adapter-SOT23-10</property>\n'
         ' </properties>\n'
-        ' <description>0603 capacitor (C0G, %s) soldered on a SOT23-10 / MSOP-10 to '
-        '2.54 mm breakout carrier. Only the two header holes of the bottom row '
-        '(7.62 mm apart) are exposed as connectors.</description>\n'
+        ' <description>Three 0603 C0G capacitors (160 pF + 47 pF + 47 pF = %s) in parallel on a '
+        'SOT23-10 / MSOP-10 to 2.54 mm breakout carrier (both columns bussed). Only the two '
+        'header holes of the bottom row (7.62 mm apart) are exposed as connectors.'
+        '</description>\n'
         ' <views>\n'
         '  <iconView>\n'
         '   <layers image="%s">\n'

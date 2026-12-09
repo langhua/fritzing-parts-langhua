@@ -10,12 +10,13 @@
   <property name="family">Capacitor</property>
   <property name="package">0603 on 10.16 x 12.7 mm carrier</property>
   <property name="capacitance" showInLabel="yes">254 pF</property>
+  <property name="composition">160 pF + 47 pF + 47 pF (three 0603 in parallel)</property>
   <property name="tolerance">±5%</property>
   <property name="dielectric">C0G/NP0</property>
   <property name="voltage">50V</property>
   <property name="part number">Cap-Adapter-SOT23-10</property>
  </properties>
- <description>0603 capacitor (C0G, 254 pF) soldered on a SOT23-10 / MSOP-10 to 2.54 mm breakout carrier. Only the two header holes of the bottom row (7.62 mm apart) are exposed as connectors.</description>
+ <description>Three 0603 C0G capacitors (160 pF + 47 pF + 47 pF = 254 pF) in parallel on a SOT23-10 / MSOP-10 to 2.54 mm breakout carrier (both columns bussed). Only the two header holes of the bottom row (7.62 mm apart) are exposed as connectors.</description>
  <views>
   <iconView>
    <layers image="icon/Cap-Adapter-SOT23-10_icon.svg">

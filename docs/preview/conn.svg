@@ -5346,9 +5346,15 @@
         <circle cx="21.4" cy="22.0" r="1.6" fill="#f7bf13"/>
         <circle cx="10.6" cy="27.0" r="1.6" fill="#f7bf13"/>
         <circle cx="21.4" cy="27.0" r="1.6" fill="#f7bf13"/>
-        <rect x="12.2" y="19.4" width="3.2" height="5" fill="#43597d"/>
-        <rect x="11.4" y="20.2" width="1.4" height="3.4" fill="#c9c9c9"/>
-        <rect x="15" y="20.2" width="1.4" height="3.4" fill="#c9c9c9"/>
+        <rect x="12.2" y="10.6" width="7.6" height="3.0" fill="#c9a26b"/>
+        <rect x="11.6" y="10.6" width="1.6" height="3.0" fill="#d8d8d8"/>
+        <rect x="18.8" y="10.6" width="1.6" height="3.0" fill="#d8d8d8"/>
+        <rect x="12.2" y="15.4" width="7.6" height="3.0" fill="#c9a26b"/>
+        <rect x="11.6" y="15.4" width="1.6" height="3.0" fill="#d8d8d8"/>
+        <rect x="18.8" y="15.4" width="1.6" height="3.0" fill="#d8d8d8"/>
+        <rect x="12.2" y="20.2" width="7.6" height="3.0" fill="#c9a26b"/>
+        <rect x="11.6" y="20.2" width="1.6" height="3.0" fill="#d8d8d8"/>
+        <rect x="18.8" y="20.2" width="1.6" height="3.0" fill="#d8d8d8"/>
       </g>
   </svg>
   <text x="59.00" y="189.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">Cap-Adapter-SOT23-10</text>

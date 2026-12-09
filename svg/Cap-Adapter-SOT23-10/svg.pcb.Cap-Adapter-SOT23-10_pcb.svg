@@ -10,6 +10,6 @@
  </g>
  <g id="silkscreen">
   <rect x="0.1" y="0.1" width="9.96" height="12.5" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
-  <text x="5.08" y="2.2" font-family="OCRA" font-size="1.1" fill="#f0f0f0" text-anchor="middle" stroke="none">C4 254 pF</text>
+  <text x="5.08" y="2.2" font-family="OCRA" font-size="1.1" fill="#f0f0f0" text-anchor="middle" stroke="none">C4 254 pF (3x0603)</text>
  </g>
 </svg>
