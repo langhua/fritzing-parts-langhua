@@ -2,12 +2,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" viewBox="0 0 10.16 12.7">
  <g id="copper1">
   <g id="copper0">
-   <rect x="3.830" y="2.500" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
-   <rect x="5.430" y="2.500" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
-   <rect x="3.830" y="5.100" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
-   <rect x="5.430" y="5.100" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
-   <rect x="3.830" y="7.700" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
-   <rect x="5.430" y="7.700" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="3.830" y="5.115" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="5.115" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="3.830" y="6.075" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="6.075" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="3.830" y="7.035" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
+   <rect x="5.430" y="7.035" width="0.900" height="0.550" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
   </g>
  </g>
 </svg>
