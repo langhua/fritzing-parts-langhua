@@ -42,6 +42,10 @@ r"""★ 前置闸门：**摆位先于入网**（规则正文：库仓 `docs/brea
      与 `audit_layout` ④ 同一份实现 ✓），两个方向都超 `BODY_TOL_MM` 才报 ✗（**贴边不算** ✓）。
      ⚠ 如实 ✓：框 = 画布内容包围盒 ⇒ 比"看得见的塑料"略大 ✓；量不到框的件**会报出来** ⚠
      （不静默 ✓，但不算违规 ✓）。
+  ⑩ **已知「设计如此」的悬空脚**（`FLOAT_ALLOW` ✓，2026-12-09 加 ✓）：①里"既没插孔也没接线"
+     一律算 ✗，但有的件**物理上就插不满** —— 例：`C4`（10 脚转接板）占满 `col8/col11` 两列的
+     5 个孔后**没有空孔给抽头线** ✗，中缝又**只容得下一排针**（用户实测 ✓）⇒ 只插 8 只、
+     2 只挂中缝 ✓。这类脚**列出来但不判违规** ✓（名单写死在常量里 ✗ 不静默放过 ✗）。
 
 几何一律**调库里的同一份实现** ✓：孔坐标 `bb_compare.hole_xy` ✓（与 `bb_probe`／`bb_compare`
 同源 ✓）、元件盘心与 svg 尺寸 `part_box` ✓（与 `bb_route4`／`render_pcb` 同源 ✓）——
@@ -91,6 +95,13 @@ BODY_TOL_MM = 0.5          # ★ ⑨ 的容差 = "件与件**本体框**重叠"�
 #   `C1`（蓝色 10 nF 电容）的本体框左边那一截是**空画布**，而 `R1` 的右腿末端正好伸到那块空白里
 #   ⇒ 两框叠 1.36 × 2.40 mm ✗，可图上根本不碰 ✓。★ 只放这两只，别扩大 ✗（新叠的照报 ✓）。
 BODY_ALLOW = {("C1", "R1")}
+# ★ 已知「**设计如此**的悬空脚」✓（2026-12-09 用户实测 ✓，① 不算违规，只列出来 ✓）：
+#   `C4` = `Cap-Adapter-SOT23-10`（10 脚，2 列 × 5 行）。它占满 `col8`/`col11` 两列的 5 个孔后
+#   **没有空孔给抽头线** ✗；中缝又**只容得下一排针**（两排针插不进去 ✗，用户拿实物试过 ✓）
+#   ⇒ 只插 8 只（`row E/D/C/B`），剩下 2 只（`connector0`/`connector9`）**挂在中缝里** ✓，
+#     空出来的 `pin8A`/`pin11A` 正好插两根抽头线 ✓。
+#   ★ 名单是**逐脚写死**的 ✗ 不是按件放过 ✗（别的脚照查 ✓）。
+FLOAT_ALLOW = {("C4", "connector0"), ("C4", "connector9")}
                            #   取 0.10mm（= 半个线宽）：Fritzing 里手拖的线会**吸附**到引脚上 ✓，
                            #   生成的线是算出来的（误差 ~1e-6）✓ ⇒ 0.10 已经很宽 ✓；
                            #   真出错时是 mm 级（实测那次 5.51mm ✗）⇒ 不会误报也不会漏 ✓。
@@ -385,6 +396,7 @@ def main(argv):
                 net_of_pin[(str(ref), str(pname))] = net
 
     nopad, miss, notreal, far, farpin, exempt = [], [], [], [], [], []
+    floated = []                        # ⓘ `FLOAT_ALLOW` 里「设计如此」的悬空脚 ✓（不算违规 ✓）
     opened = []                         # 网表里就没有这只脚 ⇒ 悬空是设计如此 ✓（只报告 ✓）
     dup, plug_net, n_inst = {}, {}, 0
     sh, sh_ck, sh_zero = [], [0], [0]   # ⑥：脚距残差／参与比对的脚数／`(0,0)` 跳过数 ✓
@@ -462,8 +474,10 @@ def main(argv):
                 #   ⇒ 只**报告**不算错 ✓；有网表却没接 ⇒ 判错 ✗（那是真漏接 ✓）。
                 if nets_path and _net_of(ttl, cid) is None:
                     opened.append(key)
+                elif (ttl, cid) in FLOAT_ALLOW:
+                    floated.append(key)              # 设计如此（中缝里那两只 ✓）⇒ 只报告 ✓
                 else:
-                    nopad.append(key)                    # 既没落孔、也没接线 ⇒ 没到位 ✗
+                    nopad.append(key)                # 既没落孔、也没接线 ⇒ 没到位 ✗
                 continue
             if not tg:
                 # ★★ 2026-10-18 修 ✗（用户点出来的）：这里原来是**无条件豁免** ✗ ——
@@ -601,6 +615,9 @@ def main(argv):
     if opened:
         print("   · 悬空 %d 只（**网表里没有它** ⇒ 设计如此 ✓ 不算错）：%s"
               % (len(opened), ", ".join(opened[:6])))
+    if floated:
+        print("   · 悬空 %d 只（**`FLOAT_ALLOW` 里登记的「物理插不满」** ⇒ 设计如此 ✓ 不算错）：%s"
+              % (len(floated), ", ".join(floated[:6])))
     # ★★ ⑧ 板件孔声明 ↔ 各件孔连接（2026-12-08 加 ✓，用户"点 pin29A 却 pin29F 一起亮"点出来的 ✗）
     mirror_bad, _want, _got = board_mirror(sroot, board)
     ok &= rep("⑧", "板件的孔声明 = 各件自己的孔连接（双向一一对应）", mirror_bad,
