@@ -10,7 +10,4 @@
    <rect x="5.430" y="7.700" width="0.900" height="1.000" rx="0.08" fill="#F7BF13" stroke="#B98900" stroke-width="0.06"/>
   </g>
  </g>
- <g id="silkscreen">
-  <rect x="0.1" y="0.1" width="9.96" height="12.5" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
- </g>
 </svg>
