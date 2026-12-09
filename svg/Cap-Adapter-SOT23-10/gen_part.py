@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Generate **`Cap-Adapter-SOT23-10`** —— `SOT23-10` 转接小板 ＋ 板上**三只 `0603`** 并联成 254 pF。
+"""Generate **`Cap-Adapter-SOT23-10`** —— `SOT23-10` 转接小板 ＋ 板上**三只 `0603`**（各自独立）。
 
-★ **为什么是三只**（用户 2026-12-09 ✓）：**没有 254 pF 这个单只规格** ✗ ——
-  目标是 `160 ∥ 47 ∥ 47 = 254 pF`（手上正好有这三只 `0603` C0G ✓）。
-  并联 ⇒ 走线要点：**同侧 5 个焊盘先连成一条 bus**（图上画成一条铜箔），三只再把两条 bus 桥起来 ✓。
+★ **三只怎么接**（用户 2026-12-09 定 ✓）：板上**没有 bus** ——
+  ① `1–10` = 160 pF、② `2–9` = 47 pF、③ `3–8` = 47 pF；`4/5/6/7` **空脚、无效** ✓。
+  三只并联（`254 pF`）是**面包板那两列 bus** 把同侧焊盘连起来做成的 ✓（板上不画铜箔 ✗）。
+  ★ 而且 `.fzp` 里**一个 `<bus>` 都不许写** ✗✗ —— Fritzing 的 `<bus>` = "这几个脚**短接**"，
+  写了之后点任意一只脚整块板 10 只全亮 ✗（用户截图指出 ✓）；电容不是短接，
+  多脚件根本表达不了"两脚之间有一只电容" ✗ ⇒ 电容**只画、不建模** ✓。
 
 **为什么做成"一个整体件"** ✓（见 `data-acquisition.md` §10.24）：
 Fritzing 的**面包板视图**没法把 SMD 件"贴"到另一只件的焊盘上 ✗ ——
@@ -13,10 +16,10 @@ Fritzing 的**面包板视图**没法把 SMD 件"贴"到另一只件的焊盘上
 ```
         ●1（不用）            ●10（不用）
          ○ ┌────────────────┐ ○
-         ○ │▮▮▓ 160 ▓▮▮     │ ○      ← 三只 0603 并联（长轴横跨两列，行距 0.95mm ✓）
-         ○ │▮▮▓  47 ▓▮▮     │ ○
-         ○ │▮▮▓  47 ▓▮▮     │ ○
-        ●5 ───── 焊盘 ───── ●6         ← **这两只是连接器**（相距 7.62 mm = 3 × 2.54 ✓）
+         ○ │▮▮▓ 160 ▓▮▮     │ ○      ← `1–10` = 160 pF（各行一对，互不相连 ✓）
+         ○ │▮▮▓  47 ▓▮▮     │ ○      ← `2–9`  = 47 pF
+         ○ │▮▮▓  47 ▓▮▮     │ ○      ← `3–8`  = 47 pF
+        ●5 ───── 焊盘 ───── ●6         ← `4/5/6/7` 空脚（板上没接东西 ✓）
            └────────────────┘
               ← 10.16 mm →   ↑ 12.7 mm
 ```
@@ -24,7 +27,7 @@ Fritzing 的**面包板视图**没法把 SMD 件"贴"到另一只件的焊盘上
 ★ 连接器 **10 只**（= 10 个过孔，`connector0`…`connector9` = 丝印 `1`…`10` ✓）
   —— ★ 2026-12-09 用户定（A 方案 ✓）：只留 2 只脚时，另外 8 个孔在 Fritzing 里
   **永远是金色、插不插面包板都不变** ✗（用户截图指出 ✓）；做成 10 只后插进去全都变绿 ✓。
-  内部 **5+5 总线**（左列 5 孔 = 一端、右列 5 孔 = 另一端 ✓ 就是板上那条铜箔 ⇒ 电气上仍是**两端器件** ✓）。
+  ★ **没有内部总线** ✗（见上）：10 只脚各自独立，Fritzing 里互不相连 ✓。
 ★ 板尺寸 / 孔位 / 焊盘位与 `SOT23-10-Adapter` **完全一致**（10.16 × 12.7 mm，两列过孔 7.62 mm）✓
   ⇒ 换件时落点不动 ✓。
 
@@ -71,11 +74,15 @@ CONN = [("connector0", "L", 0, "1"), ("connector1", "L", 1, "2"), ("connector2",
         ("connector8", "R", 1, "9"), ("connector9", "R", 0, "10")]
 # ★★ 2026-12-09 用户再纠正 ✗✗：**板上没有 bus** —— 三只电容是**各自独立**的，
 #   ① `1–10` = 160 pF、② `2–9` = 47 pF、③ `3–8` = 47 pF；**其余 4 只脚（4/5/6/7）是空的、无效** ✓。
-#   （我第一版把"同侧 5 个焊盘连成一串"当成事实画进了图里 ✗ —— 那是**面包板那两列**干的事，
-#     不是板上铜箔 ✗。三只并联靠的是插进 `col2`/`col5` 两条 bus ⇒ 图上不能画板上 bus ✗。）
-BUSES = [("cap_160", ["connector0", "connector9"]),      # 1 – 10
-         ("cap_47a", ["connector1", "connector8"]),      # 2 – 9
-         ("cap_47b", ["connector2", "connector7"])]      # 3 – 8
+#   ★★ 而且 **`.fzp` 里一个 `<bus>` 都不能写** ✗✗ —— Fritzing 的 `<bus>` 是"**这几个脚短接**"的意思 ✗：
+#      写上 `1–10` 之后，点任意一只脚整块板 10 只全亮 ✗（用户截图指出 ✓）——
+#      因为三只电容把左右两列并联起来，Fritzing 就当成"整块板是一个节点" ✗。
+#      电容不是"短接"，**多脚件根本没法表达"两个脚之间有一只电容"** ✗（Fritzing 的网表只认连通关系）。
+#   ⇒ 本件就是"**10 只各自独立的脚 ＋ 板上画着三只电容**"✓（板是板、电容是电容 —— 网表里不建电容 ✓）。
+#     三只并联怎么做？**靠面包板那两列 bus** ✓（用户就是这么用的 ✓）。
+CAP_PAIRS = [("cap_160", "160", "connector0", "connector9"),      # 1 – 10
+             ("cap_47a", "47", "connector1", "connector8"),      # 2 – 9
+             ("cap_47b", "47", "connector2", "connector7")]      # 3 – 8
 UNUSED = ("connector3", "connector4", "connector5", "connector6")   # 4/5/6/7 = 空脚 ✓
 
 CAP_Y = PAD_Y[4]                 # 电容焊在第 5 排（最下一排）的两个焊盘之间 ✓
@@ -162,8 +169,8 @@ def schematic_svg():
         · 左列 `1,2,3` 与右列 `10,9,8` 三个高度各画**一只电容符号**（极板 ＋ 引线）✓
         · `4/5`（左）`6/7`（右）只画一小段**空脚**（板上本来就没接 ✓）
         · 底部一行注解 `254 pF = 160(1-10) + 47(2-9) + 47(3-8)` ✓
-      ⚠ Fritzing 仍会在 1-10 / 2-9 / 3-8 之间画它的"同网提示线"（件内 bus 决定的 ✗ 关不掉），
-        但那几条线现在正好**压在电容符号上**，看起来就是"这两只脚之间有个电容" ✓。
+      ⚠ 这一版**没有内部总线** ✓ ⇒ Fritzing 不会在三对脚之间画"同网提示线" ✓，
+        也不会把整块板并成一个节点 ✓（点哪只脚只亮那一只 / 那一条面包板 bus ✓）。
     """
     ROWS = [18.0, 50.0, 82.0, 120.0, 150.0]              # 左列 1..5 / 右列 10..6 的高度 ✓
     PLATE_A, PLATE_B = 56.0, 64.0                        # 电容两块极板 ✓
@@ -252,9 +259,9 @@ def fzp_xml():
     conns = []
     for cid, side, idx, name in CONN:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
-        note = (" (spare: not connected on the board)"
-                if cid in UNUSED else
-                " (cap terminal '%s')" % next(b for b, m in BUSES if cid in m))
+        pair = next((v for _n, v, a, b in CAP_PAIRS if cid in (a, b)), None)
+        note = (" (spare: nothing on the board)" if cid in UNUSED
+                else " (one plate of the %s pF on the board)" % pair)
         conns.append(
             '  <connector id="%s" name="%s" type="male">\n'
             '   <description>Header hole %s at %.2f, %.2f%s</description>\n'
@@ -266,10 +273,6 @@ def fzp_xml():
             '<p layer="copper1" svgId="%spad"/></pcbView>\n'
             '   </views>\n'
             '  </connector>\n' % (cid, name, name, hx, hy, note, cid, cid, cid, cid, cid))
-    buses = "".join(
-        '  <bus id="%s">\n%s  </bus>\n'
-        % (bid, "".join('   <nodeMember connectorId="%s"/>\n' % c for c in members))
-        for bid, members in BUSES)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
@@ -290,9 +293,11 @@ def fzp_xml():
         '  <property name="voltage">50V</property>\n'
         '  <property name="part number">Cap-Adapter-SOT23-10</property>\n'
         ' </properties>\n'
-        ' <description>Three 0603 C0G capacitors (160 pF + 47 pF + 47 pF = %s) in parallel on a '
-        'SOT23-10 / MSOP-10 to 2.54 mm breakout carrier (both columns bussed). Only the two '
-        'header holes of the bottom row (7.62 mm apart) are exposed as connectors.'
+        ' <description>Carrier board (SOT23-10 / MSOP-10 to 2.54 mm breakout) with three independent '
+        '0603 C0G capacitors soldered on it: pins 1-10 = 160 pF, 2-9 = 47 pF, 3-8 = 47 pF; '
+        'pins 4, 5, 6, 7 are not connected on the board. All ten header holes are connectors, '
+        'but there is no internal bus in this part: the capacitors are drawn, not modeled, so '
+        'each pin stays its own net in Fritzing (parallel them with the breadboard columns).'
         '</description>\n'
         ' <views>\n'
         '  <iconView>\n'
@@ -321,12 +326,8 @@ def fzp_xml():
         ' <connectors>\n'
         '%s'
         ' </connectors>\n'
-        ' <buses>\n'
-        '%s'
-        ' </buses>\n'
         '</module>\n'
-        % (PART_ID, VALUE, VALUE, ICON_REF, BB_REF, SCHEM_REF, PCB_REF,
-           "".join(conns), buses))
+        % (PART_ID, VALUE, ICON_REF, BB_REF, SCHEM_REF, PCB_REF, "".join(conns)))
 
 
 def main():
