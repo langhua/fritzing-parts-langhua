@@ -1,59 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="9.5mm" height="12.7mm" viewBox="0 0 374.0 500.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" viewBox="0 0 400.0 500.0">
  <g id="breadboard">
-  <rect x="0" y="0" width="374.0" height="500.0" fill="#00aa44" stroke="#00772f" stroke-width="3"/>
-  <path d="M 129.0,185.2 L 95.0,185.2 L 95.0,60.0 L 60.0,60.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 129.0,222.6 L 95.0,222.6 L 95.0,160.0 L 60.0,160.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 129.0,260.0 L 95.0,260.0 L 95.0,260.0 L 60.0,260.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 129.0,297.4 L 95.0,297.4 L 95.0,360.0 L 60.0,360.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 129.0,334.8 L 95.0,334.8 L 95.0,460.0 L 60.0,460.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 245.0,334.8 L 279.0,334.8 L 279.0,460.0 L 314.0,460.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 245.0,297.4 L 279.0,297.4 L 279.0,360.0 L 314.0,360.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 245.0,260.0 L 279.0,260.0 L 279.0,260.0 L 314.0,260.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 245.0,222.6 L 279.0,222.6 L 279.0,160.0 L 314.0,160.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 245.0,185.2 L 279.0,185.2 L 279.0,60.0 L 314.0,60.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="118.0" y="162.2" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="118.0" y="199.6" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="118.0" y="237.0" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="118.0" y="274.4" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="118.0" y="311.8" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="234.0" y="311.8" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="234.0" y="274.4" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="234.0" y="237.0" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="234.0" y="199.6" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <rect x="234.0" y="162.2" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
-  <circle id="connector0pin" connectorname="1" cx="60.0" cy="60.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="60.0" cy="60.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector1pin" connectorname="2" cx="60.0" cy="160.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="60.0" cy="160.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector2pin" connectorname="3" cx="60.0" cy="260.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="60.0" cy="260.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector3pin" connectorname="4" cx="60.0" cy="360.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="60.0" cy="360.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector4pin" connectorname="5" cx="60.0" cy="460.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="60.0" cy="460.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector5pin" connectorname="6" cx="314.0" cy="460.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="314.0" cy="460.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector6pin" connectorname="7" cx="314.0" cy="360.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="314.0" cy="360.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector7pin" connectorname="8" cx="314.0" cy="260.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="314.0" cy="260.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector8pin" connectorname="9" cx="314.0" cy="160.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="314.0" cy="160.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <circle id="connector9pin" connectorname="10" cx="314.0" cy="60.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
-  <circle cx="314.0" cy="60.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
-  <text x="187.0" y="30" font-family="OCRA" font-size="26" fill="#ffffff" text-anchor="middle" stroke="none">SOT23-10</text>
-  <text x="187.0" y="490" font-family="OCRA" font-size="26" fill="#ffffff" text-anchor="middle" stroke="none">0.95mm</text>
-  <circle cx="60.0" cy="34" r="7" fill="#ffffff" stroke="none"/>
-  <text x="96.0" y="68.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">1</text>
-  <text x="96.0" y="168.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">2</text>
-  <text x="96.0" y="268.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">3</text>
-  <text x="96.0" y="368.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">4</text>
-  <text x="96.0" y="468.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">5</text>
-  <text x="278.0" y="468.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">6</text>
-  <text x="278.0" y="368.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">7</text>
-  <text x="278.0" y="268.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">8</text>
-  <text x="278.0" y="168.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">9</text>
-  <text x="278.0" y="68.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">10</text>
+  <rect x="0" y="0" width="400.0" height="500.0" fill="#00aa44" stroke="#00772f" stroke-width="3"/>
+  <path d="M 141.0,175.2 L 96.0,175.2 L 96.0,50.0 L 50.0,50.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 141.0,212.6 L 96.0,212.6 L 96.0,150.0 L 50.0,150.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 141.0,250.0 L 96.0,250.0 L 96.0,250.0 L 50.0,250.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 141.0,287.4 L 96.0,287.4 L 96.0,350.0 L 50.0,350.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 141.0,324.8 L 96.0,324.8 L 96.0,450.0 L 50.0,450.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 259.0,324.8 L 304.0,324.8 L 304.0,450.0 L 350.0,450.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 259.0,287.4 L 304.0,287.4 L 304.0,350.0 L 350.0,350.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 259.0,250.0 L 304.0,250.0 L 304.0,250.0 L 350.0,250.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 259.0,212.6 L 304.0,212.6 L 304.0,150.0 L 350.0,150.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 259.0,175.2 L 304.0,175.2 L 304.0,50.0 L 350.0,50.0" fill="none" stroke="#0a9b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130.0" y="152.2" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="130.0" y="189.6" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="130.0" y="227.0" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="130.0" y="264.4" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="130.0" y="301.8" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="248.0" y="301.8" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="248.0" y="264.4" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="248.0" y="227.0" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="248.0" y="189.6" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="248.0" y="152.2" width="22.0" height="46.0" rx="4" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="2"/>
+  <circle id="connector0pin" connectorname="1" cx="50.0" cy="50.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="50.0" cy="50.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector1pin" connectorname="2" cx="50.0" cy="150.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="50.0" cy="150.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector2pin" connectorname="3" cx="50.0" cy="250.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="50.0" cy="250.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector3pin" connectorname="4" cx="50.0" cy="350.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="50.0" cy="350.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector4pin" connectorname="5" cx="50.0" cy="450.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="50.0" cy="450.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector5pin" connectorname="6" cx="350.0" cy="450.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="350.0" cy="450.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector6pin" connectorname="7" cx="350.0" cy="350.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="350.0" cy="350.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector7pin" connectorname="8" cx="350.0" cy="250.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="350.0" cy="250.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector8pin" connectorname="9" cx="350.0" cy="150.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="350.0" cy="150.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <circle id="connector9pin" connectorname="10" cx="350.0" cy="50.0" r="32.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle cx="350.0" cy="50.0" r="14.0" fill="#eeeeee" stroke="#b98900" stroke-width="2"/>
+  <text x="200.0" y="40" font-family="OCRA" font-size="24" fill="#ffffff" text-anchor="middle" stroke="none">SOT23-10</text>
+  <text x="200.0" y="482" font-family="OCRA" font-size="24" fill="#ffffff" text-anchor="middle" stroke="none">0.95mm</text>
+  <circle cx="50.0" cy="26" r="7" fill="#ffffff" stroke="none"/>
+  <text x="86.0" y="58.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">1</text>
+  <text x="86.0" y="158.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">2</text>
+  <text x="86.0" y="258.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">3</text>
+  <text x="86.0" y="358.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">4</text>
+  <text x="86.0" y="458.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">5</text>
+  <text x="314.0" y="458.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">6</text>
+  <text x="314.0" y="358.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">7</text>
+  <text x="314.0" y="258.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">8</text>
+  <text x="314.0" y="158.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">9</text>
+  <text x="314.0" y="58.0" font-family="OCRA" font-size="22" fill="#ffffff" text-anchor="middle" stroke="none">10</text>
  </g>
 </svg>

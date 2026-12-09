@@ -9,11 +9,11 @@
  <properties>
   <property name="family">breakout board</property>
   <property name="package">THT 2x5-pin (2.54mm)</property>
-  <property name="size">9.5 x 12.7 mm</property>
+  <property name="size">10.16 x 12.7 mm</property>
   <property name="pitches">0.95 mm (SMD) to 2.54 mm (header)</property>
   <property name="part number">SOT23-10-Adapter</property>
  </properties>
- <description>SOT23-10 / MSOP-10 to 2.54 mm breakout carrier, 9.5 x 12.7 mm. Five 2.54 mm holes on each side (left top-to-bottom 1-2-3-4-5, right top-to-bottom 10-9-8-7-6) and two columns of 0.95 mm SMD pads in the middle.</description>
+ <description>SOT23-10 / MSOP-10 to 2.54 mm breakout carrier, 10.16 x 12.7 mm. Five 2.54 mm holes on each side (left top-to-bottom 1-2-3-4-5, right top-to-bottom 10-9-8-7-6) and two columns of 0.95 mm SMD pads in the middle.</description>
  <views>
   <iconView>
    <layers image="icon/SOT23-10-Adapter_icon.svg">
@@ -40,7 +40,7 @@
  </views>
  <connectors>
   <connector id="connector0" name="1" type="male">
-   <description>Channel 1 (header hole at 60.00, 60.00)</description>
+   <description>Channel 1 (header hole at 50.00, 50.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
@@ -48,7 +48,7 @@
    </views>
   </connector>
   <connector id="connector1" name="2" type="male">
-   <description>Channel 2 (header hole at 60.00, 160.00)</description>
+   <description>Channel 2 (header hole at 50.00, 150.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
@@ -56,7 +56,7 @@
    </views>
   </connector>
   <connector id="connector2" name="3" type="male">
-   <description>Channel 3 (header hole at 60.00, 260.00)</description>
+   <description>Channel 3 (header hole at 50.00, 250.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
@@ -64,7 +64,7 @@
    </views>
   </connector>
   <connector id="connector3" name="4" type="male">
-   <description>Channel 4 (header hole at 60.00, 360.00)</description>
+   <description>Channel 4 (header hole at 50.00, 350.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
@@ -72,7 +72,7 @@
    </views>
   </connector>
   <connector id="connector4" name="5" type="male">
-   <description>Channel 5 (header hole at 60.00, 460.00)</description>
+   <description>Channel 5 (header hole at 50.00, 450.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
@@ -80,7 +80,7 @@
    </views>
   </connector>
   <connector id="connector5" name="6" type="male">
-   <description>Channel 6 (header hole at 314.00, 460.00)</description>
+   <description>Channel 6 (header hole at 350.00, 450.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
@@ -88,7 +88,7 @@
    </views>
   </connector>
   <connector id="connector6" name="7" type="male">
-   <description>Channel 7 (header hole at 314.00, 360.00)</description>
+   <description>Channel 7 (header hole at 350.00, 350.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
@@ -96,7 +96,7 @@
    </views>
   </connector>
   <connector id="connector7" name="8" type="male">
-   <description>Channel 8 (header hole at 314.00, 260.00)</description>
+   <description>Channel 8 (header hole at 350.00, 250.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
@@ -104,7 +104,7 @@
    </views>
   </connector>
   <connector id="connector8" name="9" type="male">
-   <description>Channel 9 (header hole at 314.00, 160.00)</description>
+   <description>Channel 9 (header hole at 350.00, 150.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
@@ -112,7 +112,7 @@
    </views>
   </connector>
   <connector id="connector9" name="10" type="male">
-   <description>Channel 10 (header hole at 314.00, 60.00)</description>
+   <description>Channel 10 (header hole at 350.00, 50.00)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>

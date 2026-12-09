@@ -43,12 +43,15 @@ PCB_REF = "pcb/%s_pcb.svg" % PART_ID
 SCHEM_SVG = "svg.schematic.%s_schematic.svg" % PART_ID
 PCB_SVG = "svg.pcb.%s_pcb.svg" % PART_ID
 
-# ── 几何（单位 = 0.001 in；9.5 mm = 374.0、12.7 mm = 500.0）──
-W, H = 374.0, 500.0
-HOLE_X = {"L": 60.0, "R": 314.0}                 # 两列过孔（距边 ≈1.5 mm）
-HOLE_Y = [60.0, 160.0, 260.0, 360.0, 460.0]      # 2.54 mm 间距（100 单位 ✓）
-PAD_X = {"L": 129.0, "R": 245.0}                 # 0.95 mm 间距的两列 SMD 焊盘
-PAD_Y = [185.2, 222.6, 260.0, 297.4, 334.8]      # 0.95 mm 间距（37.4 单位 ✓）
+# ── 几何（单位 = 0.001 in；10.16 mm = 400.0、12.7 mm = 500.0）──
+# ★★ 2026-12-09 修 ✗（用户截图：右列过孔落在两列**中间** ✗）：两列过孔的间距**必须是
+#   2.54 mm 的**整数倍** ✓ —— 第一版画成 9.5 mm 宽、两列相距 6.45 mm（= 2.54 格的 2.54 倍 ✗）
+#   ⇒ 一列插进去、另一列必然卡在两列之间 ✗。改 **10.16 mm 宽、两列相距 7.62 mm（3 格 ✓）**。
+W, H = 400.0, 500.0
+HOLE_X = {"L": 50.0, "R": 350.0}                 # 距边 1.27 mm；两列相距 7.62 mm = 3 × 2.54 ✓
+HOLE_Y = [50.0, 150.0, 250.0, 350.0, 450.0]      # 2.54 mm 间距（100 单位 ✓）
+PAD_X = {"L": 141.0, "R": 259.0}                 # 0.95 mm 间距的两列 SMD 焊盘（居中 ✓）
+PAD_Y = [175.2, 212.6, 250.0, 287.4, 324.8]      # 0.95 mm 间距（37.4 单位 ✓）
 PAD_W, PAD_H = 22.0, 46.0
 
 # 10 个通道：左列上→下 1..5、右列上→下 10..6（照实物丝印 ✓）
@@ -60,7 +63,7 @@ R_OUT, R_HOLE = 32.0, 14.0                       # 金环 / 暗孔（与 `nanoDL
 
 def breadboard_svg():
     s = '<?xml version="1.0" encoding="utf-8"?>\n'
-    s += ('<svg xmlns="http://www.w3.org/2000/svg" width="9.5mm" height="12.7mm" '
+    s += ('<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" '
           'viewBox="0 0 %.1f %.1f">\n' % (W, H))
     s += ' <g id="breadboard">\n'
     s += ('  <rect x="0" y="0" width="%.1f" height="%.1f" fill="#00aa44" '
@@ -69,7 +72,7 @@ def breadboard_svg():
     for i, (name, side, idx) in enumerate(PINS):
         hx, hy = HOLE_X[side], HOLE_Y[idx]
         px, py = PAD_X[side], PAD_Y[idx]
-        mid = 95.0 if side == "L" else 279.0
+        mid = 96.0 if side == "L" else 304.0
         s += ('  <path d="M %.1f,%.1f L %.1f,%.1f L %.1f,%.1f L %.1f,%.1f" fill="none" '
               'stroke="#0a9b46" stroke-width="10" stroke-linecap="round" '
               'stroke-linejoin="round"/>\n' % (px, py, mid, py, mid, hy, hx, hy))
@@ -88,11 +91,11 @@ def breadboard_svg():
         s += ('  <circle cx="%.1f" cy="%.1f" r="%.1f" fill="#eeeeee" stroke="#b98900" '
               'stroke-width="2"/>\n' % (hx, hy, R_HOLE))
     # 丝印：`SOT23-10` / `0.95mm` / 编号 / 1 脚圆点
-    s += ('  <text x="%.1f" y="30" font-family="OCRA" font-size="26" fill="#ffffff" '
+    s += ('  <text x="%.1f" y="40" font-family="OCRA" font-size="24" fill="#ffffff" '
           'text-anchor="middle" stroke="none">SOT23-10</text>\n' % (W / 2))
-    s += ('  <text x="%.1f" y="490" font-family="OCRA" font-size="26" fill="#ffffff" '
+    s += ('  <text x="%.1f" y="482" font-family="OCRA" font-size="24" fill="#ffffff" '
           'text-anchor="middle" stroke="none">0.95mm</text>\n' % (W / 2))
-    s += '  <circle cx="%.1f" cy="34" r="7" fill="#ffffff" stroke="none"/>\n' % (HOLE_X["L"])
+    s += '  <circle cx="%.1f" cy="26" r="7" fill="#ffffff" stroke="none"/>\n' % (HOLE_X["L"])
     for name, side, idx in PINS:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
         tx = hx + (36 if side == "L" else -36)
@@ -139,7 +142,7 @@ def schematic_svg():
 def pcb_svg():
     """过孔件：10 个 2.0 mm 焊盘 / 1.0 mm 孔，2.54 mm 脚距；丝印 9.5×12.7 外廓 ✓"""
     s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="9.5mm" height="12.7mm" '
+         '<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="12.7mm" '
          'viewBox="0 0 9.5 12.7">\n')
     s += ' <g id="copper1">\n  <g id="copper0">\n'
     for i, (name, side, idx) in enumerate(PINS):
@@ -152,7 +155,7 @@ def pcb_svg():
     s += ' <g id="silkscreen">\n'
     s += ('  <rect x="0.1" y="0.1" width="9.3" height="12.5" fill="none" stroke="#f0f0f0" '
           'stroke-width="0.12"/>\n')
-    s += ('  <text x="4.75" y="2.2" font-family="OCRA" font-size="0.9" fill="#f0f0f0" '
+    s += ('  <text x="5.08" y="2.2" font-family="OCRA" font-size="0.9" fill="#f0f0f0" '
           'text-anchor="middle" stroke="none">SOT23-10</text>\n')
     s += ' </g>\n</svg>\n'
     return s
@@ -201,11 +204,11 @@ def fzp_xml():
         ' <properties>\n'
         '  <property name="family">breakout board</property>\n'
         '  <property name="package">THT 2x5-pin (2.54mm)</property>\n'
-        '  <property name="size">9.5 x 12.7 mm</property>\n'
+        '  <property name="size">10.16 x 12.7 mm</property>\n'
         '  <property name="pitches">0.95 mm (SMD) to 2.54 mm (header)</property>\n'
         '  <property name="part number">SOT23-10-Adapter</property>\n'
         ' </properties>\n'
-        ' <description>SOT23-10 / MSOP-10 to 2.54 mm breakout carrier, 9.5 x 12.7 mm. '
+        ' <description>SOT23-10 / MSOP-10 to 2.54 mm breakout carrier, 10.16 x 12.7 mm. '
         'Five 2.54 mm holes on each side (left top-to-bottom 1-2-3-4-5, right top-to-bottom '
         '10-9-8-7-6) and two columns of 0.95 mm SMD pads in the middle.</description>\n'
         ' <views>\n'
