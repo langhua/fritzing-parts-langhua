@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="Cap-Adapter-SOT23-10">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>Cap on SOT23-10 Adapter</title>
+ <label>C</label>
+ <date>2026-12-09</date>
+ <tags><tag>capacitor</tag><tag>adapter</tag><tag>SOT23-10</tag><tag>C0G</tag><tag>resonance</tag><tag>13.56MHz</tag></tags>
+ <properties>
+  <property name="family">Capacitor</property>
+  <property name="package">0603 on 10.16 x 12.7 mm carrier</property>
+  <property name="capacitance" showInLabel="yes">254 pF</property>
+  <property name="tolerance">±5%</property>
+  <property name="dielectric">C0G/NP0</property>
+  <property name="voltage">50V</property>
+  <property name="part number">Cap-Adapter-SOT23-10</property>
+ </properties>
+ <description>0603 capacitor (C0G, 254 pF) soldered on a SOT23-10 / MSOP-10 to 2.54 mm breakout carrier. Only the two header holes of the bottom row (7.62 mm apart) are exposed as connectors.</description>
+ <views>
+  <iconView>
+   <layers image="icon/Cap-Adapter-SOT23-10_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/Cap-Adapter-SOT23-10_breadboard.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/Cap-Adapter-SOT23-10_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/Cap-Adapter-SOT23-10_pcb.svg">
+    <layer layerId="copper1"/>
+    <layer layerId="copper0"/>
+    <layer layerId="silkscreen"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="1" type="male">
+   <description>Header hole 1 at 50.00, 450.00</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pad"/><p layer="copper1" svgId="connector0pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="2" type="male">
+   <description>Header hole 2 at 350.00, 450.00</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector1pad"/><p layer="copper1" svgId="connector1pad"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

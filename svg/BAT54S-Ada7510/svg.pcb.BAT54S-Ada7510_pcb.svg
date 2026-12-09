@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="7.5mm" height="10mm" viewBox="0 0 7.5 10">
+ <g id="copper1">
+  <g id="copper0">
+   <circle id="connector0pad" connectorname="1" cx="1.210" cy="1.270" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
+   <circle cx="1.210" cy="1.270" r="0.45" fill="#0d0d0d" stroke="none"/>
+   <circle id="connector1pad" connectorname="2" cx="6.290" cy="1.270" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
+   <circle cx="6.290" cy="1.270" r="0.45" fill="#0d0d0d" stroke="none"/>
+   <circle id="connector2pad" connectorname="3" cx="3.750" cy="1.270" r="1.0" fill="none" stroke="#f7bf13" stroke-width="0.5"/>
+   <circle cx="3.750" cy="1.270" r="0.45" fill="#0d0d0d" stroke="none"/>
+  </g>
+ </g>
+ <g id="silkscreen">
+  <rect x="0.1" y="0.1" width="7.3" height="9.8" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+  <text x="3.75" y="2.6" font-family="OCRA" font-size="1.0" fill="#f0f0f0" text-anchor="middle" stroke="none">BAT54S</text>
+ </g>
+</svg>

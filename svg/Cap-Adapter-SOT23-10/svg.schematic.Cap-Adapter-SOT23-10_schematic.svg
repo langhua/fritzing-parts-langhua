@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.4in" viewBox="0 0 100 80">
+ <g id="schematic">
+  <rect x="20" y="10" width="60" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="0.9"/>
+  <line x1="46" y1="28" x2="46" y2="52" stroke="#000000" stroke-width="2.2"/>
+  <line x1="54" y1="28" x2="54" y2="52" stroke="#000000" stroke-width="2.2"/>
+  <line class="pin" id="connector0pin" connectorname="1" fill="none" stroke="#787878" stroke-width="0.75" stroke-linecap="round" x1="0" y1="40" x2="46" y2="40"/>
+  <rect class="terminal" id="connector0terminal" x="0" y="40" width="0.0001" height="0.0001" stroke="none" stroke-width="0" fill="none"/>
+  <line class="pin" id="connector1pin" connectorname="2" fill="none" stroke="#787878" stroke-width="0.75" stroke-linecap="round" x1="100" y1="40" x2="54" y2="40"/>
+  <rect class="terminal" id="connector1terminal" x="100" y="40" width="0.0001" height="0.0001" stroke="none" stroke-width="0" fill="none"/>
+  <text x="24" y="36" fill="#8C8C8C" font-family="DroidSans" font-size="7" text-anchor="start">1</text>
+  <text x="76" y="36" fill="#8C8C8C" font-family="DroidSans" font-size="7" text-anchor="end">2</text>
+  <text x="8" y="34" fill="#8C8C8C" font-family="DroidSans" font-size="7" text-anchor="middle">1</text>
+  <text x="92" y="34" fill="#8C8C8C" font-family="DroidSans" font-size="7" text-anchor="middle">2</text>
+  <text x="50" y="66" fill="#8C8C8C" font-family="DroidSans" font-size="6" text-anchor="middle">254 pF</text>
+ </g>
+</svg>
