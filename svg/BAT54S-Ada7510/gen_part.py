@@ -67,17 +67,20 @@ def breadboard_svg():
     for cx, cy in SMD:
         s += ('  <rect x="%.1f" y="%.1f" width="44" height="46" rx="4" fill="#c9c9c9" '
               'stroke="#8c8c8c" stroke-width="2"/>\n' % (cx - 22, cy - 23))
-    # `BAT54S` 本体（黑色 SOT-23 ＋ 三条腿）—— 这是"空板"和"器件"的区别所在 ✓
-    s += ('  <rect x="108" y="228" width="80" height="76" rx="6" fill="#1b1b1b" '
-          'stroke="#000000" stroke-width="3"/>\n')
-    for x1, y1, x2, y2 in ((112, 300, 104, 316), (148, 190, 147.6, 206), (184, 300, 192, 316)):
-        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#c9c9c9" '
-              'stroke-width="12" stroke-linecap="round"/>\n' % (x1, y1, x2, y2))
-    s += ('  <circle cx="118" cy="240" r="6" fill="#d8d8d8" stroke="none"/>\n')
-    s += ('  <text x="148" y="262" font-family="OCRA" font-size="26" fill="#e8e8e8" '
-          'text-anchor="middle" stroke="none">BAT54S</text>\n')
-    s += ('  <text x="148" y="292" font-family="OCRA" font-size="22" fill="#9fd0a0" '
-          'text-anchor="middle" stroke="none">KL4</text>\n')
+    # `BAT54S` 本体 = **直接照抄 `BAT54S` 那个件的 icon 图形** ✓（用户 2026-12-09 定 ✓：
+    #   「面包板上应该贴的是 BAT54S 的 icon」✓）—— 黑本体 ＋ `KL4` ＋ 三条腿，缩放到
+    #   三条腿正好压住三个 SMD 焊盘 ✓（腿距 8.4 icon 单位 ↔ 焊盘 74.7 单位 ⇒ k≈8.893）
+    K, TX, TY = 8.893, 5.36, 109.7
+    s += '  <g transform="translate(%.3f,%.3f) scale(%.4f)">\n' % (TX, TY, K)
+    s += ('   <rect x="8" y="11.8" width="16" height="7.2" rx="1" ry="1" fill="#303030" '
+          'stroke="none"/>\n')
+    s += '   <circle cx="11.8" cy="17.6" r="0.8" fill="#c0c0c0" stroke="none"/>\n'
+    s += ('   <text x="16.5" y="17.2" font-family="sans-serif" font-size="4.5" '
+          'font-weight="bold" fill="#c0c0c0" text-anchor="middle">KL4</text>\n')
+    s += '   <rect x="10.6" y="19.0" width="2.4" height="2.4" fill="#8d8c8c"/>\n'
+    s += '   <rect x="19.0" y="19.0" width="2.4" height="2.4" fill="#8d8c8c"/>\n'
+    s += '   <rect x="14.8" y="9.4" width="2.4" height="2.4" fill="#8d8c8c"/>\n'
+    s += '  </g>\n'
     # 丝印编号（左→右 `1 3 2` ✓）＋ 过孔（连接点 = 圆心 ✓）
     for cid, cx in sorted(PAD_X.items()):
         s += ('  <text x="%.1f" y="132" font-family="OCRA" font-size="52" fill="#ffffff" '
@@ -92,49 +95,71 @@ def breadboard_svg():
 
 
 def schematic_svg():
-    """3 脚方框 ＋ 脚名（框内）＋ 编号（框外）"""
+    """**直接照抄 `BAT54S` 那个件的原理图** ✓（用户 2026-12-09 定 ✓：双脚肖特基符号）
+
+    —— 三只脚的一一对应：`connector0`=脚 1（A1）、`connector1`=脚 2（K2）、`connector2`=脚 3（中点）✓
+       （与 `BAT54S_SOT23_1` 同号同序 ✓ ⇒ 图形逐字节可用 ✓）
+    """
     s = ('<?xml version="1.0" encoding="utf-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.4in" '
-         'viewBox="0 0 100 80">\n')
+         '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" '
+         'width="0.6477778in" height="0.3278889in" viewBox="0 0 58.3 29.51" '
+         'xml:space="preserve">\n')
     s += ' <g id="schematic">\n'
-    s += ('  <polygon points="25,15 75,15 75,65 25,65" fill="#FFFFFF" stroke="#000000" '
-          'stroke-width="0.9"/>\n')
-    for cid, y, name in (("connector0", 30.0, "1"), ("connector2", 40.0, "3"),
-                         ("connector1", 50.0, "2")):
+    s += ('  <polygon fill="#FFFFFF" stroke="#000000" stroke-width="0.9" stroke-linecap="round" '
+          'points="14.75,14.76 29.15,14.76 43.55,14.76 43.55,7.56 43.55,0.36 14.75,0.36 '
+          '14.75,7.56"/>\n')
+    seg = [("14.75", "7.56", "19.07", "7.56"), ("19.07", "7.56", "19.07", "4.68"),
+           ("19.07", "4.68", "24.11", "7.56"), ("24.11", "7.56", "19.07", "10.44"),
+           ("19.07", "10.44", "19.07", "7.56"), ("24.11", "4.68", "24.11", "7.56"),
+           ("24.11", "7.56", "24.11", "10.44"), ("39.23", "4.68", "39.23", "7.56"),
+           ("39.23", "7.56", "39.23", "10.44"), ("39.23", "7.56", "34.19", "10.44"),
+           ("34.19", "4.68", "39.23", "7.56"), ("34.19", "10.44", "34.19", "7.56"),
+           ("34.19", "7.56", "34.19", "4.68"), ("34.19", "7.56", "29.15", "7.56"),
+           ("29.15", "7.56", "24.11", "7.56"), ("43.55", "7.56", "39.23", "7.56"),
+           ("29.15", "14.76", "29.15", "7.56")]
+    for x1, y1, x2, y2 in seg:
+        s += ('  <line fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" '
+              'x1="%s" y1="%s" x2="%s" y2="%s"/>\n' % (x1, y1, x2, y2))
+    for cid, name, x1, y1, x2, y2, tx, ty in (
+            ("connector0", "1", "0.35", "7.56", "14.75", "7.56", "6.86", "6.51"),
+            ("connector1", "2", "57.951", "7.56", "43.55", "7.56", "50.06", "6.51"),
+            ("connector2", "3", "29.15", "29.159", "29.15", "14.76", "26.0", "27.8")):
         s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" stroke="#787878" '
-              'stroke-width="0.75" stroke-linecap="round" x1="0" y1="%.1f" x2="25" y2="%.1f"/>\n'
-              % (cid, name, y, y))
-        s += ('  <rect class="terminal" id="%sterminal" x="0" y="%.1f" width="0.0001" '
-              'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n' % (cid, y))
-        s += ('  <text x="29" y="%.1f" fill="#8C8C8C" font-family="DroidSans" font-size="6" '
-              'text-anchor="start">%s</text>\n' % (y + 2.5, name))
-        s += ('  <text x="8" y="%.1f" fill="#8C8C8C" font-family="DroidSans" font-size="6" '
-              'text-anchor="middle">%s</text>\n' % (y - 2.5, name))
-    s += ('  <text x="50" y="42" fill="#000000" font-family="DroidSans" font-size="6" '
-          'text-anchor="middle">BAT54S</text>\n')
+              'stroke-width="0.75" stroke-linecap="round" x1="%s" y1="%s" x2="%s" y2="%s"/>\n'
+              % (cid, name, x1, y1, x2, y2))
+        s += ('  <rect class="terminal" id="%sterminal" x="%s" y="%s" width="0.0001" '
+              'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
+              % (cid, x1, y1))
+        s += ('  <text transform="matrix(1 0 0 1 %s %s)" fill="#8C8C8C" '
+              'font-family="DroidSans" font-size="2.5">%s</text>\n' % (tx, ty, name))
     s += ' </g>\n</svg>\n'
     return s
 
 
 def pcb_svg():
-    s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="7.5mm" height="10mm" '
-         'viewBox="0 0 7.5 10">\n')
-    s += ' <g id="copper1">\n  <g id="copper0">\n'
-    for cid, cx in sorted(PAD_X.items()):
-        x = cx / 1000.0 * 25.4
-        y = PAD_Y / 1000.0 * 25.4
-        s += ('   <circle id="%spad" connectorname="%s" cx="%.3f" cy="%.3f" r="1.0" '
-              'fill="none" stroke="#f7bf13" stroke-width="0.5"/>\n'
-              % (cid, PAD_NAME[cid], x, y))
-        s += '   <circle cx="%.3f" cy="%.3f" r="0.45" fill="#0d0d0d" stroke="none"/>\n' % (x, y)
-    s += '  </g>\n </g>\n'
-    s += ' <g id="silkscreen">\n'
-    s += ('  <rect x="0.1" y="0.1" width="7.3" height="9.8" fill="none" stroke="#f0f0f0" '
-          'stroke-width="0.12"/>\n')
-    s += ('  <text x="3.75" y="2.6" font-family="OCRA" font-size="1.0" fill="#f0f0f0" '
-          'text-anchor="middle" stroke="none">BAT54S</text>\n')
-    s += ' </g>\n</svg>\n'
+    """**直接照抄 `BAT54S` 那个件的 PCB** ✓（用户 2026-12-09 定 ✓：SOT-23 三块贴片焊盘）
+
+    三只脚正好对上三块焊盘 ✓：`connector0pin`（脚 1，左下）、`connector1pin`（脚 2，右下）、
+    `connector2pin`（脚 3，上中）✓；丝印是板框 ＋ 极性点 ✓（原件的图就是这样 ✓）。
+    """
+    s = ('<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
+         '<svg xmlns="http://www.w3.org/2000/svg" width="3.0mm" height="2.9mm" '
+         'viewBox="0 0 300 290" id="svg2">\n')
+    s += ('  <g id="copper1">\n'
+          '    <rect width="80" height="90" x="15" y="200" id="connector0pin" '
+          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n'
+          '    <rect width="80" height="90" x="205" y="200" id="connector1pin" '
+          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n'
+          '    <rect width="80" height="90" x="110" y="0" id="connector2pin" '
+          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n'
+          '  </g>\n')
+    s += ('  <g id="silkscreen">\n'
+          '    <rect width="290" height="90" x="5" y="100" '
+          'style="fill:none;stroke:#ffffff;stroke-width:10;stroke-opacity:1"/>\n'
+          '    <circle cx="55" cy="195" r="10" '
+          'style="fill:#ffffff;fill-opacity:1;stroke:none"/>\n'
+          '  </g>\n')
+    s += '</svg>\n'
     return s
 
 
@@ -163,11 +188,10 @@ def fzp_xml():
             '    <breadboardView><p layer="breadboard" svgId="%spin"/></breadboardView>\n'
             '    <schematicView><p layer="schematic" svgId="%spin" '
             'terminalId="%sterminal"/></schematicView>\n'
-            '    <pcbView><p layer="copper0" svgId="%spad"/>'
-            '<p layer="copper1" svgId="%spad"/></pcbView>\n'
+            '    <pcbView><p layer="copper1" svgId="%spin"/></pcbView>\n'
             '   </views>\n'
             '  </connector>\n' % (cid, PAD_NAME[cid], PAD_NAME[cid], cx, PAD_Y,
-                                   cid, cid, cid, cid, cid))
+                                   cid, cid, cid, cid))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
@@ -206,9 +230,8 @@ def fzp_xml():
         '  </schematicView>\n'
         '  <pcbView>\n'
         '   <layers image="%s">\n'
-        '    <layer layerId="copper1"/>\n'
-        '    <layer layerId="copper0"/>\n'
         '    <layer layerId="silkscreen"/>\n'
+        '    <layer layerId="copper1"/>\n'
         '   </layers>\n'
         '  </pcbView>\n'
         ' </views>\n'
