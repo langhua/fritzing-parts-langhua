@@ -134,5 +134,8 @@
         <instance moduleIdRef="SOT23-Adapter-7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/SOT23-Adapter-7510.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="SOT23-10-Adapter" path="C:/Users/huaru/Documents/Fritzing/parts/user/SOT23-10-Adapter.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>
