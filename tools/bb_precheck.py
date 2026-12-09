@@ -34,6 +34,14 @@ r"""★ 前置闸门：**摆位先于入网**（规则正文：库仓 `docs/brea
      ⇒ 现在对每只"接线不插孔"的脚，把它声明的每根导线的**那一端坐标**取出来，
      与它的**接线点**（＝ `anchors()` 算出的 `connectorNpin` 中心，即 Fritzing 的
      `calcTerminalPoint` 口径 ✓）比距离，超 `WIRE_TOL_MM` 就报 ✗。
+  ⑨ **件与件的本体不能重叠** ✓（2026-12-09 加 ✓，用户"`C4` 和 `L1` 位置有重叠，
+     没有检查出来吗？"点出来的 ✗）：①–⑧ 全都**只看脚**（脚落孔、一孔一脚、bus…）
+     ⇒ 两块**板子本体重叠**而脚各在各的孔上时，**一条都报不出来** ✗✗ ——
+     实测 `C4`（254 pF 板）压在线圈板 `20.5,44.8..105.5,129.8` 上 **10.2 × 2.3 mm** ✗，
+     而本闸门全绿 ✓ 放行 ✓。⇒ 现在逐对量**本体框**（`part_box.body_box` ＋ `place`，
+     与 `audit_layout` ④ 同一份实现 ✓），两个方向都超 `BODY_TOL_MM` 才报 ✗（**贴边不算** ✓）。
+     ⚠ 如实 ✓：框 = 画布内容包围盒 ⇒ 比"看得见的塑料"略大 ✓；量不到框的件**会报出来** ⚠
+     （不静默 ✓，但不算违规 ✓）。
 
 几何一律**调库里的同一份实现** ✓：孔坐标 `bb_compare.hole_xy` ✓（与 `bb_probe`／`bb_compare`
 同源 ✓）、元件盘心与 svg 尺寸 `part_box` ✓（与 `bb_route4`／`render_pcb` 同源 ✓）——
@@ -78,6 +86,11 @@ SHAPE_TOL_MM = 2.0         # ★ ⑥ 的容差 = "**同件内**脚距 vs 元件�
                            #     本阈值抓的是 **脚距错 ≥ 4 mm** ✗（1 mm 级的小压扁**有意放过**✓ ——
                            #     用户对 `R1` 就判"没问题"✓，机器不该比人更严 ✗）。
 WIRE_TOL_MM = 0.10         # ★ ⑦ 的容差 = "导线自己那一端 vs 该脚的接线点" ✓
+BODY_TOL_MM = 0.5          # ★ ⑨ 的容差 = "件与件**本体框**重叠"（两边都超它才算 ✗ —— 贴边不算 ✓）
+# ★ 已知「框叠、但画出来并不碰」的一对 ✓（2026-12-09 人眼看图确认 ✓，不算违规 ✓）：
+#   `C1`（蓝色 10 nF 电容）的本体框左边那一截是**空画布**，而 `R1` 的右腿末端正好伸到那块空白里
+#   ⇒ 两框叠 1.36 × 2.40 mm ✗，可图上根本不碰 ✓。★ 只放这两只，别扩大 ✗（新叠的照报 ✓）。
+BODY_ALLOW = {("C1", "R1")}
                            #   取 0.10mm（= 半个线宽）：Fritzing 里手拖的线会**吸附**到引脚上 ✓，
                            #   生成的线是算出来的（误差 ~1e-6）✓ ⇒ 0.10 已经很宽 ✓；
                            #   真出错时是 mm 级（实测那次 5.51mm ✗）⇒ 不会误报也不会漏 ✓。
@@ -376,6 +389,7 @@ def main(argv):
     dup, plug_net, n_inst = {}, {}, 0
     sh, sh_ck, sh_zero = [], [0], [0]   # ⑥：脚距残差／参与比对的脚数／`(0,0)` 跳过数 ✓
     wired, wire_noref = [], []          # ⑦：接线脚的（导线, 偏差 mm）／拿不到接线点的脚 ✓
+    box9, box9_miss = [], []            # ⑨：本体框 `(标题, (x0,y0,x1,y1))`／量不到框的件 ✓
     wends = wire_ends_of(sroot)         # ⑦：导线两端坐标表 ✓（上面那个函数 ✓）
     for e in sroot.iter("instance"):
         mid = e.get("moduleIdRef") or ""
@@ -401,9 +415,20 @@ def main(argv):
         lg_tips = leg_tips(fzp)
         name2cid = {}
         if os.path.isfile(fzp):
-            for c in ET.parse(fzp).getroot().iter("connector"):
+            fzp_root = ET.parse(fzp).getroot()
+            for c in fzp_root.iter("connector"):
                 if c.get("name"):
                     name2cid[c.get("name")] = c.get("id")
+            # ⑨ 本体框 = 画布尺寸 × 内容包围盒（`part_box.body_box` ✓）＋ 实例矩阵（`place` ✓）
+            #   ★ 与 `audit_layout` ④／`bb_route4` **同一份实现** ✓（✗ 本脚本不自己造几何 ✗）
+            lay9 = fzp_root.find(".//breadboardView/layers")
+            img9 = lay9.get("image") if lay9 is not None else None
+            svg9 = pbox.resolve_svg(fzp, img9)
+            b9 = pbox.body_box(svg9) if svg9 else None
+            if b9 is None:
+                box9_miss.append("%s（%s）" % (ttl, os.path.basename(svg9) if svg9 else img9))
+            else:
+                box9.append((ttl, pbox.place(loc, tf, b9)))
 
         def _net_of(ttl, cid):
             """脚 → 网名 ✓（先按 connectorId ✓；网表里可能写的是**脚名**（如 `1`/`2`）⇒ 再按名字 ✓）"""
@@ -586,6 +611,30 @@ def main(argv):
     if mirror_bad:
         print("      —— ✗ 过期/缺失的孔声明会让 Fritzing **按孔建网** ⇒ 两条 bus 被假连接并到一起 ✗"
               "（修法：以**各件自己**的 `<connect>` 为准重写板件那一份 ✓）")
+    # ★★ ⑨ 件与件本体不重叠（2026-12-09 加 ✓，用户"`C4` 和 `L1` 位置有重叠，没有检查出来吗？"）
+    #   ①–⑧ 全都只看**脚** ⇒ 两块板子本体叠在一起、而脚各在各的孔上时一条都报不出来 ✗✗
+    #   ⇒ 逐对量本体框 ✓；两个方向都超 `BODY_TOL_MM` 才算 ✗（**贴边不算** ✓）。
+    tol9 = BODY_TOL_MM / SK_MM
+    ovl = []
+    for a in range(len(box9)):
+        for b in range(a + 1, len(box9)):
+            t1, r1 = box9[a]
+            t2, r2 = box9[b]
+            if (t1, t2) in BODY_ALLOW or (t2, t1) in BODY_ALLOW:
+                continue
+            dx = min(r1[2], r2[2]) - max(r1[0], r2[0])
+            dy = min(r1[3], r2[3]) - max(r1[1], r2[1])
+            if dx > tol9 and dy > tol9:
+                ovl.append((t1, t2, dx * SK_MM, dy * SK_MM))
+    ok &= rep("⑨", "件与件的本体不重叠（容差 %.2f mm ✓，贴边不算 ✓）" % BODY_TOL_MM, ovl,
+              "；".join("%s × %s 叠了 %.2f × %.2f mm" % (t1, t2, dx, dy)
+                        for t1, t2, dx, dy in ovl[:6]))
+    if ovl:
+        print("      —— ✗ 两块板子**实物插不进**（腿在各自的孔上 ✓ 但本体互相压着 ✗）"
+              "⇒ 挪开其中一个（`bb_precheck` 只报，不替你选位置 ✓）")
+    if box9_miss:
+        print("   ⚠ ⑨ 量不到本体框 %d 件（不算违规 ✓）：%s"
+              % (len(box9_miss), ", ".join(box9_miss[:6])))
     print("⇒ %s **%s**" % ("✓" if ok else "✗",
                           "允许布线（摆位到位 ✓）" if ok else
                           "不准布线（先把脚落到孔上／把重叠的挪开 —— §A.4／§A.5 ✗）"))
