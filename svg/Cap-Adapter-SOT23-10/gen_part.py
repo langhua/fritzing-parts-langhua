@@ -21,8 +21,10 @@ Fritzing 的**面包板视图**没法把 SMD 件"贴"到另一只件的焊盘上
               ← 10.16 mm →   ↑ 12.7 mm
 ```
 
-★ 连接器只有 **2 只**（`connector0` = `pin5`、`connector1` = `pin6`），其余 8 个孔只当丝印画着 ✓
-  —— 这样插到面包板上就是"一颗两端器件"，不会像 10 脚件那样留 8 个悬空脚 ✓。
+★ 连接器 **10 只**（= 10 个过孔，`connector0`…`connector9` = 丝印 `1`…`10` ✓）
+  —— ★ 2026-12-09 用户定（A 方案 ✓）：只留 2 只脚时，另外 8 个孔在 Fritzing 里
+  **永远是金色、插不插面包板都不变** ✗（用户截图指出 ✓）；做成 10 只后插进去全都变绿 ✓。
+  内部 **5+5 总线**（左列 5 孔 = 一端、右列 5 孔 = 另一端 ✓ 就是板上那条铜箔 ⇒ 电气上仍是**两端器件** ✓）。
 ★ 板尺寸 / 孔位 / 焊盘位与 `SOT23-10-Adapter` **完全一致**（10.16 × 12.7 mm，两列过孔 7.62 mm）✓
   ⇒ 换件时落点不动 ✓。
 
@@ -59,8 +61,20 @@ R_OUT, R_HOLE = 32.0, 14.0
 # 10 个通道的编号（只用于丝印 ✓）：左列上→下 1..5、右列上→下 10..6
 PIN_NUM = [("L", 0, "1"), ("L", 1, "2"), ("L", 2, "3"), ("L", 3, "4"), ("L", 4, "5"),
            ("R", 4, "6"), ("R", 3, "7"), ("R", 2, "8"), ("R", 1, "9"), ("R", 0, "10")]
-# 真正接出去的两只（最下一排 ⇒ 与线圈内圈焊盘同一行 ✓）
-CONN = [("connector0", "L", 4, "1"), ("connector1", "R", 4, "2")]
+# ★ 2026-12-09 用户定（A 方案 ✓）：**10 个过孔全是真正的脚** ——
+#   只留 2 只脚时，另外 8 个孔在 Fritzing 里"永远是金色、插不插面包板都不变" ✗（用户截图指出 ✓）；
+#   做成 10 只脚后插进面包板全都变绿 ✓、点一下就亮网 ✓。
+#   代价：原理图符号从"电容符号"变成**10 脚方框**（Fritzing 要求每只脚在每个视图里都有图形 ✗ 绕不开），
+#        并加 **5+5 内部总线**（同侧 5 个焊盘是一个节点 ✓，就是板上那条铜箔）。
+CONN = [("connector0", "L", 0, "1"), ("connector1", "L", 1, "2"), ("connector2", "L", 2, "3"),
+        ("connector3", "L", 3, "4"), ("connector4", "L", 4, "5"),
+        ("connector5", "R", 4, "6"), ("connector6", "R", 3, "7"), ("connector7", "R", 2, "8"),
+        ("connector8", "R", 1, "9"), ("connector9", "R", 0, "10")]
+# 内部总线：左列 5 个焊盘 = 一端、右列 5 个焊盘 = 另一端 ✓
+BUSES = [("bus_a", ["connector0", "connector1", "connector2", "connector3", "connector4"]),
+         ("bus_b", ["connector5", "connector6", "connector7", "connector8", "connector9"])]
+# 真正接线出去的两只（最下一排 ⇒ 与线圈内圈焊盘同一行 ✓）
+USED = ("connector4", "connector5")
 
 CAP_Y = PAD_Y[4]                 # 电容焊在第 5 排（最下一排）的两个焊盘之间 ✓
 
@@ -137,37 +151,46 @@ def breadboard_svg():
 
 
 def schematic_svg():
-    """电容符号：两条极板 ＋ 两根引线（脚名在框内、编号在框外 ✓）"""
+    """**10 脚方框**（不是电容符号 ✗ —— 10 个过孔都是真脚就必须每只脚都有图形 ✓）
+
+    ★ 版式照抄 `SOT23-10-Adapter` 的原理图（同一套坐标 ⇒ `schem_check` 的"编号贴框外、
+      逆时针"那几条只可能一起过或一起挂 ✓）：左列 1..5 上→下、右列 6..10 下→上 ✓。
+    """
     s = ('<?xml version="1.0" encoding="utf-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.4in" '
-         'viewBox="0 0 100 80">\n')
+         '<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.7in" '
+         'viewBox="0 0 100 140">\n')
     s += ' <g id="schematic">\n'
-    s += ('  <rect x="20" y="10" width="60" height="60" fill="#FFFFFF" stroke="#000000" '
+    s += ('  <rect x="20" y="10" width="60" height="120" fill="#FFFFFF" stroke="#000000" '
           'stroke-width="0.9"/>\n')
-    # 极板
-    s += '  <line x1="46" y1="28" x2="46" y2="52" stroke="#000000" stroke-width="2.2"/>\n'
-    s += '  <line x1="54" y1="28" x2="54" y2="52" stroke="#000000" stroke-width="2.2"/>\n'
-    # 引线（= 两只脚）
-    s += ('  <line class="pin" id="connector0pin" connectorname="1" fill="none" '
-          'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
-          'x1="0" y1="40" x2="46" y2="40"/>\n')
-    s += ('  <rect class="terminal" id="connector0terminal" x="0" y="40" width="0.0001" '
-          'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n')
-    s += ('  <line class="pin" id="connector1pin" connectorname="2" fill="none" '
-          'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
-          'x1="100" y1="40" x2="54" y2="40"/>\n')
-    s += ('  <rect class="terminal" id="connector1terminal" x="100" y="40" width="0.0001" '
-          'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n')
-    s += ('  <text x="24" y="36" fill="#8C8C8C" font-family="DroidSans" font-size="7" '
-          'text-anchor="start">1</text>\n')
-    s += ('  <text x="76" y="36" fill="#8C8C8C" font-family="DroidSans" font-size="7" '
-          'text-anchor="end">2</text>\n')
-    s += ('  <text x="8" y="34" fill="#8C8C8C" font-family="DroidSans" font-size="7" '
-          'text-anchor="middle">1</text>\n')
-    s += ('  <text x="92" y="34" fill="#8C8C8C" font-family="DroidSans" font-size="7" '
-          'text-anchor="middle">2</text>\n')
-    s += ('  <text x="50" y="66" fill="#8C8C8C" font-family="DroidSans" font-size="6" '
-          'text-anchor="middle">%s</text>\n' % VALUE)
+    ys = [20.0, 40.0, 60.0, 80.0, 100.0]                  # 左列 1..5
+    for i, (cid, side, idx, name) in enumerate(CONN):
+        if side == "L":
+            y = ys[idx]
+            s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" '
+                  'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
+                  'x1="0.0" y1="%.1f" x2="20.0" y2="%.1f"/>\n' % (cid, name, y, y))
+            s += ('  <rect class="terminal" id="%sterminal" x="0.0" y="%.1f" width="0.0001" '
+                  'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
+                  % (cid, y))
+            s += ('  <text x="24.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+                  'font-size="7" text-anchor="start">%s</text>\n' % (y + 3, name))
+            s += ('  <text x="8.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+                  'font-size="7" text-anchor="middle">%s</text>\n' % (y - 3, name))
+        else:
+            y = ys[idx]
+            s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" '
+                  'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
+                  'x1="100.0" y1="%.1f" x2="80.0" y2="%.1f"/>\n' % (cid, name, y, y))
+            s += ('  <rect class="terminal" id="%sterminal" x="100.0" y="%.1f" width="0.0001" '
+                  'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n'
+                  % (cid, y))
+            s += ('  <text x="76.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+                  'font-size="7" text-anchor="end">%s</text>\n' % (y + 3, name))
+            s += ('  <text x="92.0" y="%.1f" fill="#8C8C8C" font-family="DroidSans" '
+                  'font-size="7" text-anchor="middle">%s</text>\n' % (y - 3, name))
+    # 值写在框外下方（框内的文字会被 schem_check 当成"引脚名" ✗ ⇒ 一个都不留在框里 ✓）
+    s += ('  <text x="50" y="138" fill="#8C8C8C" font-family="DroidSans" font-size="5.5" '
+          'text-anchor="middle">%s = 160+47+47</text>\n' % VALUE)
     s += ' </g>\n</svg>\n'
     return s
 
@@ -215,9 +238,11 @@ def fzp_xml():
     conns = []
     for cid, side, idx, name in CONN:
         hx, hy = HOLE_X[side], HOLE_Y[idx]
+        note = (" (used: cap terminal '%s')"
+                % ("A" if cid == "connector4" else "B")) if cid in USED else " (spare, same node as its column)"
         conns.append(
             '  <connector id="%s" name="%s" type="male">\n'
-            '   <description>Header hole %s at %.2f, %.2f</description>\n'
+            '   <description>Header hole %s at %.2f, %.2f%s</description>\n'
             '   <views>\n'
             '    <breadboardView><p layer="breadboard" svgId="%spin"/></breadboardView>\n'
             '    <schematicView><p layer="schematic" svgId="%spin" '
@@ -225,7 +250,11 @@ def fzp_xml():
             '    <pcbView><p layer="copper0" svgId="%spad"/>'
             '<p layer="copper1" svgId="%spad"/></pcbView>\n'
             '   </views>\n'
-            '  </connector>\n' % (cid, name, name, hx, hy, cid, cid, cid, cid, cid))
+            '  </connector>\n' % (cid, name, name, hx, hy, note, cid, cid, cid, cid, cid))
+    buses = "".join(
+        '  <bus id="%s">\n%s  </bus>\n'
+        % (bid, "".join('   <nodeMember connectorId="%s"/>\n' % c for c in members))
+        for bid, members in BUSES)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
@@ -277,8 +306,12 @@ def fzp_xml():
         ' <connectors>\n'
         '%s'
         ' </connectors>\n'
+        ' <buses>\n'
+        '%s'
+        ' </buses>\n'
         '</module>\n'
-        % (PART_ID, VALUE, VALUE, ICON_REF, BB_REF, SCHEM_REF, PCB_REF, "".join(conns)))
+        % (PART_ID, VALUE, VALUE, ICON_REF, BB_REF, SCHEM_REF, PCB_REF,
+           "".join(conns), buses))
 
 
 def main():
