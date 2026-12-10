@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="Cap-Adapter-SOT23-10-190pF">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>Cap 190 pF on SOT23-10 Adapter</title>
+ <label>C</label>
+ <date>2026-12-10</date>
+ <tags><tag>capacitor</tag><tag>adapter</tag><tag>SOT23-10</tag><tag>C0G</tag><tag>resonance</tag><tag>13.56MHz</tag></tags>
+ <properties>
+  <property name="family">Capacitor</property>
+  <property name="package">0603 on 10.16 x 12.7 mm carrier</property>
+  <property name="capacitance" showInLabel="yes">190 pF</property>
+  <property name="composition">160 pF + 30 pF (two 0603 in parallel)</property>
+  <property name="tolerance">±5%</property>
+  <property name="dielectric">C0G/NP0</property>
+  <property name="voltage">50V</property>
+  <property name="part number">Cap-Adapter-SOT23-10-190pF</property>
+ </properties>
+ <description>Carrier board (SOT23-10 / MSOP-10 to 2.54 mm breakout) with two independent 0603 C0G capacitors soldered on it: pins 1-10 = 160 pF, 2-9 = 30 pF (190 pF in parallel through the breadboard columns); pins 3, 4, 5, 6, 7, 8 are not connected on the board and the third capacitor site is left unsoldered. All ten header holes are connectors, but there is no internal bus in this part: the capacitors are drawn, not modeled, so each pin stays its own net in Fritzing (parallel them with the breadboard columns).</description>
+ <views>
+  <iconView>
+   <layers image="icon/Cap-Adapter-SOT23-10-190pF_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/Cap-Adapter-SOT23-10-190pF_breadboard.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/Cap-Adapter-SOT23-10-190pF_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/Cap-Adapter-SOT23-10-190pF_pcb.svg">
+    <layer layerId="copper1"/>
+    <layer layerId="copper0"/>
+    <layer layerId="silkscreen"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="1" type="male">
+   <description>Header hole 1 at 50.00, 50.00 (one plate of the 160 pF on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector1" name="2" type="male">
+   <description>Header hole 2 at 50.00, 150.00 (one plate of the 30 pF on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector2" name="3" type="male">
+   <description>Header hole 3 at 50.00, 250.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector3" name="4" type="male">
+   <description>Header hole 4 at 50.00, 350.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector4" name="5" type="male">
+   <description>Header hole 5 at 50.00, 450.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector5" name="6" type="male">
+   <description>Header hole 6 at 350.00, 450.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector6" name="7" type="male">
+   <description>Header hole 7 at 350.00, 350.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector7" name="8" type="male">
+   <description>Header hole 8 at 350.00, 250.00 (spare: nothing on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector8" name="9" type="male">
+   <description>Header hole 9 at 350.00, 150.00 (one plate of the 30 pF on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
+   </views>
+  </connector>
+  <connector id="connector9" name="10" type="male">
+   <description>Header hole 10 at 350.00, 50.00 (one plate of the 160 pF on the board)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>
+   </views>
+  </connector>
+ </connectors>
+</module>

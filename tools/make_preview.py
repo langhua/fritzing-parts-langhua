@@ -127,6 +127,9 @@ SHEETS = {
  #   面包板视图不能把 SMD 直接贴到转接板上 ✗ ⇒ 板与芯片合成一个件，芯片画在丝印层 ✓
  #   空板不能当器件用 ✗（之前台架图拿裸转接板冒充 `D4`，芯片其实没画）
  ("Cap-Adapter-SOT23-10", "Cap-Adapter-SOT23-10"),
+ # ★ 2026-12-10 新增 **190 pF** 那版 ✓（台架实测定的值，见 bench-instruments §B2c-9）
+ #   与 254 pF 那件几何/连接器逐字节相同 ⇒ 互换不挪位 ✓（板上只焊 160∥30，第 3 个焊位空着）
+ ("Cap-Adapter-SOT23-10-190pF", "Cap-Adapter-SOT23-10-190pF"),
  ("BAT54S-Ada7510", "BAT54S-Ada7510"),
  ("BAT54-Ada7510", "BAT54-Ada7510"),
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),

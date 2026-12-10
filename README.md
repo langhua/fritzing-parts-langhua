@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 139 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 140 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -61,7 +61,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（143 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（144 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -114,7 +114,8 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 | SH-1.0-3P-V | 1.0mm **3P 立贴母座**（板端 SMD 插座；icon = 厂商图纸俯视图 1:1 抄图后手工修，5.43×4.00mm；面包板 = 绿色转接板，3 个 2.54mm 排针） | `fzpz/SH-1.0-3P-V.fzpz` |
 | SOT23-Adapter-7510 | **SOT-23 → 2.54mm 转接小板**（7.5×10mm 绿板；一端 SOT-23 三焊盘、一端 3 个过孔；**面包板上三脚同一行、丝印左→右 `1 3 2`** ⇒ 不是 1-2-3 ✗；脚名 = 丝印编号 1/2/3） | `fzpz/SOT23-Adapter-7510.fzpz` |
 | SOT23-10-Adapter | **SOT23-10 / MSOP-10 → 2.54mm 转接小板**（**10.16×12.7mm** 绿板；中间两列 **0.95mm** SMD 焊盘、两侧各 5 个 2.54mm 过孔；**两列过孔相距 7.62mm = 3×2.54** ⇒ 面包板上正好插进相隔 3 格的孔 ✓；丝印 **左列上→下 `1 2 3 4 5`、右列上→下 `10 9 8 7 6`**；台架拿它当 `C4` 载体） | `fzpz/SOT23-10-Adapter.fzpz` |
-| Cap-Adapter-SOT23-10 | **254 pF 谐振电容板**（= `SOT23-10-Adapter` ＋ 板上已焊一颗 `0603`；**整体件**，面包板视图里是一块插得进面包板的板子 ✓；两端连接器 = 最下一排那两个过孔，相距 7.62mm；`VALUE` 常量在 `svg/Cap-Adapter-SOT23-10/gen_part.py`） | `fzpz/Cap-Adapter-SOT23-10.fzpz` |
+| Cap-Adapter-SOT23-10 | **254 pF 谐振电容板**（= `SOT23-10-Adapter` ＋ 板上已焊**三只** `0603`：`160+47+47`；**整体件**，面包板视图里是一块插得进面包板的板子 ✓；两端连接器 = 最下一排那两个过孔，相距 7.62mm；`VALUE` 常量在 `svg/Cap-Adapter-SOT23-10/gen_part.py`） | `fzpz/Cap-Adapter-SOT23-10.fzpz` |
+| Cap-Adapter-SOT23-10-190pF | **190 pF 谐振电容板**（= `SOT23-10-Adapter` ＋ 板上已焊**两只** `0603`：`160∥30`，第 3 个焊位空着；与 254 pF 那件**几何/10 个连接器逐字节相同** ⇒ 可互换、落点不动 ✓；2026-12-10 台架实测定值 `L=0.695µH`＋`D3`≈10.3pF ⇒ `f0=13.48MHz`；`VALUE` 常量在 `svg/Cap-Adapter-SOT23-10-190pF/gen_part.py`） | `fzpz/Cap-Adapter-SOT23-10-190pF.fzpz` |
 | BAT54S-Ada7510 | **BAT54S 钳位板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54S`（SOT-23，丝印 `KL4`）；**整体件**；7.5×10mm；3 个连接器与 `BAT54S_SOT23_1` 同号同序：`connector0`=丝印 `1`=`A1`、`connector1`=丝印 `2`=`K2`、`connector2`=丝印 `3`=中点 `K1+A2`；三个视图照抄 `BAT54S` ✓） | `fzpz/BAT54S-Ada7510.fzpz` |
 | BAT54-Ada7510 | **BAT54 二极管板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54`（SOT-23，丝印 `KL1`）；**整体件**；7.5×10mm；3 个连接器与 `BAT54_SOT23_1` 同号同序：`connector0`=丝印 `1`=`A`、`connector1`=丝印 `2`=`NC`、`connector2`=丝印 `3`=`K`；三个视图照抄 `BAT54` ✓） | `fzpz/BAT54-Ada7510.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |

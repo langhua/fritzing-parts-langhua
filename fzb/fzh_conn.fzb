@@ -140,6 +140,9 @@
         <instance moduleIdRef="Cap-Adapter-SOT23-10" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="Cap-Adapter-SOT23-10-190pF" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10-190pF.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="BAT54S-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54S-Ada7510.fzp">
             <views/>
         </instance>
