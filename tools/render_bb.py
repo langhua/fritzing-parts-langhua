@@ -49,13 +49,24 @@ def num(v, d=0.0):
 
 
 def inner(svg_text):
+    """取 svg 的**内容**（不含外层 `<svg>` 壳）。
+
+    ★ 2026-12-11 修 ✗：第三方件的 svg 常在**根元素**上声明命名空间（`xmlns:rdf` / `xmlns:cc` /
+      `xmlns:sodipodi` …），而内容里**用到了**这些前缀（`<metadata>` 里的 rdf、Inkscape 的
+      `sodipodi:namedview`）。只把内容掏出来内联到我们合成的文档里 ⇒ 这些声明跟着根元素一起丢了
+      ⇒ cairosvg / ElementTree 报 **`unbound prefix`** ✗（实测：RC522 那件 svg 一带进来就炸）。
+      ⇒ 把根元素上**所有 `xmlns:*` 声明**原样搬到包住内容的一层 `<g>` 上 ✓（内容一个字不动 ✓）。
+    """
     t = re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", svg_text)
     m = re.search(r"<svg\b[^>]*>", t, flags=re.S)
     if not m:
         return ""
+    decls = [d for d in re.findall(r'xmlns:[\w.-]+="[^"]*"', m.group(0))
+             if 'xmlns:xml=' not in d]           # `xml:` 是内置前缀，重复声明会报错 ✗
+    pre = ('<g %s>' % " ".join(decls)) if decls else ""
     body = t[m.end():]
     body = body[:body.rfind("</svg>")] if "</svg>" in body else body
-    return body
+    return pre + body + ("</g>" if pre else "")
 
 
 UNIT_MM = {"": 25.4 / 1000.0,          # ★ 无单位 = 1/1000 英寸 ✓（Fritzing 零件约定 ✓）
