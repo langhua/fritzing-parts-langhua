@@ -37,6 +37,16 @@ def main():
     actual = {p.name for p in FZPZ.glob("*.fzpz")}
     tokens = set(re.findall(r"([\w.*+-]+\.fzpz)", text))
 
+    # ★ 第三方件的 id（`tools/ext_parts.py` 清单里的）**不算**本仓的 `.fzpz` ✓
+    #   它们在 README 的「本地部署」里被点到名，但文件本体不入库（AGENTS §8：只登记清单）
+    #   ⇒ 不豁免会把"引用第三方件"误报成"表里写了不存在的文件" ✗（2026-12-11 踩到）
+    ext_ids = set()
+    try:
+        import ext_parts                                    # noqa: PLC0415
+        ext_ids = {e["id"] + ".fzpz" for e in ext_parts.EXT_PARTS if e.get("id")}
+    except Exception:                                       # noqa: BLE001
+        pass
+
     covered = set()
     for t in tokens:
         if "*" in t:
@@ -47,7 +57,7 @@ def main():
     missing, hinted = [], []                              # ① 漏登（真漏 / 只写了名字）
     for n in sorted(actual - covered):
         (hinted if _stem_mentioned(text, n) else missing).append(n)
-    wrong = sorted(t for t in tokens if "*" not in t and t not in actual)   # ② 写错
+    wrong = sorted(t for t in tokens if "*" not in t and t not in actual and t not in ext_ids)   # ② 写错
 
     problems = []
     print(f"fzpz/ 实有 {len(actual)} 个；README 里出现 {len(tokens)} 个文件名（含通配）")

@@ -177,6 +177,55 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 
 另：`svg/NFC-Coil/coil_4x4_array.svg` 为 φ19mm 4×4 阵列铜层 SVG（非独立元件）。
 
+## ★ 本地部署：三步装齐（本库件 ＋ 第三方件 ＋ 元件箱）
+
+换机器 / 重装 Fritzing 后，按这三步就能让「我的元件」和本仓一致 ✓：
+
+```bat
+py -3.13 tools\check_deploy.py --fix        :: ① 本库 144 件（按 moduleId 落到正确路径，覆盖前自动备份）
+py -3.13 tools\deploy_ext_parts.py          :: ② 第三方件（清单见 tools/ext_parts.py，先核 SHA-256 再装）
+py -3.13 tools\make_fzb.py                  :: ③ 元件箱（分类小节与 README 的预览图同源）
+```
+
+重启 Fritzing 生效 ✓。
+
+### ① 本库件：`check_deploy.py`
+
+按 `.fzp` 自己声明的 `moduleId` / `image=` 反推 Fritzing 的真实路径（`parts/user/<moduleId>.fzp`
+＋ `parts/svg/user/<view>/<名>.svg`），**不假设**仓库文件名就是 MINE 里的文件名 ✓
+（踩过的坑：照仓库名拷贝 ⇒ MINE 里多一份没人引用的残留、真正被引用的那份还是旧的 ✗）。
+
+### ② 第三方件：`deploy_ext_parts.py`（2026-12-11 加）
+
+开发中会用到的**第三方件**（如 `RFID-RC522-v3.fzpz`）零散分布在各家仓库里，本仓**只登记清单**
+（`tools/ext_parts.py`：URL ＋ **SHA-256** ＋ **许可** ＋ 用途），**文件本体不入库** ✓ ——
+`AGENTS.md` §8：不是我创建的素材入库即无授权传播 ✗。
+
+```bat
+py -3.13 tools\deploy_ext_parts.py --list          :: 看清单（不联网）
+py -3.13 tools\deploy_ext_parts.py --check         :: 只核对 MINE 里是否已装且一致
+py -3.13 tools\deploy_ext_parts.py --force         :: 已装也重装（先备份 ✓）
+py -3.13 tools\deploy_ext_parts.py --pin           :: 下载并打印 SHA-256（往清单里补校验值用）
+```
+
+纪律（脚本会拦 ✓，不是靠自觉）：
+
+| 规矩 | 行为 |
+|---|---|
+| 许可不明（空 / `?` / `unknown`）| **拒绝安装** ✗（AGENTS §4）|
+| 清单里没有 `sha256` | **拒绝安装** ✗ |
+| `sha256` 与下载到的文件不符 | **拒绝安装** ✗ 并打印两个值（上游换了文件 ⇒ 人工看一眼再改表 ✓，不静默跟着变）|
+| 覆盖已有文件 | 先备份到 `Documents\Fritzing\_deploy_backup_<时间戳>\` ✓（不删 ✗）|
+| 下载缓存 | `_extcache/`（已 gitignore ✓，装一次以后离线也能重装 ✓）|
+
+当前清单：**`RFID-RC522-v3`**（miguelbalboa/rfid，**Unlicense**，台架 RC522 场源要用它的面包板视图）。
+
+### ③ 元件箱：`make_fzb.py`
+
+把 README 里的分组变成 Fritzing 侧栏的箱（细节见上面「元件预览」一节）。
+
+## ★ 配套工具：PCB 版本差异视图（VS Code 扩展）
+
 ## ★ 配套工具：PCB 版本差异视图（VS Code 扩展）
 
 改板子时最想知道的一句话是「**这一版跟上一版到底差在哪儿**」✓ —— 本库自带一套工具回答它：

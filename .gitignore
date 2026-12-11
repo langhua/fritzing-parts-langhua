@@ -22,3 +22,6 @@ __pycache__/
 *.bak-*
 _scratch/
 
+# 第三方 Fritzing 元件的下载缓存（tools/deploy_ext_parts.py 用）
+# 清单（URL / SHA-256 / 许可）入库 ✓，文件本体不入库 ✓ —— AGENTS §8
+_extcache/
