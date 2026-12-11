@@ -87,6 +87,46 @@ def parse_fzp(text):
     return (mid.group(1) if mid else None), views
 
 
+# ★ 2026-12-11 加 ✓：**图层归一化**（第三方件的 svg 常常没有具名图层 ✗）
+#   为什么必须做 ✗：Fritzing 的**屏幕渲染**画整个 svg，但**导出 SVG** 只画 `layers image=` 指定的
+#   **具名图层**（`<g id="breadboard">` / `icon` / `schematic` / `copper0`）⇒ 图形散在图层外的件
+#   一导出就只剩针脚圈 ✗（实测：RC522 第三方件连图层都没有，188 个图形全在图层外）。
+#   ⇒ 安装前把这些视图的内容整体包一层具名 `<g id="…">` ✓（**一个图形都不动** ✓）。
+#   `pcb` 不用这个办法（它要 copper0/copper1 两层，硬包会放错层 ✗）⇒ 明确跳过 ✓。
+LAYER_OF = {"breadboard": "breadboard", "icon": "icon", "schematic": "schematic"}
+
+
+def with_layer(text, layer):
+    """把 svg 的全部内容包进 `<g id="layer">`（已有同名图层就先摘掉它的 id，避免重复 ✗）。"""
+    m = re.search(r"<svg\b[^>]*>", text, re.S)
+    end = text.rfind("</svg>")
+    if not m or end < 0:
+        return text, False                     # 结构认不出来 ⇒ 原样放过（不猜 ✓）
+    head, body, tail = text[:m.end()], text[m.end():end], text[end:]
+    changed = False
+    if re.search(r'<g\b[^>]*?\sid="%s"' % layer, body):
+        body, n = re.subn(r'(<g\b[^>]*?)\sid="%s"' % layer, r"\1", body)
+        changed = n > 0
+    return "%s\n<g id=\"%s\">%s</g>\n%s" % (head, layer, body, tail), True
+
+
+def normalize_svgs(views):
+    """把 (view, base, blob) 列表里的 svg 做图层归一化（**幂等** ✓：装/核对都走这一份）。"""
+    out, notes = [], []
+    for view, base, blob in views:
+        layer = LAYER_OF.get(view)
+        if layer is None:
+            out.append((view, base, blob))
+            continue
+        txt = blob.decode("utf-8", "replace")
+        fixed, ok = with_layer(txt, layer)
+        if ok and fixed != txt:
+            notes.append("%s/%s ← 补 `%s` 图层" % (view, base, layer))
+        out.append((view, base, fixed.encode("utf-8")))
+    return out, notes
+
+
+
 def backup(mine, files):
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     dst = os.path.join(os.path.dirname(mine.rstrip("\\/")), f"_deploy_backup_{stamp}")
@@ -171,6 +211,7 @@ def install(entry, mine, force):
     with zf:
         inside = {i.filename: zf.read(i.filename) for i in zf.infolist() if not i.is_dir()}
     mid, fzp_bytes, views, extra = plan(entry, inside)
+    views, notes = normalize_svgs(views)        # ★ 图层归一化（Fritzing 导出只画具名图层 ✓）
 
     user_dir = os.path.join(mine, "user")
     fzp_path = os.path.join(user_dir, mid + ".fzp")
@@ -196,6 +237,9 @@ def install(entry, mine, force):
         with open(path, "wb") as f:
             f.write(blob)
         print(f"      + {os.path.relpath(path, mine)}  ({len(blob)} B)")
+    for note in notes:
+        print(f"      · {note}（第三方件的 svg 没按 Fritzing 的图层约定组织 ⇒ 补一层，"
+              f"否则**导出 SVG** 里只剩针脚 ✗）")
     if extra:
         print(f"      · zip 里另有 {len(extra)} 个非引用条目，已跳过（{', '.join(extra[:3])}）")
     print(f"  ✓ {entry['id']}：装好（moduleId = {mid}）✓")
@@ -215,6 +259,7 @@ def check(entry, mine):
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         inside = {i.filename: zf.read(i.filename) for i in zf.infolist() if not i.is_dir()}
     mid, fzp_bytes, views, _extra = plan(entry, inside)
+    views, _notes = normalize_svgs(views)       # 与 install 同一份变换 ⇒ 比对才有意义 ✓
     problems = 0
     fzp_path = os.path.join(mine, "user", mid + ".fzp")
     if not os.path.exists(fzp_path):

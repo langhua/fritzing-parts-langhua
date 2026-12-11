@@ -254,6 +254,7 @@
 | **安装**：下载（缓存 `_extcache/`，gitignore）→ 核 SHA → 按 `moduleId` / `image=` 落进 MINE → 覆盖前备份 | `tools/deploy_ext_parts.py`（入库 ✓）|
 | **`.fzpz` 文件本体** | **不入库** ✗（`AGENTS §8`：不是我创建的一律不提交）|
 | **进元件箱** | `tools/make_fzb.py` 的 `EXT_SECTIONS`（例：`modules` 箱末节「第三方件（tools/ext_parts.py）」✓）|
+| **图层归一化** | 安装时自动把 `breadboard`/`icon`/`schematic` 三个视图的内容包一层 `<g id="<view>">` ✓ —— 第三方件常常没有具名图层，而 **Fritzing 导出 SVG 只画具名图层** ⇒ 不补的话导出的图里只剩针脚 ✗ |
 
 三条硬规矩（脚本拦 ✓，不靠自觉）：
 

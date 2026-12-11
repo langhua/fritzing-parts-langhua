@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <!-- Generator: Adobe Illustrator 15.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <svg xmlns="http://www.w3.org/2000/svg" x="0px" enable-background="new 0 0 141 72" width="59mm" xmlns:xml="http://www.w3.org/XML/1998/namespace" xml:space="preserve" viewBox="0 0 59 30.799999" height="30.799999mm" version="1.1" gorn="0"  id="Layer_1" y="0px">
+<g id="breadboard">
     <desc >
         <referenceFile >esp8266-ch340-ssd1306_bb.svg</referenceFile>
     </desc>
@@ -431,7 +432,7 @@
             <polygon points="122.398,5.566 120.54,7.425 120.54,-0.001 122.398,1.854 " fill="#454545" gorn="0.116.0.0"  id="polygon4137"/>
         </g>
     </g>
-    <g gorn="0.117"  id="breadboard">
+    <g gorn="0.117" >
         <rect stroke-width="0.352777" x="11.319932" width="0.46284369" fill="#b68b2d" height="0.58843237" gorn="0.117.0"  id="connector42pin" y="29.106291"/>
         <rect stroke-width="0.352777" x="13.859927" width="0.46284369" fill="#b68b2d" height="0.58843237" gorn="0.117.1"  id="connector41pin" y="29.106291"/>
         <rect stroke-width="0.352777" x="16.399921" width="0.46284369" fill="#b68b2d" height="0.58843237" gorn="0.117.2"  id="connector40pin" y="29.106291"/>
@@ -873,4 +874,5 @@
             </g>
         </g>
     </g>
+</g>
 </svg>

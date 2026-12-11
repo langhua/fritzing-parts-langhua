@@ -201,6 +201,11 @@ py -3.13 tools\make_fzb.py                  :: ③ 元件箱（分类小节与 R
 （`tools/ext_parts.py`：URL ＋ **SHA-256** ＋ **许可** ＋ 用途），**文件本体不入库** ✓ ——
 `AGENTS.md` §8：不是我创建的素材入库即无授权传播 ✗。
 
+★ 安装时会顺手做**图层归一化** ✓：第三方件的 svg 常常没有 Fritzing 的具名图层
+（`<g id="breadboard">` 等），而 **Fritzing 导出 SVG 只画具名图层** ⇒ 不补的话导出的图里
+**只剩针脚圈** ✗。脚本把 `breadboard` / `icon` / `schematic` 三个视图的内容包一层具名 `<g>`
+（图形一个都不动 ✓；`pcb` 要 copper0/copper1 两层，硬包会放错层 ⇒ 跳过 ✓）。
+
 ```bat
 py -3.13 tools\deploy_ext_parts.py --list          :: 看清单（不联网）
 py -3.13 tools\deploy_ext_parts.py --check         :: 只核对 MINE 里是否已装且一致
