@@ -148,6 +148,17 @@ SECTIONS = {
     ],
 }
 
+# ★ 第三方件的**箱内小节**（2026-12-11 用户定：「必须加」✓）——
+#   第三方件**不进** `make_preview.py` 的分组（本仓没有它们的 icon 源文件 ✗），
+#   但**要进元件箱** ✓：清单在 `tools/ext_parts.py`（URL + SHA-256 + 许可），
+#   文件本体不入库（AGENTS §8），安装靠 `tools/deploy_ext_parts.py` ✓。
+#   这里写的名字 = `ext_parts.py` 里的 `id`；没装就列在「未装」里并提示去跑部署脚本 ✓。
+EXT_SECTIONS = {
+    "modules": [
+        ("第三方件（tools/ext_parts.py）", ["RFID-RC522-v3"]),
+    ],
+}
+
 # 箱图标：**必须是文件名** —— `icon="<名字>.png"`，且同目录里要有 `<名字>.png` 与 `<名字>-mono.png`。
 # 为什么不能用「内嵌 SVG 文本」那个看起来更简洁的写法（踩过两次）：
 #   ① `isCustomSvg()` 只认内嵌 SVG，走到那条分支后 `m_monoIcon` 被**写死**成内置
@@ -236,6 +247,27 @@ def match(entry, index):
         if norm(k) in by_norm:
             return by_norm[norm(k)], f"名称归一化匹配（{k}）"
     return None, f"未装（试过：{'、'.join(keys)}）"
+
+
+def match_ext(ext_id, index):
+    """把一个**第三方件**（`tools/ext_parts.py` 里的 `id`）对到已装零件。
+
+    第三方件的已装文件名/ moduleId 往往带一串 hash（`RFID-RC522v3_da817…_5`）✗，
+    而清单里的 id 是人给的名字（`RFID-RC522-v3`）⇒ 用与 `match()` 同一套级联（归一化）比 ✓。
+    """
+    exact, by_base, by_tail, by_norm, _ = index
+    keys = [ext_id, base(ext_id), TRAIL_RE.sub("", base(ext_id))]
+    for k in keys:
+        if k in exact:
+            return exact[k], f"第三方 id 精确匹配（{k}）"
+        if base(k) in by_base:
+            return by_base[base(k)], f"第三方 id 去 hash 匹配（{base(k)}）"
+        if TRAIL_RE.sub("", base(k)) in by_tail:
+            got = TRAIL_RE.sub("", base(k))
+            return by_tail[got], f"第三方 id 去尾号匹配（{got}）"
+        if norm(k) in by_norm:
+            return by_norm[norm(k)], f"第三方 id 归一化匹配（{k}）"
+    return None, (f"未装（{ext_id}；跑 tools\\deploy_ext_parts.py 装上再重跑本脚本）")
 
 
 def bin_icon_svg(sub, key):
@@ -362,6 +394,23 @@ def check_sections():
                      for l in labels if l not in listed]
         problems += [f"{name}: {l!r} 出现在多个小节里"
                      for l in sorted({l for l in listed if listed.count(l) > 1})]
+    # 第三方件的小节：库名要对得上 SHEETS 的分组，id 要对得上 ext_parts.py
+    try:
+        import ext_parts                                    # noqa: PLC0415
+        ext_ids = {e["id"] for e in ext_parts.EXT_PARTS if e.get("id")}
+    except Exception:                                       # noqa: BLE001
+        ext_ids = set()
+    for sheet, sec in EXT_SECTIONS.items():
+        if sheet not in SHEETS:
+            problems.append(f"EXT_SECTIONS: 分组 {sheet!r} 不在 SHEETS 里")
+        for sec_title, ids in sec:
+            for i in ids:
+                if i not in ext_ids:
+                    problems.append(f"EXT_SECTIONS: {sec_title!r} 里的 {i!r} "
+                                    f"不在 tools/ext_parts.py 清单里")
+    all_ext = [i for _s, sec in EXT_SECTIONS.items() for _t, ids in sec for i in ids]
+    problems += [f"EXT_SECTIONS: {i!r} 出现在多个小节里"
+                 for i in sorted({i for i in all_ext if all_ext.count(i) > 1})]
     return problems
 
 
@@ -414,6 +463,23 @@ def main():
             by_label[entry[1]] = (module_id_of(path), path)
         missing_all += [(name, lbl, how) for lbl, how in missing]
 
+        # ★ 第三方件（`EXT_SECTIONS`）：本仓没有它们的 icon 源 ⇒ 不进预览图，但**进箱** ✓
+        by_label_ext = []
+        for ext_sec, ext_ids in EXT_SECTIONS.get(name, []):
+            rows, ext_missing = [], []
+            for eid in ext_ids:
+                total_parts += 1
+                p, how = match_ext(eid, index)
+                if verbose:
+                    print(f"    [第三方] {eid:16s} {'✔ ' + p.name if p else '✘'}  {how}")
+                if p is None:
+                    ext_missing.append((eid, how))
+                    continue
+                rows.append((module_id_of(p), p))
+            missing_all += [(name, eid, how) for eid, how in ext_missing]
+            if rows:              # 整节都没装 → 不撑一个空标题 ✓
+                by_label_ext.append((ext_sec, rows))
+
         members, sections_used = [], 0
         for section, labels in SECTIONS[name]:
             rows = [by_label[l] for l in labels if l in by_label]
@@ -421,6 +487,10 @@ def main():
                 continue
             sections_used += 1
             members.append((SPACER_ID, section, None))
+            members += [(mid, p, "") for mid, p in rows]
+        for ext_sec, rows in by_label_ext:      # 第三方小节排在最后 ✓
+            sections_used += 1
+            members.append((SPACER_ID, ext_sec, None))
             members += [(mid, p, "") for mid, p in rows]
         print(f"{name:10s} {len(members) - sections_used:4d} {len(missing):4d} "
               f"{sections_used:4d}  {title}" + ("  → 不写空箱" if not members else ""))
@@ -434,11 +504,14 @@ def main():
                 written += [out.name, icon_name, mono_name]
                 total_written += 1
 
-    print(f"\n合计：分类表里 {total_parts} 个零件，命中 {total_parts - len(missing_all)}，"
-          f"未装 {len(missing_all)}；写成 {total_written} 个箱"
+    n_ext = len([i for _s, sec in EXT_SECTIONS.items() for _t, ids in sec for i in ids])
+    print(f"\n合计：分类表 {total_parts - n_ext} 个本库零件 ＋ {n_ext} 个第三方件，"
+          f"命中 {total_parts - len(missing_all)}，未装 {len(missing_all)}；"
+          f"写成 {total_written} 个箱"
           + ("（--list：未写文件）" if not write else f"，在 {bins_dir}"))
     if missing_all:
-        print("\n未装（箱里不会有它们；先 Import 对应的 fzpz 再重跑本脚本）：")
+        print("\n未装（箱里不会有它们；本库件先 Import 对应 fzpz，第三方件跑 "
+              "tools\\deploy_ext_parts.py，再重跑本脚本）：")
         for sheet, label, how in missing_all:
             print(f"    [{sheet}] {label:24s} {how}")
     if write:

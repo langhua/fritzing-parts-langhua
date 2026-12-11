@@ -219,10 +219,14 @@ py -3.13 tools\deploy_ext_parts.py --pin           :: 下载并打印 SHA-256（
 | 下载缓存 | `_extcache/`（已 gitignore ✓，装一次以后离线也能重装 ✓）|
 
 当前清单：**`RFID-RC522-v3`**（miguelbalboa/rfid，**Unlicense**，台架 RC522 场源要用它的面包板视图）。
+装好后**会进元件箱**（见下一步）：`modules` 箱末尾多一节「第三方件（tools/ext_parts.py）」✓
+（第三方件**不进预览图** —— 本仓没有它们的 icon 源文件 ✗）。
 
 ### ③ 元件箱：`make_fzb.py`
 
 把 README 里的分组变成 Fritzing 侧栏的箱（细节见上面「元件预览」一节）。
+★ 第三方件**也进箱** ✓（`tools/make_fzb.py` 的 `EXT_SECTIONS`，名字要对得上 `ext_parts.py` 的 `id`；
+没装就列在「未装」里并提示去跑 `deploy_ext_parts.py` ✓）。
 
 ## ★ 配套工具：PCB 版本差异视图（VS Code 扩展）
 

@@ -1,21 +1,21 @@
 # checks 报告（fritzing-parts-langhua）
 
-跑的时间：2026-12-11 11:16:45 ｜ python 3.13.14 ｜ 平台 win32
+跑的时间：2026-12-11 11:28:51 ｜ python 3.13.14 ｜ 平台 win32
 结果：**5 过 / 1 跳过 / 0 不合格**
 
 | 闸门 | 结果 | 用时 |
 |---|---|---|
-| G1 文本卫生（全仓） | PASS | 0.7s |
+| G1 文本卫生（全仓） | PASS | 0.6s |
 | G2 README 一致性（全仓） | PASS | 0.1s |
-| G3 生成器可重生成（全仓） | PASS | 12.1s |
-| G4 fzpz 装箱一致（全仓） | PASS | 0.2s |
+| G3 生成器可重生成（全仓） | PASS | 12.2s |
+| G4 fzpz 装箱一致（全仓） | PASS | 0.3s |
 | G5 元件闸门（改动件） | SKIP | 0.3s |
-| G6 单位口径（全仓） | PASS | 0.3s |
+| G6 单位口径（全仓） | PASS | 0.2s |
 
 ## 明细
 
 ### G1 文本卫生（全仓） -> PASS
-- tracked 文件 1140 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
+- tracked 文件 1142 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
 
 ### G2 README 一致性（全仓） -> PASS
 - check_readme_table.py rc=0；=== 全部通过 ===

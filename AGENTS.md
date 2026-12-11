@@ -253,6 +253,7 @@
 | **登记**：id ／ 显示名 ／ **URL** ／ **SHA-256** ／ **许可** ／ 用途 ／ 哪个仓用到 | `tools/ext_parts.py`（入库 ✓）|
 | **安装**：下载（缓存 `_extcache/`，gitignore）→ 核 SHA → 按 `moduleId` / `image=` 落进 MINE → 覆盖前备份 | `tools/deploy_ext_parts.py`（入库 ✓）|
 | **`.fzpz` 文件本体** | **不入库** ✗（`AGENTS §8`：不是我创建的一律不提交）|
+| **进元件箱** | `tools/make_fzb.py` 的 `EXT_SECTIONS`（例：`modules` 箱末节「第三方件（tools/ext_parts.py）」✓）|
 
 三条硬规矩（脚本拦 ✓，不靠自觉）：
 
