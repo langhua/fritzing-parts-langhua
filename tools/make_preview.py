@@ -180,7 +180,12 @@ SHEETS = {
     ]),
     "breadboards": ("面包板（孔只在面包板视图声明 ✓）", 4, [
         ("SYB-118", "SYB-118"),
+        ("Perfboard-80x20-27x6", "Perfboard 80x20"),
+        ("Perfboard-70x30-23x10", "Perfboard 70x30"),
+        ("Perfboard-60x40-19x14", "Perfboard 60x40"),
+        ("Perfboard-70x50-23x18", "Perfboard 70x50"),
         ("Perfboard-80x60-27x22", "Perfboard 80x60"),
+        ("Perfboard-90x70-30x25", "Perfboard 90x70"),
     ]),
 }
 

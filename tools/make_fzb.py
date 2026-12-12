@@ -144,7 +144,9 @@ SECTIONS = {
         ("排阻", ["YC164"]),
     ],
     "breadboards": [
-        ("面包板（孔只在面包板视图声明）", ["SYB-118", "Perfboard 80x60"]),
+        ("面包板（孔只在面包板视图声明）",
+         ["SYB-118", "Perfboard 80x20", "Perfboard 70x30", "Perfboard 60x40",
+          "Perfboard 70x50", "Perfboard 80x60", "Perfboard 90x70"]),
     ],
 }
 

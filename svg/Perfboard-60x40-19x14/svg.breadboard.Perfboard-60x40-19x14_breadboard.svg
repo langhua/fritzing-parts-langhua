@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+   width="2.362in" height="1.575in"
+   viewBox="0 0 2362 1575">
+  <g id="breadboardbreadboard">
+    <path id="board" d="M0 0H2362V1575H0ZM261 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM261 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM361 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM461 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM561 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM661 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM761 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM861 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM961 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1061 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1161 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1261 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1361 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1461 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1561 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1661 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1761 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1861 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM1961 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 537a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 637a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 737a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 837a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 937a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 1037a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 1137a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 1237a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 1337a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM2061 1437a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM47 82a35 35 0 1 0 70 0a35 35 0 1 0 -70 0ZM47 1493a35 35 0 1 0 70 0a35 35 0 1 0 -70 0ZM2245 82a35 35 0 1 0 70 0a35 35 0 1 0 -70 0ZM2245 1493a35 35 0 1 0 70 0a35 35 0 1 0 -70 0Z" fill="#16385c" fill-rule="evenodd" stroke="none"/>
+    <g id="railL1"><rect x="11" y="298" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR1"><rect x="2233" y="298" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL2"><rect x="11" y="398" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR2"><rect x="2233" y="398" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL3"><rect x="11" y="498" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR3"><rect x="2233" y="498" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL4"><rect x="11" y="598" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR4"><rect x="2233" y="598" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL5"><rect x="11" y="698" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR5"><rect x="2233" y="698" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL6"><rect x="11" y="798" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR6"><rect x="2233" y="798" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL7"><rect x="11" y="898" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR7"><rect x="2233" y="898" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL8"><rect x="11" y="998" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR8"><rect x="2233" y="998" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL9"><rect x="11" y="1098" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR9"><rect x="2233" y="1098" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railL10"><rect x="11" y="1198" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="railR10"><rect x="2233" y="1198" width="118" height="78" rx="20" fill="#c9a063"/></g>
+    <g id="pin1A"><circle cx="281" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1B"><circle cx="281" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1C"><circle cx="281" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1D"><circle cx="281" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1E"><circle cx="281" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1F"><circle cx="281" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1G"><circle cx="281" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1H"><circle cx="281" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1I"><circle cx="281" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1J"><circle cx="281" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1K"><circle cx="281" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1L"><circle cx="281" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1M"><circle cx="281" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin1N"><circle cx="281" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2A"><circle cx="381" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2B"><circle cx="381" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2C"><circle cx="381" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2D"><circle cx="381" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2E"><circle cx="381" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2F"><circle cx="381" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2G"><circle cx="381" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2H"><circle cx="381" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2I"><circle cx="381" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2J"><circle cx="381" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2K"><circle cx="381" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2L"><circle cx="381" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2M"><circle cx="381" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin2N"><circle cx="381" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3A"><circle cx="481" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3B"><circle cx="481" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3C"><circle cx="481" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3D"><circle cx="481" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3E"><circle cx="481" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3F"><circle cx="481" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3G"><circle cx="481" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3H"><circle cx="481" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3I"><circle cx="481" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3J"><circle cx="481" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3K"><circle cx="481" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3L"><circle cx="481" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3M"><circle cx="481" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin3N"><circle cx="481" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4A"><circle cx="581" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4B"><circle cx="581" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4C"><circle cx="581" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4D"><circle cx="581" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4E"><circle cx="581" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4F"><circle cx="581" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4G"><circle cx="581" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4H"><circle cx="581" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4I"><circle cx="581" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4J"><circle cx="581" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4K"><circle cx="581" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4L"><circle cx="581" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4M"><circle cx="581" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin4N"><circle cx="581" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5A"><circle cx="681" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5B"><circle cx="681" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5C"><circle cx="681" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5D"><circle cx="681" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5E"><circle cx="681" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5F"><circle cx="681" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5G"><circle cx="681" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5H"><circle cx="681" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5I"><circle cx="681" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5J"><circle cx="681" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5K"><circle cx="681" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5L"><circle cx="681" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5M"><circle cx="681" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin5N"><circle cx="681" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6A"><circle cx="781" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6B"><circle cx="781" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6C"><circle cx="781" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6D"><circle cx="781" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6E"><circle cx="781" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6F"><circle cx="781" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6G"><circle cx="781" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6H"><circle cx="781" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6I"><circle cx="781" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6J"><circle cx="781" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6K"><circle cx="781" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6L"><circle cx="781" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6M"><circle cx="781" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin6N"><circle cx="781" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7A"><circle cx="881" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7B"><circle cx="881" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7C"><circle cx="881" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7D"><circle cx="881" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7E"><circle cx="881" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7F"><circle cx="881" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7G"><circle cx="881" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7H"><circle cx="881" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7I"><circle cx="881" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7J"><circle cx="881" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7K"><circle cx="881" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7L"><circle cx="881" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7M"><circle cx="881" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin7N"><circle cx="881" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8A"><circle cx="981" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8B"><circle cx="981" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8C"><circle cx="981" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8D"><circle cx="981" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8E"><circle cx="981" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8F"><circle cx="981" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8G"><circle cx="981" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8H"><circle cx="981" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8I"><circle cx="981" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8J"><circle cx="981" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8K"><circle cx="981" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8L"><circle cx="981" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8M"><circle cx="981" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin8N"><circle cx="981" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9A"><circle cx="1081" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9B"><circle cx="1081" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9C"><circle cx="1081" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9D"><circle cx="1081" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9E"><circle cx="1081" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9F"><circle cx="1081" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9G"><circle cx="1081" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9H"><circle cx="1081" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9I"><circle cx="1081" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9J"><circle cx="1081" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9K"><circle cx="1081" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9L"><circle cx="1081" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9M"><circle cx="1081" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin9N"><circle cx="1081" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10A"><circle cx="1181" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10B"><circle cx="1181" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10C"><circle cx="1181" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10D"><circle cx="1181" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10E"><circle cx="1181" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10F"><circle cx="1181" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10G"><circle cx="1181" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10H"><circle cx="1181" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10I"><circle cx="1181" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10J"><circle cx="1181" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10K"><circle cx="1181" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10L"><circle cx="1181" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10M"><circle cx="1181" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin10N"><circle cx="1181" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11A"><circle cx="1281" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11B"><circle cx="1281" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11C"><circle cx="1281" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11D"><circle cx="1281" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11E"><circle cx="1281" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11F"><circle cx="1281" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11G"><circle cx="1281" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11H"><circle cx="1281" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11I"><circle cx="1281" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11J"><circle cx="1281" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11K"><circle cx="1281" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11L"><circle cx="1281" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11M"><circle cx="1281" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin11N"><circle cx="1281" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12A"><circle cx="1381" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12B"><circle cx="1381" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12C"><circle cx="1381" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12D"><circle cx="1381" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12E"><circle cx="1381" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12F"><circle cx="1381" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12G"><circle cx="1381" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12H"><circle cx="1381" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12I"><circle cx="1381" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12J"><circle cx="1381" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12K"><circle cx="1381" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12L"><circle cx="1381" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12M"><circle cx="1381" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin12N"><circle cx="1381" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13A"><circle cx="1481" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13B"><circle cx="1481" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13C"><circle cx="1481" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13D"><circle cx="1481" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13E"><circle cx="1481" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13F"><circle cx="1481" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13G"><circle cx="1481" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13H"><circle cx="1481" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13I"><circle cx="1481" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13J"><circle cx="1481" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13K"><circle cx="1481" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13L"><circle cx="1481" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13M"><circle cx="1481" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin13N"><circle cx="1481" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14A"><circle cx="1581" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14B"><circle cx="1581" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14C"><circle cx="1581" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14D"><circle cx="1581" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14E"><circle cx="1581" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14F"><circle cx="1581" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14G"><circle cx="1581" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14H"><circle cx="1581" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14I"><circle cx="1581" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14J"><circle cx="1581" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14K"><circle cx="1581" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14L"><circle cx="1581" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14M"><circle cx="1581" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin14N"><circle cx="1581" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15A"><circle cx="1681" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15B"><circle cx="1681" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15C"><circle cx="1681" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15D"><circle cx="1681" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15E"><circle cx="1681" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15F"><circle cx="1681" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15G"><circle cx="1681" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15H"><circle cx="1681" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15I"><circle cx="1681" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15J"><circle cx="1681" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15K"><circle cx="1681" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15L"><circle cx="1681" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15M"><circle cx="1681" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin15N"><circle cx="1681" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16A"><circle cx="1781" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16B"><circle cx="1781" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16C"><circle cx="1781" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16D"><circle cx="1781" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16E"><circle cx="1781" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16F"><circle cx="1781" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16G"><circle cx="1781" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16H"><circle cx="1781" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16I"><circle cx="1781" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16J"><circle cx="1781" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16K"><circle cx="1781" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16L"><circle cx="1781" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16M"><circle cx="1781" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin16N"><circle cx="1781" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17A"><circle cx="1881" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17B"><circle cx="1881" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17C"><circle cx="1881" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17D"><circle cx="1881" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17E"><circle cx="1881" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17F"><circle cx="1881" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17G"><circle cx="1881" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17H"><circle cx="1881" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17I"><circle cx="1881" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17J"><circle cx="1881" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17K"><circle cx="1881" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17L"><circle cx="1881" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17M"><circle cx="1881" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin17N"><circle cx="1881" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18A"><circle cx="1981" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18B"><circle cx="1981" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18C"><circle cx="1981" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18D"><circle cx="1981" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18E"><circle cx="1981" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18F"><circle cx="1981" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18G"><circle cx="1981" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18H"><circle cx="1981" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18I"><circle cx="1981" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18J"><circle cx="1981" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18K"><circle cx="1981" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18L"><circle cx="1981" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18M"><circle cx="1981" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin18N"><circle cx="1981" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19A"><circle cx="2081" cy="1437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19B"><circle cx="2081" cy="1337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19C"><circle cx="2081" cy="1237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19D"><circle cx="2081" cy="1137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19E"><circle cx="2081" cy="1037" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19F"><circle cx="2081" cy="937" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19G"><circle cx="2081" cy="837" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19H"><circle cx="2081" cy="737" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19I"><circle cx="2081" cy="637" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19J"><circle cx="2081" cy="537" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19K"><circle cx="2081" cy="437" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19L"><circle cx="2081" cy="337" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19M"><circle cx="2081" cy="237" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="pin19N"><circle cx="2081" cy="137" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
+    <g id="silkscreen" font-family="DroidSans" font-size="42" fill="#aebccb" text-anchor="middle">
+      <text x="296" y="1525" transform="rotate(-90 296 1525)">1</text>
+      <text x="396" y="1525" transform="rotate(-90 396 1525)">2</text>
+      <text x="496" y="1525" transform="rotate(-90 496 1525)">3</text>
+      <text x="596" y="1525" transform="rotate(-90 596 1525)">4</text>
+      <text x="696" y="1525" transform="rotate(-90 696 1525)">5</text>
+      <text x="796" y="1525" transform="rotate(-90 796 1525)">6</text>
+      <text x="896" y="1525" transform="rotate(-90 896 1525)">7</text>
+      <text x="996" y="1525" transform="rotate(-90 996 1525)">8</text>
+      <text x="1096" y="1525" transform="rotate(-90 1096 1525)">9</text>
+      <text x="1196" y="1525" transform="rotate(-90 1196 1525)">10</text>
+      <text x="1296" y="1525" transform="rotate(-90 1296 1525)">11</text>
+      <text x="1396" y="1525" transform="rotate(-90 1396 1525)">12</text>
+      <text x="1496" y="1525" transform="rotate(-90 1496 1525)">13</text>
+      <text x="1596" y="1525" transform="rotate(-90 1596 1525)">14</text>
+      <text x="1696" y="1525" transform="rotate(-90 1696 1525)">15</text>
+      <text x="1796" y="1525" transform="rotate(-90 1796 1525)">16</text>
+      <text x="1896" y="1525" transform="rotate(-90 1896 1525)">17</text>
+      <text x="1996" y="1525" transform="rotate(-90 1996 1525)">18</text>
+      <text x="2096" y="1525" transform="rotate(-90 2096 1525)">19</text>
+      <text x="200" y="1437" transform="rotate(-90 200 1437)">A</text>
+      <text x="200" y="1337" transform="rotate(-90 200 1337)">B</text>
+      <text x="200" y="1237" transform="rotate(-90 200 1237)">C</text>
+      <text x="200" y="1137" transform="rotate(-90 200 1137)">D</text>
+      <text x="200" y="1037" transform="rotate(-90 200 1037)">E</text>
+      <text x="200" y="937" transform="rotate(-90 200 937)">F</text>
+      <text x="200" y="837" transform="rotate(-90 200 837)">G</text>
+      <text x="200" y="737" transform="rotate(-90 200 737)">H</text>
+      <text x="200" y="637" transform="rotate(-90 200 637)">I</text>
+      <text x="200" y="537" transform="rotate(-90 200 537)">J</text>
+      <text x="200" y="437" transform="rotate(-90 200 437)">K</text>
+      <text x="200" y="337" transform="rotate(-90 200 337)">L</text>
+      <text x="200" y="237" transform="rotate(-90 200 237)">M</text>
+      <text x="200" y="137" transform="rotate(-90 200 137)">N</text>
+      <text x="1181" y="72">40*60mm</text>
+    </g>
+  </g>
+</svg>
