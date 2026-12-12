@@ -123,9 +123,11 @@ def _pins():
 def _silk():
     s = ['    <g id="silkscreen" font-family="DroidSans" font-size="42" '
          'fill="%s" text-anchor="middle">\n' % C_SILK]
-    for c in range(COLS):                       # 底边数字 1..27（基线留在板内）
-        s.append('      <text x="%d" y="%d">%d</text>\n'
-                 % (GX0 + c * PITCH, H - 28, c + 1))
+    for c in range(COLS):
+        # 底边数字逆时针转 90°（绕自己的锚点转），和实物一致 ✓（用户 2026-12-13）
+        x, y = GX0 + c * PITCH, H - 28
+        s.append('      <text x="%d" y="%d" transform="rotate(-90 %d %d)">%d</text>\n'
+                 % (x, y, x, y, c + 1))
     for r in range(ROWS):                       # 左侧字母：A 在左下、V 在左上
         s.append('      <text x="%d" y="%d">%s</text>\n'
                  % (GX0 - 107, GY0 + (ROWS - 1 - r) * PITCH + 15, LETTERS[r]))

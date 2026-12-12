@@ -13018,33 +13018,33 @@
         <g id="p1_pin27U"><circle cx="2875" cy="231" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
         <g id="p1_pin27V"><circle cx="2875" cy="131" r="29" fill="none" stroke="#c9a063" stroke-width="19"/></g>
         <g id="p1_silkscreen" font-family="DroidSans" font-size="42" fill="#aebccb" text-anchor="middle">
-          <text x="275" y="2334">1</text>
-          <text x="375" y="2334">2</text>
-          <text x="475" y="2334">3</text>
-          <text x="575" y="2334">4</text>
-          <text x="675" y="2334">5</text>
-          <text x="775" y="2334">6</text>
-          <text x="875" y="2334">7</text>
-          <text x="975" y="2334">8</text>
-          <text x="1075" y="2334">9</text>
-          <text x="1175" y="2334">10</text>
-          <text x="1275" y="2334">11</text>
-          <text x="1375" y="2334">12</text>
-          <text x="1475" y="2334">13</text>
-          <text x="1575" y="2334">14</text>
-          <text x="1675" y="2334">15</text>
-          <text x="1775" y="2334">16</text>
-          <text x="1875" y="2334">17</text>
-          <text x="1975" y="2334">18</text>
-          <text x="2075" y="2334">19</text>
-          <text x="2175" y="2334">20</text>
-          <text x="2275" y="2334">21</text>
-          <text x="2375" y="2334">22</text>
-          <text x="2475" y="2334">23</text>
-          <text x="2575" y="2334">24</text>
-          <text x="2675" y="2334">25</text>
-          <text x="2775" y="2334">26</text>
-          <text x="2875" y="2334">27</text>
+          <text x="275" y="2334" transform="rotate(-90 275 2334)">1</text>
+          <text x="375" y="2334" transform="rotate(-90 375 2334)">2</text>
+          <text x="475" y="2334" transform="rotate(-90 475 2334)">3</text>
+          <text x="575" y="2334" transform="rotate(-90 575 2334)">4</text>
+          <text x="675" y="2334" transform="rotate(-90 675 2334)">5</text>
+          <text x="775" y="2334" transform="rotate(-90 775 2334)">6</text>
+          <text x="875" y="2334" transform="rotate(-90 875 2334)">7</text>
+          <text x="975" y="2334" transform="rotate(-90 975 2334)">8</text>
+          <text x="1075" y="2334" transform="rotate(-90 1075 2334)">9</text>
+          <text x="1175" y="2334" transform="rotate(-90 1175 2334)">10</text>
+          <text x="1275" y="2334" transform="rotate(-90 1275 2334)">11</text>
+          <text x="1375" y="2334" transform="rotate(-90 1375 2334)">12</text>
+          <text x="1475" y="2334" transform="rotate(-90 1475 2334)">13</text>
+          <text x="1575" y="2334" transform="rotate(-90 1575 2334)">14</text>
+          <text x="1675" y="2334" transform="rotate(-90 1675 2334)">15</text>
+          <text x="1775" y="2334" transform="rotate(-90 1775 2334)">16</text>
+          <text x="1875" y="2334" transform="rotate(-90 1875 2334)">17</text>
+          <text x="1975" y="2334" transform="rotate(-90 1975 2334)">18</text>
+          <text x="2075" y="2334" transform="rotate(-90 2075 2334)">19</text>
+          <text x="2175" y="2334" transform="rotate(-90 2175 2334)">20</text>
+          <text x="2275" y="2334" transform="rotate(-90 2275 2334)">21</text>
+          <text x="2375" y="2334" transform="rotate(-90 2375 2334)">22</text>
+          <text x="2475" y="2334" transform="rotate(-90 2475 2334)">23</text>
+          <text x="2575" y="2334" transform="rotate(-90 2575 2334)">24</text>
+          <text x="2675" y="2334" transform="rotate(-90 2675 2334)">25</text>
+          <text x="2775" y="2334" transform="rotate(-90 2775 2334)">26</text>
+          <text x="2875" y="2334" transform="rotate(-90 2875 2334)">27</text>
           <text x="168" y="2246">A</text>
           <text x="168" y="2146">B</text>
           <text x="168" y="2046">C</text>
