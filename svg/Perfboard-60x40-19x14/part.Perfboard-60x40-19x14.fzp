@@ -11,7 +11,7 @@
     <property name="size">60x40mm</property>
   </properties>
   <taxonomy>prototyping.breadboard.breadboard.breadboard0</taxonomy>
-  <description>Perfboard 60x40 mm, double sided: 19 columns x 14 rows on a 2.54 mm grid (1-19 along the bottom edge, A-N along the left edge) plus 10 rounded-rectangle pads on each short edge; four 1.8 mm mounting holes. The copper is not plated through, so the pads on the back face are separate nodes - bridge them with solder or wire.</description>
+  <description>Perfboard 60x40 mm, double sided: 19 columns x 14 rows on a 2.54 mm grid (1-19 along the bottom edge, A-N along the left edge) plus 12 rounded-rectangle pads on each short edge; four 1.8 mm mounting holes. The copper is not plated through, so the pads on the back face are separate nodes - bridge them with solder or wire.</description>
   <views>
     <iconView><layers image="icon/Perfboard-60x40-19x14_icon.svg"><layer layerId="icon"/></layers></iconView>
     <breadboardView><layers image="breadboard/Perfboard-60x40-19x14_breadboard.svg"><layer layerId="breadboardbreadboard"/></layers></breadboardView>
@@ -1733,6 +1733,30 @@
       <description>perfboard hole</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="railR10"/></breadboardView>
+      </views>
+    </connector>
+    <connector id="railL11" name="lL11" type="female">
+      <description>perfboard hole</description>
+      <views>
+        <breadboardView><p layer="breadboardbreadboard" svgId="railL11"/></breadboardView>
+      </views>
+    </connector>
+    <connector id="railR11" name="lR11" type="female">
+      <description>perfboard hole</description>
+      <views>
+        <breadboardView><p layer="breadboardbreadboard" svgId="railR11"/></breadboardView>
+      </views>
+    </connector>
+    <connector id="railL12" name="lL12" type="female">
+      <description>perfboard hole</description>
+      <views>
+        <breadboardView><p layer="breadboardbreadboard" svgId="railL12"/></breadboardView>
+      </views>
+    </connector>
+    <connector id="railR12" name="lR12" type="female">
+      <description>perfboard hole</description>
+      <views>
+        <breadboardView><p layer="breadboardbreadboard" svgId="railR12"/></breadboardView>
       </views>
     </connector>
   </connectors>
