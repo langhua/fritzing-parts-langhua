@@ -49,6 +49,8 @@ MOUNT_R = 35                 # 安装孔半径 (0.89 mm -> 直径 1.78 mm)
 MOUNT_EDGE = 47              # 孔壁到板边 1.19 mm（用户实测 1.2 mm）
 MOUNT_XY = MOUNT_R + MOUNT_EDGE   # 孔心到板边 82 单位 = 2.08 mm
 
+CAP_H = 30                   # font-size 42 的大写字高（≈0.72 em），丝印居中要用
+
 # ── 颜色（按照片取）────────────────────────────────────────────────────────
 C_BOARD = "#16385c"
 C_COPPER = "#c9a063"
@@ -124,11 +126,13 @@ def _pins():
 def _silk():
     s = ['    <g id="silkscreen" font-family="DroidSans" font-size="42" '
          'fill="%s" text-anchor="middle">\n' % C_SILK]
+    # 底边数字：逆时针转 90°（和实物一致）；字心对齐列轴线、纵向居中于底带
+    #   rotate(-90) 后字身朝基线左侧长 ⇒ 基线下移半个字高，字心才落在列线上
+    num_y = (GY0 + (ROWS - 1) * PITCH + RING_R + H) // 2      # 底带（末行铜环→板边）中线
     for c in range(COLS):
-        # 底边数字逆时针转 90°（绕自己的锚点转），和实物一致 ✓（用户 2026-12-13）
-        x, y = GX0 + c * PITCH, H - 28
+        x = GX0 + c * PITCH + CAP_H // 2
         s.append('      <text x="%d" y="%d" transform="rotate(-90 %d %d)">%d</text>\n'
-                 % (x, y, x, y, c + 1))
+                 % (x, num_y, x, num_y, c + 1))
     for r in range(ROWS):                       # 左侧字母：A 在左下、V 在左上
         s.append('      <text x="%d" y="%d">%s</text>\n'
                  % (GX0 - 107, GY0 + (ROWS - 1 - r) * PITCH + 15, LETTERS[r]))
