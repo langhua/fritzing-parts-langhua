@@ -61,7 +61,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（144 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（145 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -144,6 +144,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 | SOD-123FL | 瞬态电压抑制 TVS 二极管（SMD） | `fzpz/SOD-123FL.fzpz` |
 | SY8089 | Silergy 同步降压 DC-DC（SOT-23-5） | `fzpz/SY8089.fzpz` |
 | SYB-118 | 面包板（690 孔；孔只在面包板视图里声明 ✓） | `fzpz/SYB-118.fzpz` |
+| Perfboard-80x60-27x22 | 万能板/洞洞板 80×60 mm（**双层**、27 列 × 22 行 @2.54 mm：底边 1..27、左侧 A..V；左右短边各 20 个 2×3 mm 圆角矩形焊盘；4 个 ⌀1.8 mm 安装孔；孔只在面包板视图里声明 ✓ —— 共 **634** 个连接器） | `fzpz/Perfboard-80x60-27x22.fzpz` |
 | T-Halow-RJ45 | 泰芯 HaLow + RJ45 参考板（T-Halow-RJ45 仓的参考件；不进本库预览图/元件箱） | `fzpz/T-Halow-RJ45.fzpz` |
 | TFTSPI1.9in | 8 脚 1.9 寸 TFT LCD（SPI） | `fzpz/TFTSPI1.9in.fzpz` |
 | TM1637 / TM1638 | LED 驱动控制 IC（带键盘扫描，sop20/sop28） | `fzpz/TM1637.fzpz`、`TM1638.fzpz` |
