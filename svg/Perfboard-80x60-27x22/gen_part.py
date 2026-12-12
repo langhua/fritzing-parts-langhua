@@ -16,7 +16,7 @@
               双层板：反面同位置也有一份，但**正反面不通**（用户万用表实测）
               —— 面包板视图是俯视，反面不画、也不增加连接器
   安装孔      4 个角，直径 1.8 mm，孔壁距板边 1.2 mm，无铜环（用户实测）
-  丝印        底边 1..27；左侧 A..V；顶边 "60*80mm"
+  丝印        底边 1..27；左侧 A..V（数字与字母都逆时针转 90°，居中对齐列/行轴线）；顶边 "60*80mm"
   连接器      594（孔阵）+ 20（左）+ 20（右）= **634**，全 female（是插座，不该被插）
 
 单位：内部 100 单位 = 2.54 mm（1 单位 = 1 mil），所以孔距是整数 100；
@@ -133,9 +133,13 @@ def _silk():
         x = GX0 + c * PITCH + CAP_H // 2
         s.append('      <text x="%d" y="%d" transform="rotate(-90 %d %d)">%d</text>\n'
                  % (x, num_y, x, num_y, c + 1))
-    for r in range(ROWS):                       # 左侧字母：A 在左下、V 在左上
-        s.append('      <text x="%d" y="%d">%s</text>\n'
-                 % (GX0 - 107, GY0 + (ROWS - 1 - r) * PITCH + 15, LETTERS[r]))
+    # 左侧字母 A..V（A 在左下）：同样逆时针 90°；字心对齐行轴线，横向居中于左带
+    #   左带 = 焊盘右缘(129) → 首列铜环外缘(236)；rotate 后字身朝基线左侧 ⇒ 加半个字高
+    let_x = (PAD_X_L + PAD_W // 2 + GX0 - RING_R) // 2 + CAP_H // 2
+    for r in range(ROWS):
+        y = GY0 + (ROWS - 1 - r) * PITCH
+        s.append('      <text x="%d" y="%d" transform="rotate(-90 %d %d)">%s</text>\n'
+                 % (let_x, y, let_x, y, LETTERS[r]))
     s.append('      <text x="%d" y="72">60*80mm</text>\n' % (W // 2))
     s.append('    </g>\n')
     return "".join(s)
