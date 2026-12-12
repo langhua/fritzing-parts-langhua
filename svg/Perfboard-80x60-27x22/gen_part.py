@@ -67,15 +67,26 @@ def _header(w_units, h_units, gid):
     ).format(w=w_units, h=h_units, gid=gid)
 
 
+def _board_path():
+    """板子轮廓 + 598 个真通孔（even-odd 挖空）
+    ★ 用户 2026-12-13：孔要是**通的** —— 拖到导线上时能从孔里看见下面的线。
+    ⇒ 用 even-odd 的 path 挖洞（Qt/W3C 都只靠 path + fill-rule，最稳），
+      铜环另画成描边圆（见 _pins()），孔心自然透空 ✓"""
+    d = "M0 0H%dV%dH0Z" % (W, H)
+    holes = [(GX0 + c * PITCH, GY0 + r * PITCH, HOLE_R)
+             for c in range(COLS) for r in range(ROWS)]
+    holes += [(x, y, MOUNT_R) for x in (MOUNT_XY, W - MOUNT_XY)
+              for y in (MOUNT_XY, H - MOUNT_XY)]
+    for cx, cy, r in holes:
+        d += "M%d %da%d %d 0 1 0 %d 0a%d %d 0 1 0 %d 0Z" % (
+            cx - r, cy, r, r, 2 * r, r, r, -2 * r)
+    return d
+
+
 def _body():
-    """板 + 4 个安装孔（无铜环，和照片一致）"""
-    s = ['    <rect id="board" x="0" y="0" width="%d" height="%d" fill="%s" '
-         'stroke="none"/>\n' % (W, H, C_BOARD)]
-    for x in (MOUNT_XY, W - MOUNT_XY):
-        for y in (MOUNT_XY, H - MOUNT_XY):
-            s.append('    <circle cx="%d" cy="%d" r="%d" fill="%s"/>\n'
-                     % (x, y, MOUNT_R, C_HOLE))
-    return "".join(s)
+    """板（带通孔）"""
+    return ('    <path id="board" d="%s" fill="%s" fill-rule="evenodd" '
+            'stroke="none"/>\n' % (_board_path(), C_BOARD))
 
 
 def _pads():
@@ -92,16 +103,20 @@ def _pads():
 
 
 def _pins():
-    """594 个孔：pin<列号><行字母>（列 1..27 左->右，行 A..V 上->下）"""
+    """594 个孔：pin<列号><行字母>
+    列 1..27 左->右；行 **A 在左下、V 在左上**（用户 2026-12-13 定 ✓）
+    铜环画成**描边圆**（外 39 / 内 20），孔心不填色 ⇒ 能看见下面的导线 ✓"""
     s = []
+    r_mid = (RING_R + HOLE_R) // 2          # 29
+    sw = RING_R - HOLE_R                    # 19
     for c in range(COLS):
         x = GX0 + c * PITCH
         for r in range(ROWS):
-            y = GY0 + r * PITCH
+            y = GY0 + (ROWS - 1 - r) * PITCH        # r = 0 (A) 在最下面
             s.append('    <g id="pin%d%s">'
-                     '<circle cx="%d" cy="%d" r="%d" fill="%s"/>'
-                     '<circle cx="%d" cy="%d" r="%d" fill="%s"/></g>\n'
-                     % (c + 1, LETTERS[r], x, y, RING_R, C_COPPER, x, y, HOLE_R, C_HOLE))
+                     '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" '
+                     'stroke-width="%d"/></g>\n'
+                     % (c + 1, LETTERS[r], x, y, r_mid, C_COPPER, sw))
     return "".join(s)
 
 
@@ -111,9 +126,9 @@ def _silk():
     for c in range(COLS):                       # 底边数字 1..27（基线留在板内）
         s.append('      <text x="%d" y="%d">%d</text>\n'
                  % (GX0 + c * PITCH, H - 28, c + 1))
-    for r in range(ROWS):                       # 左侧字母 A..V
+    for r in range(ROWS):                       # 左侧字母：A 在左下、V 在左上
         s.append('      <text x="%d" y="%d">%s</text>\n'
-                 % (GX0 - 107, GY0 + r * PITCH + 15, LETTERS[r]))
+                 % (GX0 - 107, GY0 + (ROWS - 1 - r) * PITCH + 15, LETTERS[r]))
     s.append('      <text x="%d" y="72">60*80mm</text>\n' % (W // 2))
     s.append('    </g>\n')
     return "".join(s)

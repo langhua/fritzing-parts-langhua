@@ -13,5 +13,8 @@
         <instance moduleIdRef="Breadboard-SYB118-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Breadboard-SYB118-ModuleID.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="Perfboard-80x60-27x22-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Perfboard-80x60-27x22-ModuleID.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>
