@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="IdealDiode-Ada7510">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>Ideal diode (SOT23-3) on Adapter 7.5x10</title>
+ <label>D</label>
+ <date>2026-12-14</date>
+ <tags><tag>diode</tag><tag>ideal diode</tag><tag>ORing</tag><tag>reverse blocking</tag><tag>SOT-23</tag><tag>SOT23-3</tag><tag>CH213K</tag><tag>CH213</tag><tag>adapter</tag><tag>low dropout</tag></tags>
+ <properties>
+  <property name="family">diode</property>
+  <property name="package">SOT-23 on 7.5 x 10 mm carrier</property>
+  <property name="part number">CH213K</property>
+  <property name="silk">ID</property>
+  <property name="mpn">CH213K</property>
+  <property name="manufacturer">WCH (Nanjing Qinheng Microelectronics)</property>
+  <property name="variant">CH213C/D/E/F/K (SOT23-3); D=0.5A, E=1A, F=1.6A</property>
+  <property name="notes">pin1=GND, pin2=VO- (cathode), pin3=VI+ (anode); 17 mV @200 mA, 0.01 uA reverse leakage, 2.2-5.5 V</property>
+ </properties>
+ <description>Generic single ideal-diode chip in SOT-23 (WCH CH213 family; the mpn property says which one is fitted - here CH213K) soldered on a SOT-23 to 2.54 mm breakout carrier (7.5 x 10 mm). Pin order on the board, left to right: 1-3-2; pin 1 = GND, pin 3 = VI+ (anode, supply in), pin 2 = VO- (cathode, load out).\nUse it in series with a 5 V supply to stop the board from feeding current back into a switched-off adapter: about 17 mV drop at 200 mA (versus 350 mV for a Schottky) and 0.01 uA reverse leakage when off.\nAny other SOT23-3 ideal diode with the same pinout can use this part - only the mpn / part number properties need editing.</description>
+ <views>
+  <iconView>
+   <layers image="icon/IdealDiode-Ada7510_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/IdealDiode-Ada7510_breadboard.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/IdealDiode-Ada7510_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/IdealDiode-Ada7510_pcb.svg">
+    <layer layerId="silkscreen"/>
+    <layer layerId="copper1"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="GND" type="male">
+   <description>Header hole 1 at 47.6378, 50.0 (GND)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="VO-" type="male">
+   <description>Header hole 2 at 247.6378, 50.0 (VO-)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="VI+" type="male">
+   <description>Header hole 3 at 147.6378, 50.0 (VI+)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector2pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

@@ -1,45 +1,42 @@
 # checks 报告（fritzing-parts-langhua）
 
-跑的时间：2026-12-14 12:49:50 ｜ python 3.13.14 ｜ 平台 win32
+跑的时间：2026-12-14 13:56:04 ｜ python 3.13.14 ｜ 平台 win32
 结果：**6 过 / 0 跳过 / 0 不合格**
 
 | 闸门 | 结果 | 用时 |
 |---|---|---|
 | G1 文本卫生（全仓） | PASS | 0.8s |
-| G2 README 一致性（全仓） | PASS | 0.1s |
-| G3 生成器可重生成（全仓） | PASS | 15.2s |
-| G4 fzpz 装箱一致（全仓） | PASS | 0.2s |
-| G5 元件闸门（改动件） | PASS | 2.0s |
+| G2 README 一致性（全仓） | PASS | 0.2s |
+| G3 生成器可重生成（全仓） | PASS | 17.8s |
+| G4 fzpz 装箱一致（全仓） | PASS | 0.3s |
+| G5 元件闸门（改动件） | PASS | 1.4s |
 | G6 单位口径（全仓） | PASS | 0.2s |
 
 ## 明细
 
 ### G1 文本卫生（全仓） -> PASS
-- tracked 文件 1174 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
+- tracked 文件 1191 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
 
 ### G2 README 一致性（全仓） -> PASS
 - check_readme_table.py rc=0；=== 全部通过 ===
 
 ### G3 生成器可重生成（全仓） -> PASS
-- 带 gen_part.py 的件 82 个；逐字节不一致 0 个；已知例外 2 个
+- 带 gen_part.py 的件 83 个；逐字节不一致 0 个；已知例外 2 个
 - 已知例外（允许清单，理由在代码里）：Capacitor-0402（入库那份 fzp 的 <description> 写的是 1 / 2，而生成器现在写 A generic capacitor（其余字节全同）⇒ 入库产物是旧版/手工版；要统一得重生成并提交该件（用户 2026-10-13 定：其它件先不动））：svg.pcb.C0402_b41d7c0a5e93f2d86a14c7b3f5e90d21_1-CapacitorModuleID_pcb.svg
 - 已知例外（允许清单，理由在代码里）：T-Halow-RJ45（icon 与生成器产物不同（该件是 T-Halow-RJ45 仓的参考件，不进本库预览图/元件箱，见 AGENTS §10））：svg.icon.T-Halow-RJ45_icon.svg
 
 ### G4 fzpz 装箱一致（全仓） -> PASS
-- 比对条目 733 条；外来包 1 个（整包都没有同名源 ⇒ 只提示）；条目对不上源 0 条；同名源不唯一 0 条；非零件条目 0 条
+- 比对条目 738 条；外来包 1 个（整包都没有同名源 ⇒ 只提示）；条目对不上源 0 条；同名源不唯一 0 条；非零件条目 0 条
 - 口径：与**入库那份**（LF）逐字节比 ✓ —— 工作区 CRLF 不算差异；zip 载荷本身必须是 LF（否则换平台解出来与 svg/ 不一致 ✗，跑 `py -3.13 tools\repack_fzpz.py` 修）
 - 注（外来包，仓库里没有同名源文件 ⇒ 不判它）：LM393-A3144-HALL-3PINS.fzpz（5 条）
 
 ### G5 元件闸门（改动件） -> PASS
-- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 7 个件
+- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 3 个件
 - 已过：BAT54C-Ada7510 / fzp_check rc=0
+- 已过：IdealDiode-Ada7510 / fzp_check rc=0
 - 已过：PMOS-Ada7510 / fzp_check rc=0
-- 已过：Perfboard-60x40-19x14 / fzp_check rc=0
-- 已过：Perfboard-70x30-23x10 / fzp_check rc=0
-- 已过：Perfboard-70x50-23x18 / fzp_check rc=0
-- 已过：Perfboard-80x20-27x6 / fzp_check rc=0
-- 已过：Perfboard-90x70-30x25 / fzp_check rc=0
 - 跳过：BAT54C-Ada7510 / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
+- 跳过：IdealDiode-Ada7510 / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：PMOS-Ada7510 / schem_check rc=2（跳过/提示）：=== 不适用：只有 1/3 个脚的引线贴着框 —— 这套符号的脚不是沿方框四边排的 ===
 
 ### G6 单位口径（全仓） -> PASS

@@ -139,6 +139,9 @@ SHEETS = {
  #     （见 `svg/_assets/LICENSE-pmos_pchannel_core.txt`）；只把面包板/PCB 换成台架用的转接板外形 ✓
  ("BAT54C-Ada7510", "BAT54C-Ada7510"),
  ("PMOS-Ada7510", "PMOS-Ada7510"),
+ # ★ 2026-12-14 新增：**通用 3 脚理想二极管**（`CH213` 这一类；实际型号写在 fzp 的 mpn 里）✓
+ #   用途：电源入口防倒灌（17 mV @200 mA、反向漏 0.01 µA）——串联肖特基要掉 0.35 V ✗
+ ("IdealDiode-Ada7510", "IdealDiode-Ada7510"),
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),
         ("DSIC01LS-P", "DSIC01LS-P"), ("TS-D014", "TS-D014"),
         ("SMT-SW-PTS-820", "SMT-SW-PTS-820"),

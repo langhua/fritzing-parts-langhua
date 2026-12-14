@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 148 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 149 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -61,7 +61,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（152 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（153 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -120,6 +120,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 | BAT54-Ada7510 | **BAT54 二极管板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54`（SOT-23，丝印 `KL1`）；**整体件**；7.5×10mm；3 个连接器与 `BAT54_SOT23_1` 同号同序：`connector0`=丝印 `1`=`A`、`connector1`=丝印 `2`=`NC`、`connector2`=丝印 `3`=`K`；三个视图照抄 `BAT54` ✓） | `fzpz/BAT54-Ada7510.fzpz` |
 | BAT54C-Ada7510 | **BAT54C 双管共阴钳位板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54C`（SOT-23，丝印 `KL3`）；**整体件**；7.5×10mm；孔位与 `BAT54-Ada7510` **逐字节相同** ⇒ 换件不挪位；`connector0`=丝印 `1`=`A1`、`connector1`=丝印 `2`=`A2`、`connector2`=丝印 `3`=`K`（共用阴极）✓ 一颗同时钳两个节点） | `fzpz/BAT54C-Ada7510.fzpz` |
 | PMOS-Ada7510 | **P 沟道 MOS 转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 P-MOS；**整体件**；7.5×10mm；connector0=丝印 1=**G**、connector1=丝印 2=**S**、connector2=丝印 3=**D**，与 Fritzing 核心件 SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD **同号同义** ✓）。原理图符号**逐字沿用 Fritzing 核心件**（CC-BY-SA 3.0，见 svg/_assets/LICENSE-pmos_pchannel_core.txt）；面包板/PCB 按转接板外形自绘 ✓。★ 典型用法：S=电源进线、D=板内 5V、G 经 100 kΩ 到 GND ⇒ 压降 <5 mV 的**防倒灌** | `fzpz/PMOS-Ada7510.fzpz` |
+| IdealDiode-Ada7510 | **通用 3 脚理想二极管转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 理想二极管芯片，**`CH213` 这一类**；整体件；7.5×10mm；`connector0`=丝印 `1`=**GND**、`connector1`=丝印 `2`=**VO−（阴极）**、`connector2`=丝印 `3`=**VI+（阳极）**，与裸件 `CH213K` **同号同义** ✓）。★ **实际型号写在 fzp 属性里**：`mpn` = `part number` = `CH213K`（`manufacturer`=`WCH`、`variant` 列出 `CH213C/D/E/F/K`）；换别家同构件只改这两个属性 ✓。★ 典型用法：串在 5 V 电源入口**防倒灌**（官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、关断反向漏 **0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护）| `fzpz/IdealDiode-Ada7510.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |
