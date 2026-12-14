@@ -38,21 +38,13 @@ BODY = (78.0, 26.0, 122.0, 74.0)     # x0,y0,x1,y1
 
 
 # ───────────────────────── 面包板视图 ─────────────────────────
-def breadboard_svg(silk):
-    """**2 针 2.54 mm 排针 ＋ 针顶上焊一颗 SOD-323**（用户 2026-12-14 实拍的样子 ✓）
+def _draw(silk, connectors=True):
+    """**2 针 2.54 mm 排针 ＋ 针顶上焊一颗 SOD-323**（俯视图，200 × 100 单位）
 
-    俯视图（Fritzing 面包板视图就是这个视角）：
-      · 黑色塑料体 5.08 × 2.54 mm（= 整块画布）＋ 中间那道断针用的凹槽
-      · 两根针的**顶面**（0.64 mm 见方，镀金）落在两个孔心 `(50,50)` / `(150,50)` 上
-        ⇒ 插进面包板时**针就落在这两个孔** ✓
-      · SOD-323 横跨两针、**焊在针顶**：暗色本体 ＋ 阴极带 ＋ 两端锡点
-    整体包围盒仍是 200 × 100 单位（±4.5 sketch 单位 = 半个孔距）
-    ⇒ 插进去**只占自己那一行**，不会盖住上下相邻两排孔 ✓
+    面包板视图和 **icon 用的是同一份图形** ✓（用户 2026-12-14：「icon 应直接使用面包板图」）——
+    `connectors=False` 时不画那两个 `connector0pin/1pin` 圈（icon 里不该有连接器 id ✓）。
     """
-    s = '<?xml version="1.0" encoding="utf-8"?>\n'
-    s += ('<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" '
-          'viewBox="0 0 %.4f %.4f">\n' % (W, H))
-    s += ' <g id="breadboard">\n'
+    s = ''
     # 塑料体
     s += ('  <rect x="2" y="2" width="%.1f" height="%.1f" rx="7" ry="7" fill="#1b1b1b" '
           'stroke="#000000" stroke-width="3"/>\n' % (W - 4, H - 4))
@@ -80,34 +72,47 @@ def breadboard_svg(silk):
     s += ('  <text x="100" y="95" font-family="OCRA" font-size="16" fill="#9e9e9e" '
           'text-anchor="middle" stroke="none">%s</text>\n' % silk)
     # 连接器（孔心 = 针的位置 ✓）
-    for cid, cx in sorted(PAD_X.items()):
-        s += ('  <circle id="%spin" connectorname="%s" cx="%.1f" cy="%.1f" r="%.1f" '
-              'fill="none" stroke="#f7bf13" stroke-width="2"/>\n'
-              % (cid, PAD_NAME[cid], cx, PAD_Y, 15.0))
+    if connectors:
+        for cid, cx in sorted(PAD_X.items()):
+            s += ('  <circle id="%spin" connectorname="%s" cx="%.1f" cy="%.1f" r="%.1f" '
+                  'fill="none" stroke="#f7bf13" stroke-width="2"/>\n'
+                  % (cid, PAD_NAME[cid], cx, PAD_Y, 15.0))
+    return s
+
+
+def breadboard_svg(silk):
+    """面包板视图：`_draw()` 那份图形 ＋ `<g id="breadboard">`
+
+    俯视图（Fritzing 面包板视图就是这个视角）：
+      · 黑色塑料体 5.08 × 2.54 mm（= 整块画布）＋ 中间那道断针用的凹槽
+      · 两根针的**顶面**（0.64 mm 见方，镀金）落在两个孔心 `(50,50)` / `(150,50)` 上
+        ⇒ 插进面包板时**针就落在这两个孔** ✓
+      · SOD-323 横跨两针、**焊在针顶**：暗色本体 ＋ 阴极带 ＋ 两端锡点
+    整体包围盒仍是 200 × 100 单位（±4.5 sketch 单位 = 半个孔距）
+    ⇒ 插进去**只占自己那一行**，不会盖住上下相邻两排孔 ✓
+    """
+    s = '<?xml version="1.0" encoding="utf-8"?>\n'
+    s += ('<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" '
+          'viewBox="0 0 %.4f %.4f">\n' % (W, H))
+    s += ' <g id="breadboard">\n'
+    s += _draw(silk)
     s += ' </g>\n</svg>\n'
     return s
 
 
 # ───────────────────────── icon ─────────────────────────
-def icon_svg(mark):
-    s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">\n')
-    s += '  <g id="breadboard">\n'
-    # 排针塑料体（深灰黑，带浅描边 ⇒ 上面的二极管才看得见）
-    s += ('    <rect x="9" y="1" width="14" height="30" rx="2.5" ry="2.5" fill="#262626" '
-          'stroke="#5a5a5a" stroke-width="0.8"/>\n')
-    # 两根针的顶面
-    for cy in (6.5, 25.5):
-        s += ('    <rect x="12.8" y="%.1f" width="6.4" height="6.4" rx="0.6" fill="#d9b64a" '
-              'stroke="#8a6d00" stroke-width="0.6"/>\n' % (cy - 3.2))
-    # SOD-323（比塑料体亮 ⇒ 一眼看得出是焊上去的一颗管子）＋ 阴极带 ＋ 两端锡
-    s += '    <rect x="11.6" y="12.4" width="8.8" height="7.2" rx="1" fill="#7a7a7a" stroke="#c8c8c8" stroke-width="0.5"/>\n'
-    s += '    <rect x="12.2" y="13" width="2.2" height="6" fill="#e6e6e6"/>\n'
-    s += ('    <rect x="10.4" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>\n'
-          '    <rect x="20.2" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>\n')
-    s += ('    <text x="10.9" y="9" font-family="OCRA" font-size="4" fill="#9e9e9e" '
-          'text-anchor="middle">%s</text>\n' % mark)
-    s += '  </g>\n</svg>\n'
+def icon_svg(silk, mark=None):
+    """**icon = 面包板图本身** ✓（用户 2026-12-14：「右侧 TVS 这个图标，应直接使用左边的面包板图」）
+
+    画布 32 × 16（2:1，跟件本身的比例一致），`viewBox` 与面包板视图同一个 `0 0 200 100`
+    ⇒ 图形逐点相同 ✓ 只是没有 `connectorNpin` 那些连接器圈（icon 里不放连接器 id）。
+    """
+    s = ('<?xml version="1.0" encoding="utf-8"?>\n'
+         '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="16" '
+         'viewBox="0 0 %.4f %.4f">\n' % (W, H))
+    s += ' <g id="breadboard">\n'
+    s += _draw(silk, connectors=False)
+    s += ' </g>\n</svg>\n'
     return s
 
 
@@ -265,7 +270,7 @@ def build(part_dir, spec):
     pid = spec["part_id"]
     files = {
         "svg.breadboard.%s_breadboard.svg" % pid: breadboard_svg(spec["silk"]),
-        "svg.icon.%s_icon.svg" % pid: icon_svg(spec["mark"]),
+        "svg.icon.%s_icon.svg" % pid: icon_svg(spec["silk"], spec.get("mark")),
         "svg.pcb.%s_pcb.svg" % pid: pcb_svg(),
         "svg.schematic.%s_schematic.svg" % pid: spec["schematic"](),
         "part.%s.fzp" % pid: fzp_xml(spec),
