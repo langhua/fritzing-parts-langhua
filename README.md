@@ -135,7 +135,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |
-| PB86-A0 | PB86-A0 按键（黑/蓝/灰/绿/红/黄 6 色） | `fzpz/PB86-A0-*.fzpz` |
+| PB86-A0 | PB86-A0 按键（黑/蓝/灰/绿/红/黄 6 色）。★ 2026-12-14：**红色那颗的 `moduleId` 改成干净的 `PB86-A0-RED`**（原来只有它是裸 `PB86-A0`，与文件名/标题都对不上 ⇒ Fritzing 里显示成 "PB86-A0" 而不是 "-RED"）；其余五色仍是导入时的 `PB86-A0-<COLOR>_<hash>_<n>`（可用 `tools/rename_moduleid.py --to …` 同样清掉） | `fzpz/PB86-A0-*.fzpz` |
 | PC817_SOP4 | Sharp PC817 光耦（SMD） | `fzpz/PC817_SOP4.fzpz` |
 | RJ45-8P8C | RJ45 网口（8P8C 直插，本体 11.63×27.00mm；面包板 = 绿色转接板） | `fzpz/RJ45-8P8C.fzpz` |
 | RJ45-8P8C rev.1 | RJ45 网口修订版（模块本体改 11.63×22.00mm；moduleId=`RJ45-8P8C_rev_1`） | `fzpz/RJ45-8P8C_rev_1.fzpz` |

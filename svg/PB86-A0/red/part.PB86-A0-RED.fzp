@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<module moduleId="PB86-A0" referenceFile="" fritzingVersion="0.9.3">
+<module moduleId="PB86-A0-RED" referenceFile="" fritzingVersion="0.9.3">
  <version>4</version>
  <title>PB86-A0-RED</title>
  <label>B</label>
@@ -25,22 +25,22 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">A PB86-A0 push button.&lt;/p>&lt;/body>&lt;/html></description>
  <views>
   <iconView>
-   <layers image="icon/PB86-A0_7072363ba1b31d70136d785d0604754f_2_icon.svg">
+   <layers image="icon/PB86-A0-RED_icon.svg">
     <layer layerId="icon"/>
    </layers>
   </iconView>
   <breadboardView>
-   <layers image="breadboard/PB86-A0_7072363ba1b31d70136d785d0604754f_2_breadboard.svg">
+   <layers image="breadboard/PB86-A0-RED_breadboard.svg">
     <layer layerId="breadboard"/>
    </layers>
   </breadboardView>
   <schematicView fliphorizontal="true" flipvertical="true">
-   <layers image="schematic/PB86-A0_7072363ba1b31d70136d785d0604754f_2_schematic.svg">
+   <layers image="schematic/PB86-A0-RED_schematic.svg">
     <layer layerId="schematic"/>
    </layers>
   </schematicView>
   <pcbView>
-   <layers image="pcb/PB86-A0_7072363ba1b31d70136d785d0604754f_2_pcb.svg">
+   <layers image="pcb/PB86-A0-RED_pcb.svg">
     <layer layerId="keepout"/>
     <layer layerId="soldermask"/>
     <layer layerId="silkscreen"/>

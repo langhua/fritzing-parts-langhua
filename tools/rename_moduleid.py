@@ -60,6 +60,12 @@ Fritzing 靠**件名的后缀**认"这是哪种件"，一处判据、两处生�
 
     py -3.13 tools\rename_moduleid.py --suffix=ResistorModuleID --check svg\Resistor-0603
     py -3.13 tools\rename_moduleid.py --suffix=ResistorModuleID svg\Resistor-0603 […]
+    py -3.13 tools\rename_moduleid.py --to PB86-A0-RED --check svg\PB86-A0\red
+        ★ `--to`（2026-12-14 加 ✓）= **直接给新 moduleId**（不是追加后缀），用来清掉导入时那串
+          hash（`PB86-A0_7072363b…_2` → `PB86-A0-RED`）；包名跟着新 id 走
+          （`fzpz/PB86-A0-RED.fzpz` ✓ —— 目录名只是 `red`，不能拿目录名当包名 ✗）。
+          ⚠ 这类"文件名带 hash、`<module>` 里却写裸名"的外来件：`--to` 之后还要确认
+          `moduleId="…"` 真的换了（本工具按文件名里的旧 id 替换 ⇒ 两头不一致时要手动补一次 ✓）。
 
 ★ **它会顺手重打 `.fzpz`** ✗✓ —— 改名后 zip 的**条目名不会自己跟着变** ✗：
   `tools\repack_fzpz.py` 是**按条目名找同名源**的 ✓ ⇒ 旧条目名找不到源 ⇒ 只会“原样保留” ✗
@@ -80,12 +86,15 @@ FZPZ = ROOT / "fzpz"
 KEEP = (".fzp", ".svg")
 
 
-def repack(p):
-    """按目录里的 5 个文件**平铺重打** `fzpz/<目录名>.fzpz` ✓（改名后 zip 条目名不会自己变 ✗）。
+def repack(p, zip_stem=None):
+    """按目录里的 5 个文件**平铺重打** `fzpz/<zip_stem>.fzpz` ✓（改名后 zip 条目名不会自己变 ✗）。
+
+    `zip_stem`（2026-12-14 加 ✓）：包名**不总等于目录名** ✗ —— 如 `svg/PB86-A0/red/` 的包叫
+    `fzpz/PB86-A0-RED.fzpz`（目录名只是 `red`）⇒ 显式给包名 ✓；缺省仍用目录名（老行为一字不变 ✓）。
 
     换行/时间戳归一化仍交给 `tools\repack_fzpz.py` ✓（一处一个职责 ✓）。
     """
-    z = FZPZ / (p.name + ".fzpz")
+    z = FZPZ / ("%s.fzpz" % (zip_stem or p.name))
     names = sorted(x.name for x in p.iterdir() if x.suffix in KEEP)
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as w:
         for n in names:
@@ -154,13 +163,19 @@ def remap_bins(pairs, bins_dir, check=False, verbose=True):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="给部件改 moduleId（连带 5 个文件）")
     ap.add_argument("dirs", nargs="+", help="部件目录（相对库根或绝对路径）")
-    ap.add_argument("--suffix", required=True, help="要追加的后缀，如 ResistorModuleID")
+    ap.add_argument("--suffix", default=None, help="要追加的后缀，如 ResistorModuleID")
+    ap.add_argument("--to", default=None,
+                    help="直接指定新的 moduleId（2026-12-14 加 ✓；与 --suffix 二选一）。"
+                         "例：`--to PB86-A0-RED` ⇒ 去掉导入时那串 hash，名字可读 ✓")
     ap.add_argument("--check", action="store_true", help="只报计划，不写文件")
     ap.add_argument("--no-bins", action="store_true",
                     help="不改 Fritzing 元件箱（.fzb）里的引用（默认顺手一起改 ✓）")
     ap.add_argument("--bins-dir", default=None,
                     help="箱目录（默认 <用户>/Documents/Fritzing/bins）")
     args = ap.parse_args(argv)
+    if bool(args.suffix) == bool(args.to):
+        print("✗ `--suffix` 和 `--to` 必须**给且只给一个**")
+        return 1
 
     rc = 0
     pairs = []          # [(旧 moduleId, 新 moduleId)] —— 用于改元件箱里的引用 ✓
@@ -178,14 +193,18 @@ def main(argv=None):
             rc = 1
             continue
         old = fzps[0].stem[len("part."):]
-        new = "%s-%s" % (old, args.suffix)
-        if old.endswith("-" + args.suffix):
+        new = args.to or "%s-%s" % (old, args.suffix)
+        if args.to:
+            zip_stem = args.to          # ★ 包名跟**新 moduleId** 走 ✓（目录名可能只是 `red` ✗）
+        else:
+            zip_stem = p.name
+        if (args.suffix and old.endswith("-" + args.suffix)) or old == new:
             # ★ 名字已合规**也要重打包** ✗ —— 上一版这里直接 `continue` ✗ ⇒
             #   “先改名、后重打包”分两次跑时会把包漏在旧名上 ✗（改名与打包不能被拆开 ✓）。
             print("   %-22s 已合规（%s）✓ %s"
                   % (p.name, args.suffix, "只查 ✓" if args.check else "重打包 ✓"))
             if not args.check:
-                z, n = repack(p)
+                z, n = repack(p, zip_stem)
                 print("   ⇒ 重打包 %s（%d 条 ✓）" % (z.name, n))
             continue
         print("== %s\n   旧: %s\n   新: %s" % (p.name, old, new))
@@ -216,7 +235,7 @@ def main(argv=None):
               % ("将" if args.check else "已", n_ren, n_edit))
         if not args.check:
             # ★ 重打包（**必须** ✓）：改名后 zip 的条目名不会自己跟着变 ✗。
-            z, n = repack(p)
+            z, n = repack(p, zip_stem)
             print("   ⇒ 重打包 %s（%d 条 ✓）" % (z.name, n))
     # ★ 顺手改**元件箱**里的引用 ✓（2026-10-15 补 ✗）：漏这一步 ⇒ 点 MINE 弹「找不到 N 个元件」✗
     if pairs and not args.no_bins:
