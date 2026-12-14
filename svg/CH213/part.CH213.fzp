@@ -1,22 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<module fritzingVersion="1.0.3" moduleId="CH213K_bc8801d14fe98272e3bf75c11b6c136b_1">
+<module fritzingVersion="1.0.3" moduleId="CH213">
  <version>4</version>
  <date>Tue Apr 8 2025</date>
  <label>U</label>
  <author>Shi Jinghai</author>
  <description>Low dropout ideal diode chip with current limiting function</description>
- <title>CH213K</title>
+ <title>CH213</title>
  <tags>
   <tag>SOT</tag>
   <tag>Diode</tag>
   <tag>Ideal Diode</tag>
   <tag>SOT23-3</tag>
-  <tag>CH213K</tag>
+  <tag>CH213</tag>
+  <tag>CH213K</tag>   <!-- 具体型号也留着 ⇒ 搜索 CH213K 同样能找到 ✓（图上不显示 ✓） -->
  </tags>
  <properties>
   <property name="package">SOT23-3</property>
   <property name="family">Diode</property>
-  <property name="chip">CH213K</property>
+  <property name="chip">CH213</property>
   <property name="mn"></property>
   <property name="part number"></property>
   <property name="mpn"></property>
@@ -24,23 +25,23 @@
  </properties>
  <views>
   <breadboardView>
-   <layers image="breadboard/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1_breadboard.svg">
+   <layers image="breadboard/CH213_breadboard.svg">
     <layer layerId="breadboard"/>
    </layers>
   </breadboardView>
   <schematicView>
-   <layers image="schematic/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1_schematic.svg">
+   <layers image="schematic/CH213_schematic.svg">
     <layer layerId="schematic"/>
    </layers>
   </schematicView>
   <pcbView>
-   <layers image="pcb/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1_pcb.svg">
+   <layers image="pcb/CH213_pcb.svg">
     <layer layerId="copper1"/>
     <layer layerId="silkscreen"/>
    </layers>
   </pcbView>
   <iconView>
-   <layers image="icon/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1_icon.svg">
+   <layers image="icon/CH213_icon.svg">
     <layer layerId="icon"/>
    </layers>
   </iconView>

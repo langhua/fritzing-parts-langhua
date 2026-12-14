@@ -39,7 +39,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 **分立器件** —— 肖特基 / TVS / **理想二极管**（含 BAT54 转接板）、LED、MOS（含 P-MOS 转接板）、排阻
 
-[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213K、MAX40200、BAT54S/54/54C-Ada7510、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
+[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213、MAX40200、BAT54S/54/54C-Ada7510、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
 
 > 尺寸口径：图上的数字是 icon 文件里 `width`/`height` **写明的**值（本库新做的元件按实物 1:1 画）；
 > 早年从 `fritzing-parts` 导入的旧件若只写无单位数字（那是视觉比例、不是实物尺寸），图上就**不标数字**。
@@ -131,7 +131,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | BAT54-Ada7510 | **BAT54 二极管板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54`（SOT-23，丝印 `KL1`）；**整体件**；7.5×10mm；3 个连接器与 `BAT54_SOT23_1` 同号同序：`connector0`=丝印 `1`=`A`、`connector1`=丝印 `2`=`NC`、`connector2`=丝印 `3`=`K`；三个视图照抄 `BAT54` ✓） | `fzpz/BAT54-Ada7510.fzpz` |
 | BAT54C-Ada7510 | **BAT54C 双管共阴钳位板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54C`（SOT-23，丝印 `KL3`）；**整体件**；7.5×10mm；孔位与 `BAT54-Ada7510` **逐字节相同** ⇒ 换件不挪位；`connector0`=丝印 `1`=`A1`、`connector1`=丝印 `2`=`A2`、`connector2`=丝印 `3`=`K`（共用阴极）✓ 一颗同时钳两个节点） | `fzpz/BAT54C-Ada7510.fzpz` |
 | PMOS-Ada7510 | **P 沟道 MOS 转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 P-MOS；**整体件**；7.5×10mm；connector0=丝印 1=**G**、connector1=丝印 2=**S**、connector2=丝印 3=**D**，与 Fritzing 核心件 SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD **同号同义** ✓）。原理图符号**逐字沿用 Fritzing 核心件**（CC-BY-SA 3.0，见 svg/_assets/LICENSE-pmos_pchannel_core.txt）；面包板/PCB 按转接板外形自绘 ✓。★ 典型用法：S=电源进线、D=板内 5V、G 经 100 kΩ 到 GND ⇒ 压降 <5 mV 的**防倒灌** | `fzpz/PMOS-Ada7510.fzpz` |
-| CH213K | **理想二极管芯片**（沁恒，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ **防倒灌就用这件**（2026-12-14 用户定：不再另做"焊在转接板上"的整体件 ✓） | `fzpz/CH213K.fzpz` |
+| CH213 | **理想二极管芯片**（沁恒 `CH213` 家族，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ 件名取**家族名 `CH213`**（2026-12-14 用户："改成 CH213 吧，通用些"）⇒ `CH213C/D/E/F/K` 都用这一件；具体某颗的型号自己记在草图上。★ 防倒灌就用这件 ✓ | `fzpz/CH213.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |

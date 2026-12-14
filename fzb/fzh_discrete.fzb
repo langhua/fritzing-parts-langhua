@@ -37,7 +37,7 @@
         <instance moduleIdRef="BAS70DW_04_SOT363_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAS70DW_04_SOT363_1.fzp">
             <views/>
         </instance>
-        <instance moduleIdRef="CH213K_bc8801d14fe98272e3bf75c11b6c136b_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1.fzp">
+        <instance moduleIdRef="CH213" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH213.fzp">
             <views/>
         </instance>
         <instance moduleIdRef="MAX40200_0f1279831a07fe5e01afb00512194bda_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/MAX40200_0f1279831a07fe5e01afb00512194bda_1.fzp">
