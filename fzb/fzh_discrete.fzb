@@ -43,6 +43,15 @@
         <instance moduleIdRef="MAX40200_0f1279831a07fe5e01afb00512194bda_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/MAX40200_0f1279831a07fe5e01afb00512194bda_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="BAT54S-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54S-Ada7510.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="BAT54-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54-Ada7510.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="BAT54C-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54C-Ada7510.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="LED（发光二极管）">
         <views>
             <iconView layer="icon">
@@ -64,6 +73,9 @@
             <views/>
         </instance>
         <instance moduleIdRef="8205S_cf091738df10d4a672900c0e9dd81176_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/8205S_cf091738df10d4a672900c0e9dd81176_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PMOS-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/PMOS-Ada7510.fzp">
             <views/>
         </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="排阻">

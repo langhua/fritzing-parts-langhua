@@ -33,13 +33,13 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 [![连接器与开关：TypeC16Pin、USB-B01、FPC-05F-12P-H15、RJ45-8P8C、SMA-PJ1.7-L9.5、MX-1.25-3P-V、MX-1.25-2P-H、PH-2.0-3P-V、SH-1.0-3P-V、1×2~1×10 公排针、DPDT7x7-6P、SK-12D02VG3、PB86-A0 六色等](docs/preview/conn.svg)](docs/preview/conn.svg)
 
-**无源件** —— SMD 电阻 10 种尺寸、**SMD 电容 0402/0603**、**超容（法拉电容）0.47F/1.5F**、晶振、模压功率电感
+**无源件** —— SMD 电阻 10 种尺寸、**SMD 电容 0402/0603 ＋ 两块电容转接板（254 pF / 190 pF）**、**超容（法拉电容）0.47F/1.5F**、晶振、模压功率电感
 
-[![无源件：Resistor-01005~2512、Capacitor-0402/0603、Supercap-0.47F/1.5F、Crystal-3215/3225、SHC0420~1265 模压电感](docs/preview/passive.svg)](docs/preview/passive.svg)
+[![无源件：Resistor-01005~2512、Capacitor-0402/0603、Cap-Adapter-SOT23-10 / -190pF、Supercap-0.47F/1.5F、Crystal-3215/3225、SHC0420~1265 模压电感](docs/preview/passive.svg)](docs/preview/passive.svg)
 
-**分立器件** —— 肖特基 / TVS / **理想二极管**、LED、双 MOS、排阻
+**分立器件** —— 肖特基 / TVS / **理想二极管**（含 BAT54 转接板）、LED、MOS（含 P-MOS 转接板）、排阻
 
-[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213K、MAX40200、LED-0603、8205HA/8205S、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
+[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213K、MAX40200、BAT54S/54/54C-Ada7510、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
 
 > 尺寸口径：图上的数字是 icon 文件里 `width`/`height` **写明的**值（本库新做的元件按实物 1:1 画）；
 > 早年从 `fritzing-parts` 导入的旧件若只写无单位数字（那是视觉比例、不是实物尺寸），图上就**不标数字**。

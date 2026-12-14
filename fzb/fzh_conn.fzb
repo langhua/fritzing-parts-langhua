@@ -124,7 +124,7 @@
         <instance moduleIdRef="NetLabel-Pad" path="C:/Users/huaru/Documents/Fritzing/parts/user/NetLabel-Pad.fzp">
             <views/>
         </instance>
-        <instance moduleIdRef="__spacer__" modelIndex="3" path="转接小板">
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="空转接板（自己焊）">
         <views>
             <iconView layer="icon">
                 <geometry z="-1" x="-1" y="-1"/>
@@ -135,24 +135,6 @@
             <views/>
         </instance>
         <instance moduleIdRef="SOT23-10-Adapter" path="C:/Users/huaru/Documents/Fritzing/parts/user/SOT23-10-Adapter.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="Cap-Adapter-SOT23-10" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="Cap-Adapter-SOT23-10-190pF" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10-190pF.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="BAT54S-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54S-Ada7510.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="BAT54-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54-Ada7510.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="BAT54C-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54C-Ada7510.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="PMOS-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/PMOS-Ada7510.fzp">
             <views/>
         </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="插座 / 连接器（无预览图的本库件）">

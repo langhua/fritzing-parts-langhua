@@ -40,7 +40,7 @@
         <instance moduleIdRef="R2512_0a212ee8e15d616ed79a8cc68f76bf99_5-5BandResistorModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/R2512_0a212ee8e15d616ed79a8cc68f76bf99_5-5BandResistorModuleID.fzp">
             <views/>
         </instance>
-        <instance moduleIdRef="__spacer__" modelIndex="3" path="SMD 电容">
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="电容（SMD / 转接板）">
         <views>
             <iconView layer="icon">
                 <geometry z="-1" x="-1" y="-1"/>
@@ -51,6 +51,12 @@
             <views/>
         </instance>
         <instance moduleIdRef="C0603_9f24e6d13a8b57c0e92d4f6a1b3c8e70_1-CapacitorModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/C0603_9f24e6d13a8b57c0e92d4f6a1b3c8e70_1-CapacitorModuleID.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Cap-Adapter-SOT23-10" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Cap-Adapter-SOT23-10-190pF" path="C:/Users/huaru/Documents/Fritzing/parts/user/Cap-Adapter-SOT23-10-190pF.fzp">
             <views/>
         </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="超容（法拉电容）">
