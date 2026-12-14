@@ -52,6 +52,9 @@
         <instance moduleIdRef="BAT54C-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54C-Ada7510.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="TVS-Ada2P" path="C:/Users/huaru/Documents/Fritzing/parts/user/TVS-Ada2P.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="LED（发光二极管）">
         <views>
             <iconView layer="icon">

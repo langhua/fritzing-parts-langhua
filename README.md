@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 148 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 149 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（152 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（153 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -156,6 +156,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | SS34 | 梃基整流二极管（DO-214AC / SMA） | `fzpz/SS34.fzpz` |
 | SOD-123 / SOD-323 / SOD-523 | 肖特基整流二极管（1N5819，SMD） | `fzpz/SOD-*.fzpz` |
 | SOD-123FL | 瞬态电压抑制 TVS 二极管（SMD） | `fzpz/SOD-123FL.fzpz` |
+| TVS-Ada2P | 单向 TVS（SMAJ5.0A，5 V 工作 / ≈6.4–7.0 V 击穿）焊在 **2.54 mm 双孔小载板**（5.08×7.62 mm）上 —— **两个孔正好 100 mil** ⇒ 直接跨相邻两孔（如 Y/Z 导轨、`J1` 的 5 V/GND 两列）✓ 脚 `1`=K、`2`=A | `fzpz/TVS-Ada2P.fzpz` |
 | SY8089 | Silergy 同步降压 DC-DC（SOT-23-5） | `fzpz/SY8089.fzpz` |
 | SYB-118 | 面包板（690 孔；孔只在面包板视图里声明 ✓） | `fzpz/SYB-118.fzpz` |
 | Perfboard-60x40-19x14 | 万能板/洞洞板 60×40 mm（**双层**、19 列 × 14 行 @2.54 mm：底边 1..19、左侧 A..N；左右短边各 12 个 2×3 mm 圆角矩形焊盘；4 个 ⌀1.8 mm 安装孔；孔只在面包板视图里声明 ✓ —— 共 **290** 个连接器） | `fzpz/Perfboard-60x40-19x14.fzpz` |

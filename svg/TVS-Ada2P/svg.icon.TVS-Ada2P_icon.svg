@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="breadboard">
+    <rect x="10" y="2" width="12" height="28" rx="1" ry="1" fill="#00aa44" stroke="#00772f" stroke-width="0.8"/>
+    <circle cx="16" cy="7.0" r="2.0" fill="#f7bf13"/>
+    <circle cx="16" cy="25.0" r="2.0" fill="#f7bf13"/>
+    <rect x="12.5" y="12" width="7" height="8" rx="0.8" fill="#1b1b1b"/>
+    <text x="16" y="18" font-family="OCRA" font-size="4.4" fill="#e8e8e8" text-anchor="middle">T</text>
+  </g>
+</svg>
