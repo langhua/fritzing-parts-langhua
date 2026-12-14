@@ -2,17 +2,17 @@
 <module fritzingVersion="0.9.9b" moduleId="TVS-Ada2P">
  <version>1</version>
  <author>Shi Jinghai</author>
- <title>ESD clamp diode on 2.54mm carrier</title>
+ <title>ESD clamp diode on 2-pin 2.54mm header</title>
  <label>D</label>
  <date>2026-12-14</date>
- <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>bidirectional</tag><tag>PESD5V0S1BA</tag><tag>TPD1E05U06</tag><tag>PESD5V0</tag><tag>carrier</tag><tag>2.54mm</tag></tags>
+ <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>bidirectional</tag><tag>PESD5V0S1BA</tag><tag>TPD1E05U06</tag><tag>PESD5V0</tag><tag>header</tag><tag>pin header</tag><tag>2.54mm</tag></tags>
  <properties>
   <property name="family">diode</property>
   <property name="package">TVS on 2.54 mm 2-pad carrier</property>
   <property name="part number">PESD5V0S1BA</property>
   <property name="silk">TVS</property>
  </properties>
- <description>ESD / transient clamp diode on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two holes are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes. In practice people also just solder the SOD-323 across the top of a 2-pin 2.54 mm header - electrically identical, same 100 mil pitch.\nPick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, 35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, 0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\nDo NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\nPins 1 and 2 are interchangeable for a bidirectional part.</description>
+ <description>ESD / transient clamp diode on a 2-pin 2.54 mm pin header (the SOD-323 is soldered across the top of the two pins - the real-world build). The two pins are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes.\nPick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, 35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, 0.42 pF, 0.01 nA typ / 10 nA max) if you need a low-capacitance part on a signal pin such as SWIO.\nDo NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\nPins 1 and 2 are interchangeable for a bidirectional part.</description>
  <views>
   <iconView>
    <layers image="icon/TVS-Ada2P_icon.svg">

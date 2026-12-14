@@ -1,20 +1,23 @@
 # -*- coding: utf-8 -*-
-r"""**`TVS on 2.54 mm 2-pad carrier` 的模板**（2026-12-14 ✓）
+r"""**`TVS on 2-pin 2.54 mm header` 的模板**（2026-12-14 ✓）
 
-一个件 = 5.08 × 7.62 mm 小载板 ＋ **2 个 2.54 mm 过孔**（= 100 mil，正好跨相邻两孔）
-＋ 板上已焊一颗 TVS（SOD-523 / SOT-23 单管，画在丝印上 ✓）。
+一个件 = **2 针 2.54 mm 排针**（黑塑料体 5.08 × 2.54 mm，两针相距 **100 mil**）
+＋ **针顶上横焊一颗 SOD-323（在两根针的顶端跨过去）** ⇒ 插进面包板时**两根针就是那两个孔** ✓
+（用户 2026-12-14 实拍的做法；之前画成"5.08 × 2.54 小载板"，两者电气完全等价 ——
+ 现在按实物画 ✓）
 
-★ 为什么不能沿用 `ada7510.py`（7.5 × 10 mm 三孔）✗：
-  · 它的三个孔是 **100 mil 间距**，但**一排三个** ⇒ 插进导轨时第三个孔必须也有孔位；
-    而我们最需要的位置是 **Y 轨 ↔ Z 轨之间（正好 100 mil、只有两排）** ⇒ 三孔会多出一条腿无处可插 ✗
-  · 5.08 × 7.62 mm 刚够放两颗过孔 ＋ 一颗 SOD-523 ⇒ 面积最小、挡住的孔最少 ✓
+★ 为什么不能用 `ada7510.py`（7.5 × 10 mm 三孔）✗：
+  · 它**一排三个孔**，而我们要塞的位置（Y 轨 ↔ Z 轨、`J1` 的 5V/GND 两列、`SWIO` 与 GND）
+    **只有相邻两个孔**（100 mil）⇒ 第三个孔无处可插 ✗
 
-★ 极性：**双向 TVS ⇒ 脚 `1` / `2` 不分极性** ✓（插反了也不会把 5 V 短到地 ⇒ 台架接线更保险）
-  型号举例 **`SMAJ5.0CA`**（双向，5 V 工作 / 击穿 ≈6.4–7.0 V / 400 W）；
-  单向的 `SMAJ5.0A`、SOT-23 的 `PESD5V0S1BA` 也能焊在同一块载板上（那时要看清 K/A 朝向）✓
+★ 尺寸为什么是 **5.08 × 2.54 mm**（不是更高）：
+  · 本体在俯视图里**只占一行**（±4.5 sketch 单位 = 半个孔距）⇒ 插进去不会盖住上下两排孔 ✓
+    （7.62 mm 高会盖住 2–3 排 ⇒ `audit_layout` ④ 报警 ✗）
 
-坐标口径与 `ada7510.py` 同源：单位 = 0.001 in；孔心 `y = 250`、`x = 50 / 150`（= 100 mil）；
-**本体画在孔的"上方"**（`y=56..114`）⇒ 插进去后本体正好落在两排孔之间的空档里 ✓
+★ 极性：**双向 ESD 管（`PESD5V0S1BA`）⇒ 脚 `1` / `2` 不分极性** ✓
+  （实物上的阴极带是封装自带的，双向件不用管它）
+
+坐标口径与 `ada7510.py` 同源：单位 = 0.001 in；孔（针）心 `y = 50`、`x = 50 / 150`（= 100 mil）。
 """
 import os
 import zipfile
@@ -30,36 +33,57 @@ PAD_NAME = {"connector0": "1", "connector1": "2"}
 CONN_NAME = {"connector0": "1", "connector1": "2"}      # **双向** TVS ⇒ 不分极性 ✓
 R_OUT, R_HOLE = 30.0, 13.0
 
-# TVS 本体（SOD-523 级，骑在两孔中间 ✓）
-BODY = (78.0, 22.0, 122.0, 78.0)     # x0,y0,x1,y1
+# SOD-323 本体（骑在两根针中间、焊在针顶 ✓）
+BODY = (78.0, 26.0, 122.0, 74.0)     # x0,y0,x1,y1
 
 
 # ───────────────────────── 面包板视图 ─────────────────────────
 def breadboard_svg(silk):
+    """**2 针 2.54 mm 排针 ＋ 针顶上焊一颗 SOD-323**（用户 2026-12-14 实拍的样子 ✓）
+
+    俯视图（Fritzing 面包板视图就是这个视角）：
+      · 黑色塑料体 5.08 × 2.54 mm（= 整块画布）＋ 中间那道断针用的凹槽
+      · 两根针的**顶面**（0.64 mm 见方，镀金）落在两个孔心 `(50,50)` / `(150,50)` 上
+        ⇒ 插进面包板时**针就落在这两个孔** ✓
+      · SOD-323 横跨两针、**焊在针顶**：暗色本体 ＋ 阴极带 ＋ 两端锡点
+    整体包围盒仍是 200 × 100 单位（±4.5 sketch 单位 = 半个孔距）
+    ⇒ 插进去**只占自己那一行**，不会盖住上下相邻两排孔 ✓
+    """
     s = '<?xml version="1.0" encoding="utf-8"?>\n'
     s += ('<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" '
           'viewBox="0 0 %.4f %.4f">\n' % (W, H))
     s += ' <g id="breadboard">\n'
-    s += ('  <rect x="0" y="0" width="%.4f" height="%.4f" fill="#00aa44" '
-          'stroke="#00772f" stroke-width="3"/>\n' % (W, H))
-    # 本体两侧各一条"腿"接到过孔（同一行，直着过去 ✓）
-    for cid in ("connector0", "connector1"):
-        hx = PAD_X[cid]
-        bx = BODY[2] if cid == "connector1" else BODY[0]
-        s += ('  <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0a9b46" '
-              'stroke-width="14" stroke-linecap="round"/>\n' % (bx, PAD_Y, hx, PAD_Y))
-    # TVS 本体（黑）＋ 阴极带（左）
+    # 塑料体
+    s += ('  <rect x="2" y="2" width="%.1f" height="%.1f" rx="7" ry="7" fill="#1b1b1b" '
+          'stroke="#000000" stroke-width="3"/>\n' % (W - 4, H - 4))
+    # 中间的断针凹槽
+    s += ('  <line x1="100" y1="8" x2="100" y2="92" stroke="#333333" '
+          'stroke-width="4" stroke-linecap="round"/>\n')
+    # 两根针的顶面（0.64 mm = 25 单位见方）
+    for cid, cx in sorted(PAD_X.items()):
+        s += ('  <rect x="%.1f" y="%.1f" width="25" height="25" fill="#d9b64a" '
+              'stroke="#8a6d00" stroke-width="3"/>\n' % (cx - 12.5, PAD_Y - 12.5))
+    # SOD-323：两端锡点（从针顶跨到本体）＋ 本体 ＋ 阴极带
     x0, y0, x1, y1 = BODY
-    s += ('  <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="5" ry="5" '
-          'fill="#303030" stroke="none"/>\n' % (x0, y0, x1 - x0, y1 - y0))
-    s += ('  <rect x="%.1f" y="%.1f" width="10" height="%.1f" fill="#c0c0c0" '
-          'stroke="none"/>\n' % (x0 + 3, y0 + 3, (y1 - y0) - 6))
+    for pinx, bx in ((PAD_X["connector0"], x0), (PAD_X["connector1"], x1)):
+        s += ('  <rect x="%.1f" y="%.1f" width="%.1f" height="16" fill="#cfcfcf" '
+              'stroke="#9a9a9a" stroke-width="2"/>\n'
+              % (min(pinx, bx), PAD_Y - 8, abs(bx - pinx)))
+    s += ('  <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" ry="6" fill="#262626" '
+          'stroke="#0b0b0b" stroke-width="3"/>\n' % (x0, y0, x1 - x0, y1 - y0))
+    s += ('  <rect x="%.1f" y="%.1f" width="13" height="%.1f" fill="#c8c8c8" '
+          'stroke="none"/>\n' % (x0 + 4, y0 + 4, (y1 - y0) - 8))
+    # 丝印：脚号（上）＋ 件名（下）
+    for cid, cx in sorted(PAD_X.items()):
+        s += ('  <text x="%.1f" y="23" font-family="OCRA" font-size="20" fill="#e8e8e8" '
+              'text-anchor="middle" stroke="none">%s</text>\n' % (cx, PAD_NAME[cid]))
+    s += ('  <text x="100" y="95" font-family="OCRA" font-size="16" fill="#9e9e9e" '
+          'text-anchor="middle" stroke="none">%s</text>\n' % silk)
+    # 连接器（孔心 = 针的位置 ✓）
     for cid, cx in sorted(PAD_X.items()):
         s += ('  <circle id="%spin" connectorname="%s" cx="%.1f" cy="%.1f" r="%.1f" '
-              'fill="#f7bf13" stroke="#b98900" stroke-width="4"/>\n'
-              % (cid, PAD_NAME[cid], cx, PAD_Y, R_OUT))
-        s += ('  <circle cx="%.1f" cy="%.1f" r="%.1f" fill="#eeeeee" stroke="#b98900" '
-              'stroke-width="2"/>\n' % (cx, PAD_Y, R_HOLE))
+              'fill="none" stroke="#f7bf13" stroke-width="2"/>\n'
+              % (cid, PAD_NAME[cid], cx, PAD_Y, 15.0))
     s += ' </g>\n</svg>\n'
     return s
 
@@ -69,12 +93,15 @@ def icon_svg(mark):
     s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
          '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">\n')
     s += '  <g id="breadboard">\n'
-    s += ('    <rect x="10" y="2" width="12" height="28" rx="1" ry="1" fill="#00aa44" '
-          'stroke="#00772f" stroke-width="0.8"/>\n')
+    # 排针塑料体（黑）＋ 两根针的顶面 ＋ 针顶上那颗 SOD-323
+    s += ('    <rect x="8" y="2" width="16" height="28" rx="2" ry="2" fill="#1b1b1b" '
+          'stroke="#000000" stroke-width="0.8"/>\n')
     for cy in (7.0, 25.0):
-        s += '    <circle cx="16" cy="%.1f" r="2.0" fill="#f7bf13"/>\n' % cy
-    s += '    <rect x="12.5" y="12" width="7" height="8" rx="0.8" fill="#1b1b1b"/>\n'
-    s += ('    <text x="16" y="18" font-family="OCRA" font-size="4.4" fill="#e8e8e8" '
+        s += ('    <rect x="13" y="%.1f" width="6" height="6" fill="#d9b64a" '
+              'stroke="#8a6d00" stroke-width="0.5"/>\n' % (cy - 3))
+    s += '    <rect x="11.5" y="12" width="9" height="8" rx="1" fill="#262626"/>\n'
+    s += '    <rect x="12" y="12.6" width="2.2" height="6.8" fill="#c8c8c8"/>\n'
+    s += ('    <text x="17" y="18.6" font-family="OCRA" font-size="4" fill="#bdbdbd" '
           'text-anchor="middle">%s</text>\n' % mark)
     s += '  </g>\n</svg>\n'
     return s
@@ -94,10 +121,8 @@ def pcb_svg():
     s += ('  <g id="silkscreen">\n'
           '    <rect width="480" height="226" x="14" y="14" '
           'style="fill:none;stroke:#ffffff;stroke-width:12;stroke-opacity:1"/>\n'
-          '    <rect width="150" height="94" x="179" y="80" '
+          '    <circle cx="127" cy="127" r="30" '
           'style="fill:none;stroke:#ffffff;stroke-width:10;stroke-opacity:1"/>\n'
-          '    <rect width="26" height="94" x="179" y="80" '
-          'style="fill:#ffffff;fill-opacity:1;stroke:none"/>\n'
           '  </g>\n')
     s += '</svg>\n'
     return s

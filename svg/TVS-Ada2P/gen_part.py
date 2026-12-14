@@ -36,7 +36,7 @@ import ada2p  # noqa: E402
 
 SPEC = {
     "part_id": "TVS-Ada2P",
-    "title": "ESD clamp diode on 2.54mm carrier",
+    "title": "ESD clamp diode on 2-pin 2.54mm header",
     "label": "D",
     "date": "2026-12-14",
     "family": "diode",
@@ -44,15 +44,15 @@ SPEC = {
     "mark": "T",
     "mpn": "PESD5V0S1BA",
     "tags": ["diode", "tvs", "esd", "transient", "protection", "clamp", "bidirectional",
-             "PESD5V0S1BA", "TPD1E05U06", "PESD5V0", "carrier", "2.54mm"],
+             "PESD5V0S1BA", "TPD1E05U06", "PESD5V0", "header", "pin header", "2.54mm"],
     "description": (
-        "ESD / transient clamp diode on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two "
-        "holes are exactly 100 mil apart, so it plugs straight between two adjacent "
-        "breadboard holes. In practice people also just solder the SOD-323 across the top "
-        "of a 2-pin 2.54 mm header - electrically identical, same 100 mil pitch.\\n"
+        "ESD / transient clamp diode on a 2-pin 2.54 mm pin header (the SOD-323 is soldered "
+        "across the top of the two pins - the real-world build). The two pins are exactly "
+        "100 mil apart, so it plugs straight between two adjacent breadboard holes.\\n"
         "Pick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, "
         "35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, "
-        "0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\\n"
+        "0.42 pF, 0.01 nA typ / 10 nA max) if you need a low-capacitance part on a signal "
+        "pin such as SWIO.\\n"
         "Do NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and "
         "Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\\n"
         "Pins 1 and 2 are interchangeable for a bidirectional part."),

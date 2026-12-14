@@ -1432,11 +1432,12 @@
   <text x="161.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">BAT54C-Ada7510</text>
   <svg id="p15" x="10.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
     <g id="p15_breadboard">
-        <rect x="10" y="2" width="12" height="28" rx="1" ry="1" fill="#00aa44" stroke="#00772f" stroke-width="0.8"/>
-        <circle cx="16" cy="7.0" r="2.0" fill="#f7bf13"/>
-        <circle cx="16" cy="25.0" r="2.0" fill="#f7bf13"/>
-        <rect x="12.5" y="12" width="7" height="8" rx="0.8" fill="#1b1b1b"/>
-        <text x="16" y="18" font-family="OCRA" font-size="4.4" fill="#e8e8e8" text-anchor="middle">T</text>
+        <rect x="8" y="2" width="16" height="28" rx="2" ry="2" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+        <rect x="13" y="4.0" width="6" height="6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.5"/>
+        <rect x="13" y="22.0" width="6" height="6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.5"/>
+        <rect x="11.5" y="12" width="9" height="8" rx="1" fill="#262626"/>
+        <rect x="12" y="12.6" width="2.2" height="6.8" fill="#c8c8c8"/>
+        <text x="17" y="18.6" font-family="OCRA" font-size="4" fill="#bdbdbd" text-anchor="middle">T</text>
       </g>
   </svg>
   <text x="25.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">TVS (2.54mm)</text>
