@@ -12,7 +12,7 @@
   <property name="part number">PESD5V0S1BA</property>
   <property name="silk">TVS</property>
  </properties>
- <description>ESD / transient clamp diode soldered on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two holes are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes.\nPick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, 35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, 0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\nDo NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\nPins 1 and 2 are interchangeable for a bidirectional part.</description>
+ <description>ESD / transient clamp diode on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two holes are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes. In practice people also just solder the SOD-323 across the top of a 2-pin 2.54 mm header - electrically identical, same 100 mil pitch.\nPick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, 35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, 0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\nDo NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\nPins 1 and 2 are interchangeable for a bidirectional part.</description>
  <views>
   <iconView>
    <layers image="icon/TVS-Ada2P_icon.svg">

@@ -16,6 +16,10 @@ r"""Generate **`TVS-Ada2P`** —— 2.54 mm 双孔小载板 ＋ 板上已焊一�
        ●1 ●2       ← **双向** TVS ⇒ 脚 1 / 2 不分极性 ✓
 ```
 
+★ **实物两种做法都行**（2026-12-14 ✓ 用户实拍）：**2 针 2.54 mm 排针**，把 SOD-323 焊在两根针的
+  顶端（跨过去）—— 或者焊在一块 5.08 × 2.54 mm 小载板上。**图上画的是后者**（本件的绿色载体），
+  两者**孔距都是 100 mil、脚位一样** ⇒ 电气完全等价 ✓。用排针时**塑料体就压在面包板上**，
+  跟旁边模块（如 `D7` 挨着的 `U1` 转接板）可能刚好贴住 —— 让它靠着就行，不影响电气 ✓
 ★ 料号（**按漏电选**，手册值见 `/AuroraTessellation-NFC/hardware/pixel/README.md` §9c）：
   · 5 V 轨：**`PESD5V0S1BA`**（SOD-323，双向，35 pF，5 nA typ / 100 nA max，130 W / 12 A）✓ 默认
   · 信号脚（`SWIO`）：**`TPD1E05U06`**（SOD-523，0.42 pF，0.01 nA typ / 10 nA max）
@@ -42,9 +46,10 @@ SPEC = {
     "tags": ["diode", "tvs", "esd", "transient", "protection", "clamp", "bidirectional",
              "PESD5V0S1BA", "TPD1E05U06", "PESD5V0", "carrier", "2.54mm"],
     "description": (
-        "ESD / transient clamp diode soldered on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); "
-        "the two holes are exactly 100 mil apart, so it plugs straight between two adjacent "
-        "breadboard holes.\\n"
+        "ESD / transient clamp diode on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two "
+        "holes are exactly 100 mil apart, so it plugs straight between two adjacent "
+        "breadboard holes. In practice people also just solder the SOD-323 across the top "
+        "of a 2-pin 2.54 mm header - electrically identical, same 100 mil pitch.\\n"
         "Pick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, "
         "35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, "
         "0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\\n"
