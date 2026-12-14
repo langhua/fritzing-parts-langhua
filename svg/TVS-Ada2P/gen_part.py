@@ -16,8 +16,11 @@ r"""Generate **`TVS-Ada2P`** —— 2.54 mm 双孔小载板 ＋ 板上已焊一�
        ●1 ●2       ← **双向** TVS ⇒ 脚 1 / 2 不分极性 ✓
 ```
 
-★ 料号：实物用 **`SMAJ5.0CA`**（双向，5 V 工作 / 击穿 ≈6.4–7.0 V / 400 W）；
-  单向的 `SMAJ5.0A`、SOT-23 的 `PESD5V0S1BA` 也一样能焊（那时要看清 K/A 朝向）。
+★ 料号（**按漏电选**，手册值见 `/AuroraTessellation-NFC/hardware/pixel/README.md` §9c）：
+  · 5 V 轨：**`PESD5V0S1BA`**（SOD-323，双向，35 pF，5 nA typ / 100 nA max，130 W / 12 A）✓ 默认
+  · 信号脚（`SWIO`）：**`TPD1E05U06`**（SOD-523，0.42 pF，0.01 nA typ / 10 nA max）
+  ⚠ **`SMAJ5.0CA` 那一档不能用在这块板** ✗：漏电 max **1600 µA**（单向 5.0A 也有 800 µA）、
+    结电容 ≈ 1–2 nF（手册只有 1 MHz 曲线）⇒ 吃掉无源感应的能量、还会把 1 MHz 的 SWIO 抹平
   **具体型号记在草图属性里**，件名只用家族名 `TVS` ✓（与 `CH213` 同一口径）。
 """
 import os
@@ -29,22 +32,25 @@ import ada2p  # noqa: E402
 
 SPEC = {
     "part_id": "TVS-Ada2P",
-    "title": "TVS unidirectional on 2.54mm carrier",
+    "title": "ESD clamp diode on 2.54mm carrier",
     "label": "D",
     "date": "2026-12-14",
     "family": "diode",
     "silk": "TVS",
     "mark": "T",
-    "mpn": "SMAJ5.0CA",
+    "mpn": "PESD5V0S1BA",
     "tags": ["diode", "tvs", "esd", "transient", "protection", "clamp", "bidirectional",
-             "SMAJ5.0CA", "SMAJ5.0A", "PESD5V0", "carrier", "2.54mm"],
+             "PESD5V0S1BA", "TPD1E05U06", "PESD5V0", "carrier", "2.54mm"],
     "description": (
-        "Bidirectional TVS for ESD / transient clamping, soldered on a 2-pin 2.54 mm carrier "
-        "(5.08 x 7.62 mm). Example part: SMAJ5.0CA (5 V standoff, ~6.4-7.0 V breakdown, 400 W).\\n"
-        "Pins 1 and 2 are interchangeable (bidirectional). The two carrier holes are exactly "
-        "100 mil apart, so the part plugs straight between two adjacent breadboard holes "
-        "(e.g. across the two power rails, or between a signal and GND).\\n"
-        "Reverse leakage is nA-level, so it does not load weak-field measurements."),
+        "ESD / transient clamp diode soldered on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); "
+        "the two holes are exactly 100 mil apart, so it plugs straight between two adjacent "
+        "breadboard holes.\\n"
+        "Pick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, "
+        "35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, "
+        "0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\\n"
+        "Do NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and "
+        "Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\\n"
+        "Pins 1 and 2 are interchangeable for a bidirectional part."),
     "schematic": ada2p.schematic_tvs,
 }
 

@@ -2,17 +2,17 @@
 <module fritzingVersion="0.9.9b" moduleId="TVS-Ada2P">
  <version>1</version>
  <author>Shi Jinghai</author>
- <title>TVS unidirectional on 2.54mm carrier</title>
+ <title>ESD clamp diode on 2.54mm carrier</title>
  <label>D</label>
  <date>2026-12-14</date>
- <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>bidirectional</tag><tag>SMAJ5.0CA</tag><tag>SMAJ5.0A</tag><tag>PESD5V0</tag><tag>carrier</tag><tag>2.54mm</tag></tags>
+ <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>bidirectional</tag><tag>PESD5V0S1BA</tag><tag>TPD1E05U06</tag><tag>PESD5V0</tag><tag>carrier</tag><tag>2.54mm</tag></tags>
  <properties>
   <property name="family">diode</property>
   <property name="package">TVS on 2.54 mm 2-pad carrier</property>
-  <property name="part number">SMAJ5.0CA</property>
+  <property name="part number">PESD5V0S1BA</property>
   <property name="silk">TVS</property>
  </properties>
- <description>Bidirectional TVS for ESD / transient clamping, soldered on a 2-pin 2.54 mm carrier (5.08 x 7.62 mm). Example part: SMAJ5.0CA (5 V standoff, ~6.4-7.0 V breakdown, 400 W).\nPins 1 and 2 are interchangeable (bidirectional). The two carrier holes are exactly 100 mil apart, so the part plugs straight between two adjacent breadboard holes (e.g. across the two power rails, or between a signal and GND).\nReverse leakage is nA-level, so it does not load weak-field measurements.</description>
+ <description>ESD / transient clamp diode soldered on a 2-pin 2.54 mm carrier (5.08 x 2.54 mm); the two holes are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes.\nPick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, 35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, 0.42 pF, 0.01 nA typ / 10 nA max) for a signal pin such as SWIO.\nDo NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\nPins 1 and 2 are interchangeable for a bidirectional part.</description>
  <views>
   <iconView>
    <layers image="icon/TVS-Ada2P_icon.svg">
