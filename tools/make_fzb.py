@@ -120,7 +120,10 @@ SECTIONS = {
         ("网络标签焊盘", ["NetLabel-Pad"]),
         ("转接小板", ["SOT23-Adapter-7510", "SOT23-10-Adapter",
                       "Cap-Adapter-SOT23-10", "Cap-Adapter-SOT23-10-190pF",
-                      "BAT54S-Ada7510", "BAT54-Ada7510"]),
+                      "BAT54S-Ada7510", "BAT54-Ada7510",
+                      # ★ 2026-12-14 加（像素板加固用的三件；**之前只进了预览图、
+                      #   漏进元件箱** ⇒ 用户在 Fritzing 里搜才能找到 ✗ 已补 ✓）
+                      "BAT54C-Ada7510", "PMOS-Ada7510", "IdealDiode-Ada7510"]),
     ],
     "passive": [
         ("SMD 电阻", ["R 01005", "R 0201", "R 0402", "R 0603", "R 0805",

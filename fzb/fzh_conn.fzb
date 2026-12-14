@@ -149,5 +149,14 @@
         <instance moduleIdRef="BAT54-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54-Ada7510.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="BAT54C-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAT54C-Ada7510.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PMOS-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/PMOS-Ada7510.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="IdealDiode-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/IdealDiode-Ada7510.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>
