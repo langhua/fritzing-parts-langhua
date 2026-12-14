@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <g id="breadboard">
-    <rect x="8" y="2" width="16" height="28" rx="2" ry="2" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
-    <rect x="13" y="4.0" width="6" height="6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.5"/>
-    <rect x="13" y="22.0" width="6" height="6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.5"/>
-    <rect x="11.5" y="12" width="9" height="8" rx="1" fill="#262626"/>
-    <rect x="12" y="12.6" width="2.2" height="6.8" fill="#c8c8c8"/>
-    <text x="17" y="18.6" font-family="OCRA" font-size="4" fill="#bdbdbd" text-anchor="middle">T</text>
+    <rect x="9" y="1" width="14" height="30" rx="2.5" ry="2.5" fill="#262626" stroke="#5a5a5a" stroke-width="0.8"/>
+    <rect x="12.8" y="3.3" width="6.4" height="6.4" rx="0.6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.6"/>
+    <rect x="12.8" y="22.3" width="6.4" height="6.4" rx="0.6" fill="#d9b64a" stroke="#8a6d00" stroke-width="0.6"/>
+    <rect x="11.6" y="12.4" width="8.8" height="7.2" rx="1" fill="#7a7a7a" stroke="#c8c8c8" stroke-width="0.5"/>
+    <rect x="12.2" y="13" width="2.2" height="6" fill="#e6e6e6"/>
+    <rect x="10.4" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>
+    <rect x="20.2" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>
+    <text x="10.9" y="9" font-family="OCRA" font-size="4" fill="#9e9e9e" text-anchor="middle">T</text>
   </g>
 </svg>

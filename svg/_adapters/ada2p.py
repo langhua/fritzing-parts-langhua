@@ -93,38 +93,50 @@ def icon_svg(mark):
     s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
          '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">\n')
     s += '  <g id="breadboard">\n'
-    # 排针塑料体（黑）＋ 两根针的顶面 ＋ 针顶上那颗 SOD-323
-    s += ('    <rect x="8" y="2" width="16" height="28" rx="2" ry="2" fill="#1b1b1b" '
-          'stroke="#000000" stroke-width="0.8"/>\n')
-    for cy in (7.0, 25.0):
-        s += ('    <rect x="13" y="%.1f" width="6" height="6" fill="#d9b64a" '
-              'stroke="#8a6d00" stroke-width="0.5"/>\n' % (cy - 3))
-    s += '    <rect x="11.5" y="12" width="9" height="8" rx="1" fill="#262626"/>\n'
-    s += '    <rect x="12" y="12.6" width="2.2" height="6.8" fill="#c8c8c8"/>\n'
-    s += ('    <text x="17" y="18.6" font-family="OCRA" font-size="4" fill="#bdbdbd" '
+    # 排针塑料体（深灰黑，带浅描边 ⇒ 上面的二极管才看得见）
+    s += ('    <rect x="9" y="1" width="14" height="30" rx="2.5" ry="2.5" fill="#262626" '
+          'stroke="#5a5a5a" stroke-width="0.8"/>\n')
+    # 两根针的顶面
+    for cy in (6.5, 25.5):
+        s += ('    <rect x="12.8" y="%.1f" width="6.4" height="6.4" rx="0.6" fill="#d9b64a" '
+              'stroke="#8a6d00" stroke-width="0.6"/>\n' % (cy - 3.2))
+    # SOD-323（比塑料体亮 ⇒ 一眼看得出是焊上去的一颗管子）＋ 阴极带 ＋ 两端锡
+    s += '    <rect x="11.6" y="12.4" width="8.8" height="7.2" rx="1" fill="#7a7a7a" stroke="#c8c8c8" stroke-width="0.5"/>\n'
+    s += '    <rect x="12.2" y="13" width="2.2" height="6" fill="#e6e6e6"/>\n'
+    s += ('    <rect x="10.4" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>\n'
+          '    <rect x="20.2" y="14.6" width="1.4" height="2.8" fill="#cfcfcf"/>\n')
+    s += ('    <text x="10.9" y="9" font-family="OCRA" font-size="4" fill="#9e9e9e" '
           'text-anchor="middle">%s</text>\n' % mark)
     s += '  </g>\n</svg>\n'
     return s
 
 
-# ───────────────────────── PCB（2 个通孔焊盘，2.54 mm 间距）─────────────────────────
+# ───────────────────────── PCB（2 个通孔焊盘 ＋ 排针本体丝印）─────────────────────────
 def pcb_svg():
-    s = ('<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
+    """**2 个通孔焊盘（2.54 mm 间距）**—— 与 `SOT23-Adapter-7510` 同一画法 ✓
+    （圆环焊盘 ＋ 深色钻孔；原来是两个大方块、没有孔 ⇒ Fritzing 里看着不对 ✗）
+
+    坐标用 **mm**：`viewBox="-2.54 -1.27 5.08 2.54"`，焊盘在 `x = ±1.27`
+    """
+    s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
          '<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" '
-         'viewBox="0 0 508 254" id="svg2">\n')
-    s += ('  <g id="copper1">\n'
-          '    <rect width="190" height="190" x="32" y="32" id="connector0pin" '
-          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n'
-          '    <rect width="190" height="190" x="286" y="32" id="connector1pin" '
-          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n'
-          '  </g>\n')
-    s += ('  <g id="silkscreen">\n'
-          '    <rect width="480" height="226" x="14" y="14" '
-          'style="fill:none;stroke:#ffffff;stroke-width:12;stroke-opacity:1"/>\n'
-          '    <circle cx="127" cy="127" r="30" '
-          'style="fill:none;stroke:#ffffff;stroke-width:10;stroke-opacity:1"/>\n'
-          '  </g>\n')
-    s += '</svg>\n'
+         'viewBox="-2.54 -1.27 5.08 2.54">\n')
+    s += ' <g id="copper1">\n  <g id="copper0">\n'
+    for cid, cx, nm in (("connector0", -1.27, "1"), ("connector1", 1.27, "2")):
+        s += ('   <circle id="%spin" connectorname="%s" cx="%.2f" cy="0" r="0.70" fill="none" '
+              'stroke="#f7bf13" stroke-width="0.30"/>\n' % (cid, nm, cx))
+        s += ('   <circle cx="%.2f" cy="0" r="0.45" fill="#0d0d0d" stroke="none"/>\n' % cx)
+    s += '  </g>\n </g>\n'
+    s += ' <g id="silkscreen">\n'
+    s += ('  <rect x="-2.54" y="-1.27" width="5.08" height="2.54" fill="none" '
+          'stroke="#f0f0f0" stroke-width="0.12"/>\n')
+    s += ('  <rect x="-0.08" y="-1.05" width="0.16" height="2.10" fill="#f0f0f0" '
+          'stroke="none"/>\n')
+    s += ('  <text x="-1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" '
+          'text-anchor="middle" stroke="none">1</text>\n')
+    s += ('  <text x="1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" '
+          'text-anchor="middle" stroke="none">2</text>\n')
+    s += ' </g>\n</svg>\n'
     return s
 
 
@@ -164,22 +176,22 @@ def _segs(seg):
 def schematic_tvs():
     """**双向 TVS** 符号（脚 `1` / `2` **不分极性** ✓）
 
-    画法：两只三角形**尖对尖**（中间共用一条 Z 形阴极条）——
-    这是双向 TVS / 双向稳压管的写法 ✓（单向那颗才是"一个三角 + 一条 Z 条"）
-    ★ 为什么用**双向**（2026-12-14 ✓）：台架接线时**插反了也不会把 5 V 短到地** ✓；
-      ESD 有正有负 ⇒ 双向本来就合适（漏电 nA 级、结电容比单向略大，直流侧无所谓）✓
+    ★ 2026-12-14 用户指正：**符号要居中** —— 主体框 `x = 14.75…43.55`（中心 **29.15**），
+      原来两只管子画在 22.02…31.08（中心 26.55）⇒ 整体偏左 2.6 单位，看着别扭 ✗
+      ⇒ 现在对称摆：左三角底边 `24.87`、共用阴极条/两尖 `29.15`、右三角底边 `33.43`
+      （`(24.87+33.43)/2 = 29.15` ✓）；引线 `14.75→24.87` 与 `33.43→43.55` 左右等长 ✓
     """
-    seg = [("14.75", "7.56", "22.02", "7.56"),        # 脚1 → 左三角
-           ("22.02", "4.68", "22.02", "10.44"),       # 左三角底边
-           ("22.02", "4.68", "26.20", "7.56"),        # 左三角（尖朝右）
-           ("22.02", "10.44", "26.20", "7.56"),
-           ("26.20", "4.68", "26.20", "10.44"),       # 中间阴极条（共用）
-           ("26.20", "4.68", "28.30", "2.90"),        # Z 形上折
-           ("26.20", "10.44", "24.10", "12.22"),      # Z 形下折
-           ("31.08", "4.68", "31.08", "10.44"),       # 右三角底边
-           ("31.08", "4.68", "26.20", "7.56"),        # 右三角（尖朝左）
-           ("31.08", "10.44", "26.20", "7.56"),
-           ("31.08", "7.56", "43.55", "7.56")]        # 右三角 → 脚2
+    seg = [("14.75", "7.56", "24.87", "7.56"),        # 脚1 → 左三角底边
+           ("24.87", "4.68", "24.87", "10.44"),       # 左三角底边
+           ("24.87", "4.68", "29.15", "7.56"),        # 左三角（尖朝右）
+           ("24.87", "10.44", "29.15", "7.56"),
+           ("29.15", "4.68", "29.15", "10.44"),       # 中间阴极条（共用）
+           ("29.15", "4.68", "31.25", "2.90"),        # Z 形上折
+           ("29.15", "10.44", "27.05", "12.22"),      # Z 形下折
+           ("33.43", "4.68", "33.43", "10.44"),       # 右三角底边
+           ("33.43", "4.68", "29.15", "7.56"),        # 右三角（尖朝左）
+           ("33.43", "10.44", "29.15", "7.56"),
+           ("33.43", "7.56", "43.55", "7.56")]        # 右三角 → 脚2
     return _SCHEM_HEAD + _SCHEM_BODY + _segs(seg) + _pins_svg() + " </g>\n</svg>\n"
 
 

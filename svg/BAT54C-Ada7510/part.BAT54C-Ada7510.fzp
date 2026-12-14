@@ -12,7 +12,8 @@
   <property name="part number">BAT54C-Ada7510</property>
   <property name="silk">KL3</property>
  </properties>
- <description>BAT54C (dual common-cathode Schottky, SOT-23, marking KL3) soldered on a SOT-23 to 2.54 mm breakout carrier (7.5 x 10 mm). Pin order on the board, left to right: 1-3-2; pin 1 = A1, pin 3 = K (common cathode), pin 2 = A2.\nUse it to clamp two nodes to the same rail with one package (e.g. RC and BR+ to 5 V).</description>
+ <description>BAT54C (dual common-cathode Schottky, SOT-23, marking KL3) soldered on a SOT-23 to 2.54 mm breakout carrier (7.5 x 10 mm). Pin order on the board, left to right: 1-3-2; pin 1 = A1, pin 3 = K (common cathode), pin 2 = A2.
+Use it to clamp two nodes to the same rail with one package (e.g. RC and BR+ to 5 V).</description>
  <views>
   <iconView>
    <layers image="icon/BAT54C-Ada7510_icon.svg">

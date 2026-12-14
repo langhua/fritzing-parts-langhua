@@ -39,7 +39,7 @@ SPEC = {
     "description": (
         "BAT54C (dual common-cathode Schottky, SOT-23, marking KL3) soldered on a "
         "SOT-23 to 2.54 mm breakout carrier (7.5 x 10 mm). Pin order on the board, "
-        "left to right: 1-3-2; pin 1 = A1, pin 3 = K (common cathode), pin 2 = A2.\\n"
+        "left to right: 1-3-2; pin 1 = A1, pin 3 = K (common cathode), pin 2 = A2.\n"
         "Use it to clamp two nodes to the same rail with one package "
         "(e.g. RC and BR+ to 5 V)."),
     "schematic": ada7510.schematic_dual_diode,

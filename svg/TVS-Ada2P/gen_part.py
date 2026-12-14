@@ -48,13 +48,13 @@ SPEC = {
     "description": (
         "ESD / transient clamp diode on a 2-pin 2.54 mm pin header (the SOD-323 is soldered "
         "across the top of the two pins - the real-world build). The two pins are exactly "
-        "100 mil apart, so it plugs straight between two adjacent breadboard holes.\\n"
+        "100 mil apart, so it plugs straight between two adjacent breadboard holes.\n"
         "Pick the part by LEAKAGE (datasheet values): PESD5V0S1BA (SOD-323, bidirectional, "
         "35 pF, 5 nA typ / 100 nA max, 130 W) for the 5 V rails; TPD1E05U06 (SOD-523, "
         "0.42 pF, 0.01 nA typ / 10 nA max) if you need a low-capacitance part on a signal "
-        "pin such as SWIO.\\n"
+        "pin such as SWIO.\n"
         "Do NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and "
-        "Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\\n"
+        "Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\n"
         "Pins 1 and 2 are interchangeable for a bidirectional part."),
     "schematic": ada2p.schematic_tvs,
 }

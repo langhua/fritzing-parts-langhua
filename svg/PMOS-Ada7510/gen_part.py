@@ -53,10 +53,10 @@ SPEC = {
     "description": (
         "Generic P-channel MOSFET (SOT-23) soldered on a SOT-23 to 2.54 mm breakout "
         "carrier (7.5 x 10 mm). Pin order on the board, left to right: 1-3-2; "
-        "pin 1 = G, pin 3 = D, pin 2 = S.\\n"
+        "pin 1 = G, pin 3 = D, pin 2 = S.\n"
         "Schematic symbol taken verbatim from the Fritzing core part "
         "SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD (CC-BY-SA 3.0); breadboard and "
-        "PCB views are drawn for this carrier.\\n"
+        "PCB views are drawn for this carrier.\n"
         "Typical use: ideal diode / reverse-current blocking on a 5 V input "
         "(S = supply, D = load, G to GND through 100 k)."),
     "schematic": schematic_core,
