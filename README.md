@@ -156,7 +156,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | SS34 | 梃基整流二极管（DO-214AC / SMA） | `fzpz/SS34.fzpz` |
 | SOD-123 / SOD-323 / SOD-523 | 肖特基整流二极管（1N5819，SMD） | `fzpz/SOD-*.fzpz` |
 | SOD-123FL | 瞬态电压抑制 TVS 二极管（SMD） | `fzpz/SOD-123FL.fzpz` |
-| TVS-Ada2P | 单向 TVS（SMAJ5.0A，5 V 工作 / ≈6.4–7.0 V 击穿）焊在 **2.54 mm 双孔小载板**（5.08×7.62 mm）上 —— **两个孔正好 100 mil** ⇒ 直接跨相邻两孔（如 Y/Z 导轨、`J1` 的 5 V/GND 两列）✓ 脚 `1`=K、`2`=A | `fzpz/TVS-Ada2P.fzpz` |
+| TVS-Ada2P | **ESD 钳位管焊在 2 针 2.54 mm 排针上**（实物做法：SOD-323 横焊在两根针的顶端；**两针正好 100 mil** ⇒ 直接跨相邻两孔，如 Y/Z 导轨、`J1` 的 5 V/GND 两列）✓ 默认料号 **`PESD5V0S1BA`**（SOD-323、**双向** ⇒ 脚 `1`/`2` 不分极性；35 pF、5 nA typ、130 W；信号脚可换 `TPD1E05U06` 0.42 pF）★ **PCB 视图 = SOD-323 本身的贴片焊盘**（0.7×0.7 mm、2.15 mm 间距，与库里 `SOD-323` 同一套数）—— 排针只是面包板载体，上板焊的是管子 ✓ | `fzpz/TVS-Ada2P.fzpz` |
 | SY8089 | Silergy 同步降压 DC-DC（SOT-23-5） | `fzpz/SY8089.fzpz` |
 | SYB-118 | 面包板（690 孔；孔只在面包板视图里声明 ✓） | `fzpz/SYB-118.fzpz` |
 | Perfboard-60x40-19x14 | 万能板/洞洞板 60×40 mm（**双层**、19 列 × 14 行 @2.54 mm：底边 1..19、左侧 A..N；左右短边各 12 个 2×3 mm 圆角矩形焊盘；4 个 ⌀1.8 mm 安装孔；孔只在面包板视图里声明 ✓ —— 共 **290** 个连接器） | `fzpz/Perfboard-60x40-19x14.fzpz` |

@@ -16,9 +16,11 @@ r"""Generate **`TVS-Ada2P`** —— 2.54 mm 双孔小载板 ＋ 板上已焊一�
        ●1 ●2       ← **双向** TVS ⇒ 脚 1 / 2 不分极性 ✓
 ```
 
-★ **实物两种做法都行**（2026-12-14 ✓ 用户实拍）：**2 针 2.54 mm 排针**，把 SOD-323 焊在两根针的
-  顶端（跨过去）—— 或者焊在一块 5.08 × 2.54 mm 小载板上。**图上画的是后者**（本件的绿色载体），
-  两者**孔距都是 100 mil、脚位一样** ⇒ 电气完全等价 ✓。用排针时**塑料体就压在面包板上**，
+★ **实物做法**（2026-12-14 ✓ 用户实拍）：**2 针 2.54 mm 排针**，把 SOD-323 焊在两根针的
+  顶端（跨过去）。**面包板视图按实拍画**（黑塑料体 ＋ 两根针顶 ＋ 骑在上面的 SOD-323）✓，
+  **PCB 视图画的是 SOD-323 本身的贴片焊盘**（0.7 × 0.7 mm、2.15 mm 间距，照抄库里 `SOD-323`）——
+  上 PCB 时焊的是管子、不是排针 ✓。两种载体**孔距都是 100 mil、脚位一样** ⇒ 电气完全等价 ✓。
+  用排针时**塑料体就压在面包板上**，
   跟旁边模块（如 `D7` 挨着的 `U1` 转接板）可能刚好贴住 —— 让它靠着就行，不影响电气 ✓
 ★ 料号（**按漏电选**，手册值见 `/AuroraTessellation-NFC/hardware/pixel/README.md` §9c）：
   · 5 V 轨：**`PESD5V0S1BA`**（SOD-323，双向，35 pF，5 nA typ / 100 nA max，130 W / 12 A）✓ 默认
@@ -55,7 +57,9 @@ SPEC = {
         "pin such as SWIO.\n"
         "Do NOT use 400 W SMAJ-class parts here: IR max is 800 uA (uni) / 1600 uA (bi) and "
         "Cj is ~1-2 nF -> they eat weak-field sensing energy and smear a 1 MHz SWIO.\n"
-        "Pins 1 and 2 are interchangeable for a bidirectional part."),
+        "Pins 1 and 2 are interchangeable for a bidirectional part.\n"
+        "PCB view is the bare SOD-323 footprint (0.7 x 0.7 mm pads, 2.15 mm pitch); the pin "
+        "header is only the breadboard carrier."),
     "schematic": ada2p.schematic_tvs,
 }
 

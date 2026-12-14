@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" viewBox="-2.54 -1.27 5.08 2.54">
+<svg xmlns="http://www.w3.org/2000/svg" width="3.051mm" height="1.40mm" viewBox="0 0 305.1 140">
  <g id="copper1">
-  <g id="copper0">
-   <circle id="connector0pin" connectorname="1" cx="-1.27" cy="0" r="0.70" fill="none" stroke="#f7bf13" stroke-width="0.30"/>
-   <circle cx="-1.27" cy="0" r="0.45" fill="#0d0d0d" stroke="none"/>
-   <circle id="connector1pin" connectorname="2" cx="1.27" cy="0" r="0.70" fill="none" stroke="#f7bf13" stroke-width="0.30"/>
-   <circle cx="1.27" cy="0" r="0.45" fill="#0d0d0d" stroke="none"/>
-  </g>
+  <rect x="19.66" y="35" width="70" height="70" id="connector0pin" style="fill:#f7bf13;fill-opacity:1;stroke:none"/>
+  <rect x="234.66" y="35" width="70" height="70" id="connector1pin" style="fill:#f7bf13;fill-opacity:1;stroke:none"/>
  </g>
  <g id="silkscreen">
-  <rect x="-2.54" y="-1.27" width="5.08" height="2.54" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
-  <rect x="-0.08" y="-1.05" width="0.16" height="2.10" fill="#f0f0f0" stroke="none"/>
-  <text x="-1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" text-anchor="middle" stroke="none">1</text>
-  <text x="1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" text-anchor="middle" stroke="none">2</text>
+  <rect x="95" y="10" width="120" height="120" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+  <rect x="100" y="16" width="20" height="108" fill="#f0f0f0" stroke="none"/>
  </g>
 </svg>

@@ -111,31 +111,30 @@ def icon_svg(mark):
     return s
 
 
-# ───────────────────────── PCB（2 个通孔焊盘 ＋ 排针本体丝印）─────────────────────────
+# ───────────────────────── PCB（**SOD-323 焊盘**，与库里已有的 SOD-323 件同一套数）───────────────
 def pcb_svg():
-    """**2 个通孔焊盘（2.54 mm 间距）**—— 与 `SOT23-Adapter-7510` 同一画法 ✓
-    （圆环焊盘 ＋ 深色钻孔；原来是两个大方块、没有孔 ⇒ Fritzing 里看着不对 ✗）
+    """**SOD-323 的贴片焊盘**（焊盘 0.7 × 0.7 mm、中心距 2.15 mm）
 
-    坐标用 **mm**：`viewBox="-2.54 -1.27 5.08 2.54"`，焊盘在 `x = ±1.27`
+    ★ 2026-12-14 用户指正：**PCB 视图要按 SOD-323 画** ✓ —— 这颗件的"本体"就是那颗 SMD 管，
+      排针只是**面包板载体**（同族 `BAT54C-Ada7510` 的 pcb 视图也只画 SOT-23 的焊盘 ✓）。
+      上一版画成"2 个通孔焊盘"（排针）是不对的 ✗。
+    数值照抄 `svg/SOD-323`（同一封装 ⇒ 同一套焊盘，免得两个件对不上）。
     """
     s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-         '<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="2.54mm" '
-         'viewBox="-2.54 -1.27 5.08 2.54">\n')
-    s += ' <g id="copper1">\n  <g id="copper0">\n'
-    for cid, cx, nm in (("connector0", -1.27, "1"), ("connector1", 1.27, "2")):
-        s += ('   <circle id="%spin" connectorname="%s" cx="%.2f" cy="0" r="0.70" fill="none" '
-              'stroke="#f7bf13" stroke-width="0.30"/>\n' % (cid, nm, cx))
-        s += ('   <circle cx="%.2f" cy="0" r="0.45" fill="#0d0d0d" stroke="none"/>\n' % cx)
-    s += '  </g>\n </g>\n'
+         '<svg xmlns="http://www.w3.org/2000/svg" width="3.051mm" height="1.40mm" '
+         'viewBox="0 0 305.1 140">\n')
+    s += ' <g id="copper1">\n'
+    s += ('  <rect x="19.66" y="35" width="70" height="70" id="connector0pin" '
+          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n')
+    s += ('  <rect x="234.66" y="35" width="70" height="70" id="connector1pin" '
+          'style="fill:#f7bf13;fill-opacity:1;stroke:none"/>\n')
+    s += ' </g>\n'
     s += ' <g id="silkscreen">\n'
-    s += ('  <rect x="-2.54" y="-1.27" width="5.08" height="2.54" fill="none" '
-          'stroke="#f0f0f0" stroke-width="0.12"/>\n')
-    s += ('  <rect x="-0.08" y="-1.05" width="0.16" height="2.10" fill="#f0f0f0" '
-          'stroke="none"/>\n')
-    s += ('  <text x="-1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" '
-          'text-anchor="middle" stroke="none">1</text>\n')
-    s += ('  <text x="1.27" y="-0.98" font-family="OCRA" font-size="0.46" fill="#f0f0f0" '
-          'text-anchor="middle" stroke="none">2</text>\n')
+    # 本体框（1.2 × 1.2 mm）夹在两焊盘中间
+    s += ('  <rect x="95" y="10" width="120" height="120" fill="none" stroke="#f0f0f0" '
+          'stroke-width="8"/>\n')
+    # 封装自带的阴极带（靠脚 1 一端；双向件只是外观）
+    s += '  <rect x="100" y="16" width="20" height="108" fill="#f0f0f0" stroke="none"/>\n'
     s += ' </g>\n</svg>\n'
     return s
 
