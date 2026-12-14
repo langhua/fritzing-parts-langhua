@@ -297,9 +297,13 @@ def main(argv):
         elif len(groups) == 1:
             print("   %-9s ·  应有 %2d 只、但图上只 1 只 ⇒ **看不出来** ✓ 不判 ✓" % (net, len(pins)))
         else:
+            #   ★ 2026-12-14：原来这儿写 `for g in groups` ⇒ **拿到的是 union-find 的根 id**（字符串），
+            #     打出来是 `(15) ., 0, 2, :` 这种乱码 ✗（用户手改版断网时就是被它糊住的 ✗）
+            #     ⇒ 要 `groups.values()` 才是「这一片里有哪些脚」✓
             print("   %-9s ✗  应有 %2d 只 ⇒ **断成 %d 片** ✗：%s"
                   % (net, len(pins), len(groups),
-                     " | ".join("(%d) %s" % (len(g), ", ".join(sorted(g)[:4])) for g in groups)))
+                     " | ".join("(%d) %s" % (len(g), ", ".join(sorted(g)))
+                                for g in groups.values())))
         if show and len(groups) == 1:
             print("        ↳ %s" % ", ".join(sorted(list(groups.values())[0])))
     if expect_missing:
