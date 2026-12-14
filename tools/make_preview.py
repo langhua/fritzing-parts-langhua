@@ -132,6 +132,13 @@ SHEETS = {
  ("Cap-Adapter-SOT23-10-190pF", "Cap-Adapter-SOT23-10-190pF"),
  ("BAT54S-Ada7510", "BAT54S-Ada7510"),
  ("BAT54-Ada7510", "BAT54-Ada7510"),
+ # ★ 2026-12-14 新增两件（像素板安全加固要用，见 `AuroraTessellation-NFC/hardware/pixel/README.md` §七十一.7/§8b）：
+ #   · `BAT54C-Ada7510` = 双管**共阴** ⇒ 一颗同时把 `RC` 与 `BR+` 钳到 5 V（BAT54 单管不够 ✗、BAT54S 串联 ✗）
+ #   · `PMOS-Ada7510` = P 沟道 MOS 的**转接板整体件**，当理想二极管用（电源入口防倒灌；压降 <5 mV ⇒ 不影响 VREF ✓）
+ #     原理图符号 **逐字沿用 Fritzing 核心件** `SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD`
+ #     （见 `svg/_assets/LICENSE-pmos_pchannel_core.txt`）；只把面包板/PCB 换成台架用的转接板外形 ✓
+ ("BAT54C-Ada7510", "BAT54C-Ada7510"),
+ ("PMOS-Ada7510", "PMOS-Ada7510"),
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),
         ("DSIC01LS-P", "DSIC01LS-P"), ("TS-D014", "TS-D014"),
         ("SMT-SW-PTS-820", "SMT-SW-PTS-820"),

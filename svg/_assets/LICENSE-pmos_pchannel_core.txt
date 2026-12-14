@@ -1,0 +1,13 @@
+pmos_pchannel_core_schematic.svg —— 来源与许可
+
+来源：Fritzing 官方元件库 fritzing-parts（core 部件）
+      part        = SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD
+      schematic   -> svg/core/schematic/sparkfun-discretesemi_mosfet-pchannel_schematic.svg
+作者/版权：www.fritzing.org（原注：generated from Sparkfun Eagle Library 'SparkFun-DiscreteSemi'）
+许可：CC-BY-SA 3.0（同 fritzing-parts 仓库，见其 LICENSE.txt）
+用途：本库 `svg/PMOS-Ada7510/` 新件的**原理图视图逐字沿用**这张图（
+      `connector0pin/1pin/2pin` = G/S/D，与转接板三个过孔口径一致 ✓）。
+改动：未改动（逐字节拷贝）。
+备注：该件的**面包板视图不用核心件那张**（`sparkfun-discretesemi_sot23-3_breadboard.svg` 的
+      外形与台架实际用的「SOT-23 ＋ 7.5×10 转接小板」不符 ✗）—— 本库按 `SOT23-Adapter-7510`
+      自己画 ✓。PCB 视图同理用本库的 SOT-23 三焊盘 ✓。
