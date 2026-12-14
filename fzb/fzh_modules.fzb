@@ -100,6 +100,22 @@
         <instance moduleIdRef="NFC_Coil_20mm_6T_0p2_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/NFC_Coil_20mm_6T_0p2_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="开发板 / 模块（无预览图的本库件）">
+        <views>
+            <iconView layer="icon">
+                <geometry z="-1" x="-1" y="-1"/>
+            </iconView>
+        </views>
+        </instance>
+        <instance moduleIdRef="T-Halow-RJ45" path="C:/Users/huaru/Documents/Fritzing/parts/user/T-Halow-RJ45.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="TX-AH-R900PNR_rev_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/TX-AH-R900PNR_rev_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LM393-A3144-HALL-3PINS_860c3c60c208365b35b29ef3dc8ef4f0_2" path="C:/Users/huaru/Documents/Fritzing/parts/user/LM393-A3144-HALL-3PINS_860c3c60c208365b35b29ef3dc8ef4f0_2.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="第三方件（tools/ext_parts.py）">
         <views>
             <iconView layer="icon">

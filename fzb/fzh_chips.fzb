@@ -66,12 +66,6 @@
             </iconView>
         </views>
         </instance>
-        <instance moduleIdRef="CH213K_bc8801d14fe98272e3bf75c11b6c136b_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1.fzp">
-            <views/>
-        </instance>
-        <instance moduleIdRef="MAX40200_0f1279831a07fe5e01afb00512194bda_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/MAX40200_0f1279831a07fe5e01afb00512194bda_1.fzp">
-            <views/>
-        </instance>
         <instance moduleIdRef="SAM8108_0601f60166f47101feaf4709d6d1f47b_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/SAM8108_0601f60166f47101feaf4709d6d1f47b_1.fzp">
             <views/>
         </instance>

@@ -80,7 +80,8 @@ SECTIONS = {
         ("MCU", ["CH32V203C8T6", "CH32V203F8U6", "CH32V002J4M6", "CH32V003J4M6",
                  "CH32V002F4U6", "CH32V003F4U6", "CH32V002D4U6"]),
         ("USB 接口芯片", ["CH340C", "CH340E", "CH340K", "CH340N", "CH340X", "CH347F", "CH347T"]),
-        ("开关机 / 电源路径", ["CH213K", "MAX40200", "SAM8108", "EC190708"]),
+        # ★ 2026-12-14：`CH213K`/`MAX40200` 挪到「分立器件」的二极管小节（见 discrete）✓
+        ("开关机 / 电源路径", ["SAM8108", "EC190708"]),
         ("存储", ["W25Q16JV", "AT24C02"]),
         ("安全元件", ["ATECC608B"]),
         ("显示 / LED 驱动", ["TM1637", "TM1638"]),
@@ -121,9 +122,9 @@ SECTIONS = {
         ("转接小板", ["SOT23-Adapter-7510", "SOT23-10-Adapter",
                       "Cap-Adapter-SOT23-10", "Cap-Adapter-SOT23-10-190pF",
                       "BAT54S-Ada7510", "BAT54-Ada7510",
-                      # ★ 2026-12-14 加（像素板加固用的三件；**之前只进了预览图、
+                      # ★ 2026-12-14 加（像素板加固用的两件；**之前只进了预览图、
                       #   漏进元件箱** ⇒ 用户在 Fritzing 里搜才能找到 ✗ 已补 ✓）
-                      "BAT54C-Ada7510", "PMOS-Ada7510", "IdealDiode-Ada7510"]),
+                      "BAT54C-Ada7510", "PMOS-Ada7510"]),
     ],
     "passive": [
         ("SMD 电阻", ["R 01005", "R 0201", "R 0402", "R 0603", "R 0805",
@@ -140,15 +141,23 @@ SECTIONS = {
         ("模压功率电感", ["SHC0420", "SHC0520", "SHC0630", "SHC1040", "SHC1250", "SHC1265"]),
     ],
     "discrete": [
-        ("二极管（肖特基 / TVS）", ["SOD-123", "SOD-123FL", "SOD-323", "SOD-523",
-                                   "BAT54", "BAT54S", "SS34", "BAS70BRW", "BAS70DW-04"]),
+        ("二极管（肖特基 / TVS / 理想二极管）", ["SOD-123", "SOD-123FL", "SOD-323", "SOD-523",
+                                   "BAT54", "BAT54S", "SS34", "BAS70BRW", "BAS70DW-04",
+                                   # ★ 2026-12-14 加（用户："CH213K 在二极管分类里没有" ✓
+                                   #   它俩本质就是**理想二极管**：CH213K=3 脚替二极管的那颗，
+                                   #   MAX40200=ORing 控制器）
+                                   "CH213K", "MAX40200"]),
         ("LED（发光二极管）", ["LED 0603"]),
         ("MOSFET", ["8205HA", "8205S"]),
         ("排阻", ["YC164"]),
     ],
     "breadboards": [
-        ("面包板（孔只在面包板视图声明）",
-         ["SYB-118", "Perfboard 80x20", "Perfboard 70x30", "Perfboard 60x40",
+        # ★ 2026-12-14 用户定：**面包板和万能板分成两小节** ✓（以前混在一节里，
+        #   找"洞洞板"要在一堆 Perfboard 里翻）
+        ("面包板", ["SYB-118"]),
+        # ★ 孔只在面包板视图声明（这一条是当年踩过的坑，留在小节名里 ✓）
+        ("万能板 / 洞洞板（孔只在面包板视图声明）",
+         ["Perfboard 80x20", "Perfboard 70x30", "Perfboard 60x40",
           "Perfboard 70x50", "Perfboard 80x60", "Perfboard 90x70"]),
     ],
 }
@@ -161,6 +170,22 @@ SECTIONS = {
 EXT_SECTIONS = {
     "modules": [
         ("第三方件（tools/ext_parts.py）", ["RFID-RC522-v3"]),
+    ],
+}
+
+# ★ 本仓**有件、但没进预览图**的那些（2026-12-14 用户定：「还有像CH213K遗漏的元件吗？
+#   把遗漏的都找回来」⇒ 一个都不许只存在于搜索里 ✓）
+#   为什么它们进不了 `SECTIONS` ✗：那套表是**按 `make_preview.SHEETS` 分组**校验的，
+#   而这几件的 icon 视图是"复用面包板 svg"（没有独立 icon 文件）⇒ 拼不进预览图 ✗；
+#   但**不影响进箱** ✓（Fritzing 只按 moduleId 找已装的件）。
+#   本表同样按分组名挂，`match_ext()` 解析；没装 ⇒ 报"未装"并提示去 Import ✓。
+BIN_ONLY_SECTIONS = {
+    "conn": [
+        ("插座 / 连接器（无预览图的本库件）", ["FPC05-2H10PX"]),
+    ],
+    "modules": [
+        ("开发板 / 模块（无预览图的本库件）",
+         ["T-Halow-RJ45", "TX-AH-R900PNR rev.1", "LM393-A3144-HALL-3PINS"]),
     ],
 }
 
@@ -254,25 +279,28 @@ def match(entry, index):
     return None, f"未装（试过：{'、'.join(keys)}）"
 
 
-def match_ext(ext_id, index):
+def match_ext(ext_id, index, tag="第三方", hint=None):
     """把一个**第三方件**（`tools/ext_parts.py` 里的 `id`）对到已装零件。
 
     第三方件的已装文件名/ moduleId 往往带一串 hash（`RFID-RC522v3_da817…_5`）✗，
     而清单里的 id 是人给的名字（`RFID-RC522-v3`）⇒ 用与 `match()` 同一套级联（归一化）比 ✓。
+
+    `tag` / `hint`：给 `BIN_ONLY_SECTIONS`（本仓有件、没预览图的那几个）换个人话 ✓
+    —— 它们不在 `ext_parts.py` 清单里，报"跑 deploy_ext_parts"会误导 ✓。
     """
     exact, by_base, by_tail, by_norm, _ = index
     keys = [ext_id, base(ext_id), TRAIL_RE.sub("", base(ext_id))]
     for k in keys:
         if k in exact:
-            return exact[k], f"第三方 id 精确匹配（{k}）"
+            return exact[k], f"{tag} id 精确匹配（{k}）"
         if base(k) in by_base:
-            return by_base[base(k)], f"第三方 id 去 hash 匹配（{base(k)}）"
+            return by_base[base(k)], f"{tag} id 去 hash 匹配（{base(k)}）"
         if TRAIL_RE.sub("", base(k)) in by_tail:
             got = TRAIL_RE.sub("", base(k))
-            return by_tail[got], f"第三方 id 去尾号匹配（{got}）"
+            return by_tail[got], f"{tag} id 去尾号匹配（{got}）"
         if norm(k) in by_norm:
-            return by_norm[norm(k)], f"第三方 id 归一化匹配（{k}）"
-    return None, (f"未装（{ext_id}；跑 tools\\deploy_ext_parts.py 装上再重跑本脚本）")
+            return by_norm[norm(k)], f"{tag} id 归一化匹配（{k}）"
+    return None, (hint or f"未装（{ext_id}；跑 tools\\deploy_ext_parts.py 装上再重跑本脚本）")
 
 
 def bin_icon_svg(sub, key):
@@ -416,6 +444,23 @@ def check_sections():
     all_ext = [i for _s, sec in EXT_SECTIONS.items() for _t, ids in sec for i in ids]
     problems += [f"EXT_SECTIONS: {i!r} 出现在多个小节里"
                  for i in sorted({i for i in all_ext if all_ext.count(i) > 1})]
+
+    # ★ `BIN_ONLY_SECTIONS`（2026-12-14 加）：本仓有件、但**没进预览图**的那些
+    #   ⇒ 它们**不该**出现在 SHEETS 里（否则应该走 SECTIONS），也不许和 SECTIONS 撞名
+    sheet_labels = {sheet: [lbl for _sub, lbl in items] for sheet, (_t, _c, items) in SHEETS.items()}
+    all_bin_only = [l for _s, sec in BIN_ONLY_SECTIONS.items() for _t, ls in sec for l in ls]
+    for sheet, sec in BIN_ONLY_SECTIONS.items():
+        if sheet not in SHEETS:
+            problems.append(f"BIN_ONLY_SECTIONS: 分组 {sheet!r} 不在 SHEETS 里")
+            continue
+        names = sheet_labels[sheet]
+        for sec_title, labels in sec:
+            for l in labels:
+                if l in names:
+                    problems.append(f"BIN_ONLY_SECTIONS: {l!r} 已经在分组表 {sheet} 里了 "
+                                    f"⇒ 应该写进 SECTIONS ✗")
+    problems += [f"BIN_ONLY_SECTIONS: {l!r} 出现在多个小节里"
+                 for l in sorted({l for l in all_bin_only if all_bin_only.count(l) > 1})]
     return problems
 
 
@@ -485,6 +530,25 @@ def main():
             if rows:              # 整节都没装 → 不撑一个空标题 ✓
                 by_label_ext.append((ext_sec, rows))
 
+        # ★ 本仓有件但没预览图的（`BIN_ONLY_SECTIONS`）：只进箱 ✓
+        by_label_only = []
+        for only_sec, only_names in BIN_ONLY_SECTIONS.get(name, []):
+            rows, only_missing = [], []
+            for nm in only_names:
+                total_parts += 1
+                p, how = match_ext(nm, index, tag="本库件",
+                                   hint=f"未装（{nm}；先把 fzpz/{nm}.fzpz 装进 Fritzing"
+                                        f"（或本仓 svg/ 下那件）再重跑本脚本）")
+                if verbose:
+                    print(f"    [仅进箱] {nm:24s} {'✔ ' + p.name if p else '✘'}  {how}")
+                if p is None:
+                    only_missing.append((nm, how))
+                    continue
+                rows.append((module_id_of(p), p))
+            missing_all += [(name, nm, how) for nm, how in only_missing]
+            if rows:
+                by_label_only.append((only_sec, rows))
+
         members, sections_used = [], 0
         for section, labels in SECTIONS[name]:
             rows = [by_label[l] for l in labels if l in by_label]
@@ -492,6 +556,10 @@ def main():
                 continue
             sections_used += 1
             members.append((SPACER_ID, section, None))
+            members += [(mid, p, "") for mid, p in rows]
+        for only_sec, rows in by_label_only:    # 没预览图的排在第三方件之前 ✓
+            sections_used += 1
+            members.append((SPACER_ID, only_sec, None))
             members += [(mid, p, "") for mid, p in rows]
         for ext_sec, rows in by_label_ext:      # 第三方小节排在最后 ✓
             sections_used += 1
@@ -510,7 +578,9 @@ def main():
                 total_written += 1
 
     n_ext = len([i for _s, sec in EXT_SECTIONS.items() for _t, ids in sec for i in ids])
-    print(f"\n合计：分类表 {total_parts - n_ext} 个本库零件 ＋ {n_ext} 个第三方件，"
+    n_only = len([i for _s, sec in BIN_ONLY_SECTIONS.items() for _t, ids in sec for i in ids])
+    print(f"\n合计：分类表 {total_parts - n_ext - n_only} 个本库零件"
+          f"（另 {n_only} 个无预览图的本库件、{n_ext} 个第三方件），"
           f"命中 {total_parts - len(missing_all)}，未装 {len(missing_all)}；"
           f"写成 {total_written} 个箱"
           + ("（--list：未写文件）" if not write else f"，在 {bins_dir}"))

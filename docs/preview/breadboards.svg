@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 由 tools/make_preview.py 生成（勿手改）：面包板（孔只在面包板视图声明 ✓） -->
+<!-- 由 tools/make_preview.py 生成（勿手改）：面包板 / 万能板 -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="152mm" height="105mm" viewBox="0 0 152 105">
   <rect x="0" y="0" width="152" height="105" fill="#ffffff"/>
-  <text x="8" y="14" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="5.0" fill="#202020">面包板（孔只在面包板视图声明 ✓）</text>
+  <text x="8" y="14" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="5.0" fill="#202020">面包板 / 万能板</text>
   <svg id="p0" x="10.00" y="26.50" width="30.00" height="22.00" viewBox="370.5127992 0.0 127.33300079999998 127.333" preserveAspectRatio="xMidYMid meet">
     <defs
          id="p0_defs21266" /><g

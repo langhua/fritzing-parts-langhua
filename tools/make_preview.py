@@ -52,7 +52,8 @@ SHEETS = {
         ("CH32V002F4U6", "CH32V002F4U6"), ("CH32V003F4U6", "CH32V003F4U6"),
         ("CH32V002D4U6", "CH32V002D4U6"),
         ("CH347F", "CH347F"), ("CH347T", "CH347T"),
-        ("CH213K", "CH213K"), ("MAX40200", "MAX40200"),
+        # ★ 2026-12-14：`CH213K` / `MAX40200` **挪去「分立器件」箱的二极管小节** ✓
+        #   （用户："CH213K 在二极管分类里没有" ⇒ 它们本质是**理想二极管**，不是普通电源 IC）
         ("PC817_SOP4", "PC817_SOP4"), ("TS3A44159PWR", "TS3A44159PWR"),
         ("CD74HC4067", "CD74HC4067"), ("W25Q16JV", "W25Q16JV"), ("AT24C02", "AT24C02"),
         ("ATECC608B", "ATECC608B"),
@@ -139,9 +140,6 @@ SHEETS = {
  #     （见 `svg/_assets/LICENSE-pmos_pchannel_core.txt`）；只把面包板/PCB 换成台架用的转接板外形 ✓
  ("BAT54C-Ada7510", "BAT54C-Ada7510"),
  ("PMOS-Ada7510", "PMOS-Ada7510"),
- # ★ 2026-12-14 新增：**通用 3 脚理想二极管**（`CH213` 这一类；实际型号写在 fzp 的 mpn 里）✓
- #   用途：电源入口防倒灌（17 mV @200 mA、反向漏 0.01 µA）——串联肖特基要掉 0.35 V ✗
- ("IdealDiode-Ada7510", "IdealDiode-Ada7510"),
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),
         ("DSIC01LS-P", "DSIC01LS-P"), ("TS-D014", "TS-D014"),
         ("SMT-SW-PTS-820", "SMT-SW-PTS-820"),
@@ -186,9 +184,13 @@ SHEETS = {
         #   （`svg/_assets/led0603_core_*.svg` + `LICENSE-led0603_core.txt` ✓，照 §4 ✓），
         #   **原理图符号本库自绘**（两端子显式落在引脚线外端 ✓）。
         ("LED-0603", "LED 0603"),
+        # ★ 2026-12-14：**理想二极管**（用户："CH213K 在二极管分类里没有"）✓
+        #   `CH213K` = 沁恒 3 脚理想二极管（SOT23-3，面包板视图本身就是 2.54 mm 插件 ✓）
+        #   `MAX40200` = Maxim 理想二极管 / ORing 控制器（SOT23-5）
+        ("CH213K", "CH213K"), ("MAX40200", "MAX40200"),
         ("8205HA", "8205HA"), ("8205S", "8205S"), ("YC164", "YC164"),
     ]),
-    "breadboards": ("面包板（孔只在面包板视图声明 ✓）", 4, [
+    "breadboards": ("面包板 / 万能板", 4, [
         ("SYB-118", "SYB-118"),
         ("Perfboard-80x20-27x6", "Perfboard 80x20"),
         ("Perfboard-70x30-23x10", "Perfboard 70x30"),

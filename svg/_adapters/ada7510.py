@@ -7,13 +7,16 @@ r"""**`SOT-23 on 7.5 × 10 mm carrier` 家族的共用模板**（2026-12-14 起 
 ★ 已用它生成的件：
   · `BAT54C-Ada7510` —— 双管**共阴**肖特基（丝印 `KL3`）：1=A1、2=A2、3=K ✓
   · `PMOS-Ada7510` —— **通用 P 沟道 MOS**（原理图沿用 Fritzing 核心件）：1=G、2=S、3=D ✓
-  · `IdealDiode-Ada7510` —— **通用 3 脚理想二极管**（`CH213` 系列这类）：
-    1=GND、2=VO−（阴极）、3=VI+（阳极）✓
+
+★ **不做"理想二极管"同款** ✗（2026-12-14 用户定 ✓）：库里的 `CH213K` 那件**面包板视图本身
+  就是 2.54 mm 插件**（SOT-23 本体 ＋ 三个过孔焊盘），原理图也是现成的理想二极管符号 ⇒
+  直接用它，别再另做一颗「焊死在转接板上」的整体件 ✓（我先前做的 `IdealDiode-Ada7510` 已删）。
 
 ★ 为什么要有这两个件（2026-12-14 ✓，见 `AuroraTessellation-NFC/hardware/pixel/README.md` §七十一.7/§8b）：
   · `BAT54C`：一颗同时把 `RC` 与 `BR+` 钳到 5 V（`BAT54` 只有一个二极管 ✗、`BAT54S` 是串联 ✗）；
-  · `AO3401`：电源入口的**理想二极管**（S=电源、D=板内 5V、G→100 kΩ→GND），
-    压降 `Rds(on) × I < 5 mV` ⇒ 不影响 `VREF`（串联肖特基要掉 0.3 V ⇒ 读数偏小 6% ✗）。
+  · `AO3401`：电源入口的理想二极管（S=电源、D=板内 5V、G→100 kΩ→GND），
+    ⚠ **这条 2026-12-14 复核后已作废** ✗：P-MOS 体二极管是 D→S，且拔电时 `Vgs` 反而让沟道导通
+    ⇒ 一个栅极电阻挡不住倒灌；防倒灌改用 `CH213K`（3 脚理想二极管，见上）。
 
 ★★ 坐标口径（与 `SOT23-Adapter-7510` / `BAT54-Ada7510` / `BAT54S-Ada7510` 同源 ✓）：
     单位 = 0.001 in；板 295.2756 × 393.7008（= 7.5 × 10 mm）；过孔圆心 y = 50，
@@ -130,22 +133,16 @@ _PINS = (("connector0", "1", "0.35", "7.56", "14.75", "7.56", "6.86", "6.51"),
          ("connector2", "3", "29.15", "29.159", "29.15", "14.76", "26.0", "27.8"))
 
 
-def _pins_svg(labels=None):
-    """三根脚 ＋ 脚名文字 ✓
-
-    `labels`（可选）：`{"connector0": "GND", …}` —— 用**功能名**代替 `1/2/3` ✓
-    （`connectorname` 与文字一起换；不给就保持老行为 ⇒ 老件产物一字不变 ✓）
-    """
+def _pins_svg():
     s = ""
     for cid, name, x1, y1, x2, y2, tx, ty in _PINS:
-        nm = (labels or {}).get(cid, name)
         s += ('  <line class="pin" id="%spin" connectorname="%s" fill="none" stroke="#787878" '
               'stroke-width="0.75" stroke-linecap="round" x1="%s" y1="%s" x2="%s" y2="%s"/>\n'
-              % (cid, nm, x1, y1, x2, y2))
+              % (cid, name, x1, y1, x2, y2))
         s += ('  <rect class="terminal" id="%sterminal" x="%s" y="%s" width="0.0001" '
               'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n' % (cid, x1, y1))
         s += ('  <text transform="matrix(1 0 0 1 %s %s)" fill="#8C8C8C" '
-              'font-family="DroidSans" font-size="2.5">%s</text>\n' % (tx, ty, nm))
+              'font-family="DroidSans" font-size="2.5">%s</text>\n' % (tx, ty, name))
     return s
 
 
@@ -182,24 +179,6 @@ def schematic_dual_diode():
         ("34.19", "7.56", "29.15", "7.56"),          # 阴极 → 中间节点
         ("29.15", "14.76", "29.15", "7.56")]         # 中间节点 → 脚 3
     return _SCHEM_HEAD + _SCHEM_BODY + _segs(seg) + _pins_svg() + " </g>\n</svg>\n"
-
-
-def schematic_ideal_diode(labels=None):
-    """**理想二极管**符号（= `CH213` 这类 3 脚件）：脚 1=GND（左）、脚 2=VO−（右，**阴极**）、
-    脚 3=VI+（下中，**阳极**）✓
-
-    ★ 画法（2026-12-14）：脚 3 从底边向上 ⇒ 三角形**尖朝上**（阳极在下）⇒ 阴极条 ⇒ 折向右边到脚 2 ✓
-      · `GND`（脚 1）只到本体左边界为止（像 IC 的地脚那样），**绝不与 VI+ 相连** ✗
-      · 这样一眼能看出"电流只从 3 → 2"（单向）✓ —— 正是它的用途
-    """
-    seg = [("29.15", "14.76", "29.15", "11.40"),      # 脚3（阳极）→ 三角形底边
-           ("26.40", "11.40", "31.90", "11.40"),      # 三角形底边
-           ("26.40", "11.40", "29.15", "9.40"),       # 左斜边
-           ("31.90", "11.40", "29.15", "9.40"),       # 右斜边
-           ("26.40", "9.40", "31.90", "9.40"),        # 阴极条
-           ("29.15", "9.40", "29.15", "7.56"),        # 阴极 → 拐点
-           ("29.15", "7.56", "43.55", "7.56")]        # 拐点 → 脚 2（VO−）
-    return (_SCHEM_HEAD + _SCHEM_BODY + _segs(seg) + _pins_svg(labels) + " </g>\n</svg>\n")
 
 
 def schematic_pmos():
@@ -243,17 +222,6 @@ def fzp_xml(spec):
             '  </connector>\n' % (cid, cname[cid], PAD_NAME[cid], cx, PAD_Y, cname[cid],
                                    cid, cid, cid, cid))
     tags = "".join("<tag>%s</tag>" % t for t in spec["tags"])
-    # ★ 属性块单独拼 ✓ —— 通用件要能多写 `mpn` / `manufacturer` 这类（2026-12-14 用户定：
-    #   "实际型号可以在 mpn 或元件号里注明"）⇒ 老件不传 `extra_props` ⇒ 产物一字不变 ✓
-    props = ('  <property name="family">%s</property>\n'
-             '  <property name="package">SOT-23 on 7.5 x 10 mm carrier</property>\n'
-             '  <property name="part number">%s</property>\n'
-             '  <property name="silk">%s</property>\n'
-             % (spec["family"], spec.get("part_number", spec["part_id"]), spec["silk"]))
-    for pname, pval in spec.get("extra_props", ()):
-        props += ('  <property name="%s">%s</property>\n'
-                  % (pname, str(pval).replace("&", "&amp;").replace("<", "&lt;")
-                     .replace(">", "&gt;").replace('"', "&quot;")))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
@@ -264,7 +232,10 @@ def fzp_xml(spec):
         ' <date>%s</date>\n'
         ' <tags>%s</tags>\n'
         ' <properties>\n'
-        '%s'
+        '  <property name="family">%s</property>\n'
+        '  <property name="package">SOT-23 on 7.5 x 10 mm carrier</property>\n'
+        '  <property name="part number">%s</property>\n'
+        '  <property name="silk">%s</property>\n'
         ' </properties>\n'
         ' <description>%s</description>\n'
         ' <views>\n'
@@ -295,7 +266,7 @@ def fzp_xml(spec):
         ' </connectors>\n'
         '</module>\n'
         % (spec["part_id"], spec["title"], spec["label"], spec["date"], tags,
-           props, spec["description"],
+           spec["family"], spec["part_id"], spec["silk"], spec["description"],
            spec["part_id"], spec["part_id"], spec["part_id"], spec["part_id"],
            "".join(conns)))
 

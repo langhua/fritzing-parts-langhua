@@ -155,7 +155,14 @@
         <instance moduleIdRef="PMOS-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/PMOS-Ada7510.fzp">
             <views/>
         </instance>
-        <instance moduleIdRef="IdealDiode-Ada7510" path="C:/Users/huaru/Documents/Fritzing/parts/user/IdealDiode-Ada7510.fzp">
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="插座 / 连接器（无预览图的本库件）">
+        <views>
+            <iconView layer="icon">
+                <geometry z="-1" x="-1" y="-1"/>
+            </iconView>
+        </views>
+        </instance>
+        <instance moduleIdRef="FPC05-2H10PX_4b81c89bf0504214bf75f6b0611da965_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/FPC05-2H10PX_4b81c89bf0504214bf75f6b0611da965_1.fzp">
             <views/>
         </instance>
     </instances>

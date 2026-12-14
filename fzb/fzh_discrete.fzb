@@ -3,7 +3,7 @@
 <module fritzingVersion="0.4.3b.0.0" icon="fzh_discrete.png">
     <title>分立器件（二极管 / LED / MOS / 排阻）</title>
     <instances>
-        <instance moduleIdRef="__spacer__" modelIndex="3" path="二极管（肖特基 / TVS）">
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="二极管（肖特基 / TVS / 理想二极管）">
         <views>
             <iconView layer="icon">
                 <geometry z="-1" x="-1" y="-1"/>
@@ -35,6 +35,12 @@
             <views/>
         </instance>
         <instance moduleIdRef="BAS70DW_04_SOT363_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/BAS70DW_04_SOT363_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="CH213K_bc8801d14fe98272e3bf75c11b6c136b_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH213K_bc8801d14fe98272e3bf75c11b6c136b_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="MAX40200_0f1279831a07fe5e01afb00512194bda_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/MAX40200_0f1279831a07fe5e01afb00512194bda_1.fzp">
             <views/>
         </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="LED（发光二极管）">

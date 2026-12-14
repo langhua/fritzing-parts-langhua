@@ -13,13 +13,13 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 149 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 148 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
-**芯片与接口 IC** —— MCU / USB-UART / 理想二极管 / 存储 / LED 驱动 / 网络
+**芯片与接口 IC** —— MCU / USB-UART / 存储 / LED 驱动 / 网络
 
-[![芯片与接口 IC：CH340C/E/K/N/X、CH32V203C8T6、CH347F/T、CH213K、MAX40200、W25Q16JV、TM1637/1638 等](docs/preview/chips.svg)](docs/preview/chips.svg)
+[![芯片与接口 IC：CH340C/E/K/N/X、CH32V203C8T6、CH347F/T、W25Q16JV、TM1637/1638 等](docs/preview/chips.svg)](docs/preview/chips.svg)
 
 **电源 / 充电 / 保护 / 电池** —— 能量采集、DC-DC、LDO、充电 IC、锂电保护、电池
 
@@ -37,9 +37,9 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 [![无源件：Resistor-01005~2512、Capacitor-0402/0603、Supercap-0.47F/1.5F、Crystal-3215/3225、SHC0420~1265 模压电感](docs/preview/passive.svg)](docs/preview/passive.svg)
 
-**分立器件** —— 肖特基 / TVS、LED、双 MOS、排阻
+**分立器件** —— 肖特基 / TVS / **理想二极管**、LED、双 MOS、排阻
 
-[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、LED-0603、8205HA/8205S、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
+[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213K、MAX40200、LED-0603、8205HA/8205S、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
 
 > 尺寸口径：图上的数字是 icon 文件里 `width`/`height` **写明的**值（本库新做的元件按实物 1:1 画）；
 > 早年从 `fritzing-parts` 导入的旧件若只写无单位数字（那是视觉比例、不是实物尺寸），图上就**不标数字**。
@@ -59,9 +59,21 @@ python tools/make_fzb.py             # 写成 <用户目录>/Documents/Fritzing/
 Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存的是**本机已装零件的引用**（不是零件本体）
 —— 所以换机器要重跑一次脚本，镜像那份里的路径也只对本机有效。
 
+### ★ 箱的**排列顺序**要另外拧（2026-12-14 加 ✓）
+
+**顺序不来自文件名，也不来自 `.fzb` 内容** ✗ —— Fritzing 把顺序**存进了自己的设置**
+（`QSettings` 的 `bins2\<序号>\{location,path,title}`；源码 `binmanager.cpp` 的
+`restoreStateAndGeometry()`），认不出的新箱**一律接在最后** ✗ ⇒ 我们的箱永远在最下部、每次都要往下滚 ✗。
+
+```bash
+python tools/order_bins.py           # 只看会怎么改（dry-run）
+python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其余（先备份，幂等）
+```
+★ **跑之前必须关掉 Fritzing**（它退出时会再存一次顺序，覆盖改动 ✗ —— 脚本会检查并拒绝跑）。
+
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（153 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（152 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -73,7 +85,6 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 | BAT54 | SOT-23 **单**肖特基二极管（30 V / 200 mA；**1=A、3=K、2=n.c.**；丝印 **KL1**）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54.fzpz` |
 | BAT54S | SOT-23 **双**肖特基二极管（串联对：1=A1、3=中节点、2=K2；丝印 KL4）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54S.fzpz` |
 | BQ25570 | TI **bq25570** 能量采集 PMIC（VQFN-20 RGR 3.5×3.5mm、0.5mm 脚距：纳功耗 boost 充电器 + MPPT + 纳功耗 buck；裸露 **PowerPAD** 与两只 VSS、NC 9/17 同网并带 3×3 ⌀0.20 热过孔；**面包板 = CJMCU-2557 模块** 30×28.5mm，左缘 GND/V_EN/EN/V_OK、右缘三对端子 **TB1(INPUT±) / J1(BAT±) / TB2(OUTPUT±)** —— 端子孔按 **MX3.0 `2*1P` 插座**画，**孔距 3.00mm**、孔 **⌀1.02mm**） | `fzpz/BQ25570.fzpz` |
-| CH213K | 低压差理想二极管芯片，带限流（SOT23-3） | `fzpz/CH213K.fzpz` |
 | CH32V002D4U6 | CH32V002 主控（QingKe RISC-V MCU，QFN12，12 脚 + EPAD 散热焊盘） | `fzpz/CH32V002D4U6.fzpz` |
 | CH32V002F4U6 | CH32V002 主控（QFN20，20 脚 + EPAD） | `fzpz/CH32V002F4U6.fzpz` |
 | CH32V002J4M6 | CH32V002 主控（SOP8，8 脚） | `fzpz/CH32V002J4M6.fzpz` |
@@ -120,7 +131,7 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 | BAT54-Ada7510 | **BAT54 二极管板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54`（SOT-23，丝印 `KL1`）；**整体件**；7.5×10mm；3 个连接器与 `BAT54_SOT23_1` 同号同序：`connector0`=丝印 `1`=`A`、`connector1`=丝印 `2`=`NC`、`connector2`=丝印 `3`=`K`；三个视图照抄 `BAT54` ✓） | `fzpz/BAT54-Ada7510.fzpz` |
 | BAT54C-Ada7510 | **BAT54C 双管共阴钳位板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54C`（SOT-23，丝印 `KL3`）；**整体件**；7.5×10mm；孔位与 `BAT54-Ada7510` **逐字节相同** ⇒ 换件不挪位；`connector0`=丝印 `1`=`A1`、`connector1`=丝印 `2`=`A2`、`connector2`=丝印 `3`=`K`（共用阴极）✓ 一颗同时钳两个节点） | `fzpz/BAT54C-Ada7510.fzpz` |
 | PMOS-Ada7510 | **P 沟道 MOS 转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 P-MOS；**整体件**；7.5×10mm；connector0=丝印 1=**G**、connector1=丝印 2=**S**、connector2=丝印 3=**D**，与 Fritzing 核心件 SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD **同号同义** ✓）。原理图符号**逐字沿用 Fritzing 核心件**（CC-BY-SA 3.0，见 svg/_assets/LICENSE-pmos_pchannel_core.txt）；面包板/PCB 按转接板外形自绘 ✓。★ 典型用法：S=电源进线、D=板内 5V、G 经 100 kΩ 到 GND ⇒ 压降 <5 mV 的**防倒灌** | `fzpz/PMOS-Ada7510.fzpz` |
-| IdealDiode-Ada7510 | **通用 3 脚理想二极管转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 理想二极管芯片，**`CH213` 这一类**；整体件；7.5×10mm；`connector0`=丝印 `1`=**GND**、`connector1`=丝印 `2`=**VO−（阴极）**、`connector2`=丝印 `3`=**VI+（阳极）**，与裸件 `CH213K` **同号同义** ✓）。★ **实际型号写在 fzp 属性里**：`mpn` = `part number` = `CH213K`（`manufacturer`=`WCH`、`variant` 列出 `CH213C/D/E/F/K`）；换别家同构件只改这两个属性 ✓。★ 典型用法：串在 5 V 电源入口**防倒灌**（官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、关断反向漏 **0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护）| `fzpz/IdealDiode-Ada7510.fzpz` |
+| CH213K | **理想二极管芯片**（沁恒，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ **防倒灌就用这件**（2026-12-14 用户定：不再另做"焊在转接板上"的整体件 ✓） | `fzpz/CH213K.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |
@@ -186,14 +197,15 @@ Fritzing 不读它，整目录拷回 Fritzing 目录即可恢复）。箱里存�
 
 另：`svg/NFC-Coil/coil_4x4_array.svg` 为 φ19mm 4×4 阵列铜层 SVG（非独立元件）。
 
-## ★ 本地部署：三步装齐（本库件 ＋ 第三方件 ＋ 元件箱）
+## ★ 本地部署：四步装齐（本库件 ＋ 第三方件 ＋ 元件箱 ＋ 箱顺序）
 
-换机器 / 重装 Fritzing 后，按这三步就能让「我的元件」和本仓一致 ✓：
+换机器 / 重装 Fritzing 后，按这四步就能让「我的元件」和本仓一致 ✓：
 
 ```bat
-py -3.13 tools\check_deploy.py --fix        :: ① 本库 144 件（按 moduleId 落到正确路径，覆盖前自动备份）
+py -3.13 tools\check_deploy.py --fix        :: ① 本库件（按 moduleId 落到正确路径，覆盖前自动备份）
 py -3.13 tools\deploy_ext_parts.py          :: ② 第三方件（清单见 tools/ext_parts.py，先核 SHA-256 再装）
 py -3.13 tools\make_fzb.py                  :: ③ 元件箱（分类小节与 README 的预览图同源）
+py -3.13 tools\order_bins.py --write        :: ④ 箱顺序：Core → 本库 7 个箱 → 其余（⚠ 先关 Fritzing）
 ```
 
 重启 Fritzing 生效 ✓。
