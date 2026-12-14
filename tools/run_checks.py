@@ -214,6 +214,32 @@ def gate_units():
     return "FAIL", (fails or tail[-6:]), []
 
 
+# ------------------------------------------------------- G7 元件箱小节覆盖
+def gate_bin_cover():
+    r"""**预览图里有的零件，元件箱里也必须有** ✓（2026-12-14 用户问「为什么要搜索才能看到？」后加）
+
+    ★ 守什么 ✗：`AGENTS §12` 第 4 步要求新件同时进 `make_preview.SHEETS`（预览图）与
+      `make_fzb.SECTIONS`（Fritzing 侧栏的箱）。我只加了前者 ⇒ **元件箱里没有它**，
+      用户在 Fritzing 里只能靠搜索找到（搜出来的还落在 `search.fzb` 里）✗ ——
+      2026-12-14 连着两批件都这样（`BAT54C-Ada7510`/`PMOS-Ada7510`/`IdealDiode-Ada7510`）。
+    ★ 为什么以前没拦住 ✗：`make_fzb.py` 自己**有** `check_sections()`（漏/重/写错名字都报），
+      但 `run_checks` 从来没跑过它 ⇒ 只要我不手动跑一次 `make_fzb.py`，那道自检就永远不触发 ✗。
+    ★ 本闸门只跑 `--list`（**不写任何文件、不碰本机 Fritzing 目录** ✓）：
+      `check_sections()` 在 `--list` 之前执行，它报错 ⇒ rc≠0 ✓；装没装零件不影响判定 ✓。
+    """
+    rc, out = sh([PY, TOOLS / "make_fzb.py", "--list"], timeout=300)
+    bad = [l.strip() for l in (out or "").splitlines()
+           if l.strip().startswith("!!!!") or "先修这些再生成" in l]
+    if "先修这些再生成" in (out or ""):
+        lines = (out or "").splitlines()
+        i = next(k for k, l in enumerate(lines) if "先修这些再生成" in l)
+        bad = [l.strip() for l in lines[i + 1:i + 9]]
+    if rc == 0 and not bad:
+        tail = [l for l in (out or "").splitlines() if l.strip()][-1:]
+        return "PASS", tail, []
+    return "FAIL", ["make_fzb.py --list rc=%d" % rc] + bad[:8], []
+
+
 # ------------------------------------------------------------- G3 可重生成
 def gate_regen():
     """在临时副本里重跑每个生成器，产物必须与仓库里的 svg/fzp 逐字节一致。"""
@@ -479,7 +505,8 @@ def main(argv):
              ("G3 生成器可重生成（全仓）", lambda: gate_regen()),
              ("G4 fzpz 装箱一致（全仓）", lambda: gate_fzpz()),
              ("G5 元件闸门（改动件）", lambda: gate_parts(base, args.all_parts)),
-             ("G6 单位口径（全仓）", lambda: gate_units())]
+             ("G6 单位口径（全仓）", lambda: gate_units()),
+             ("G7 元件箱小节覆盖（全仓）", lambda: gate_bin_cover())]
 
     rows, hard = [], []
     for title, fn in gates:
