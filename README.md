@@ -37,7 +37,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 [![无源件：Resistor-01005~2512、Capacitor-0402/0603、Cap-Adapter-SOT23-10 / -190pF、Supercap-0.47F/1.5F、Crystal-3215/3225、SHC0420~1265 模压电感](docs/preview/passive.svg)](docs/preview/passive.svg)
 
-**分立器件** —— 肖特基 / TVS / **理想二极管**（含 BAT54 转接板）、**贴片 ESD（`PESD5V0S1BA` / `TPD4E05U06`）**、LED、MOS（含 P-MOS 转接板）、排阻
+**分立器件** —— 肖特基 / TVS / **理想二极管**（含 BAT54 转接板）、**ESD（`PESD5V0S1BA` / `TPD4E05U06`）**、LED、MOS（含 P-MOS 转接板）、排阻
 
 [![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213、MAX40200、BAT54S/54/54C-Ada7510、TVS-Ada2P、PESD5V0S1BA、TPD4E05U06、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
 
@@ -157,8 +157,8 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | SOD-123 / SOD-323 / SOD-523 | 肖特基整流二极管（1N5819，SMD） | `fzpz/SOD-*.fzpz` |
 | SOD-123FL | 瞬态电压抑制 TVS 二极管（SMD） | `fzpz/SOD-123FL.fzpz` |
 | TVS-Ada2P | **ESD 钳位管焊在 2 针 2.54 mm 排针上**（实物做法：SOD-323 横焊在两根针的顶端；**两针正好 100 mil** ⇒ 直接跨相邻两孔，如 Y/Z 导轨、`J1` 的 5 V/GND 两列）✓ 默认料号 **`PESD5V0S1BA`**（SOD-323、**双向** ⇒ 脚 `1`/`2` 不分极性；35 pF、5 nA typ、130 W；信号脚可换 `TPD1E05U06` 0.42 pF）★ **PCB 视图 = SOD-323 本身的贴片焊盘**（0.7×0.7 mm、2.15 mm 间距，与库里 `SOD-323` 同一套数）—— 排针只是面包板载体，上板焊的是管子 ✓ | `fzpz/TVS-Ada2P.fzpz` |
-| PESD5V0S1BA | **裸 SOD-323 双向 ESD / TVS 管**（Nexperia；VRWM 5 V、VBR 5.5–9.5 V、10 V @ 1 A、130 W / 12 A 8/20 µs、IR 5 nA typ / 100 nA max、Cj 35 pF typ）。★ **没有面包板视图**（贴片封装插不进面包板 ⇒ 台架请用上面那颗 `TVS-Ada2P`，两件的 PCB 焊盘逐点相同、原理图同一份符号）✓ 只出原理图 + PCB | `fzpz/PESD5V0S1BA.fzpz` |
-| TPD4E05U06 | **TI 4 路 ESD / TVS 阵列**（订购料号 `TPD4E05U06DQAR`，USON-10 / DQA 2.5×1.0 mm、0.5 mm 间距；VRWM 5.5 V、漏电 0.01 nA typ / **10 nA max @VIO 2.5 V**、Cj 0.5 pF typ、±12 kV 接触 / ±15 kV 空气、钳位 10 V @ 1 A TLP；立创 C138714）。脚：1=D1+ 2=D1‑ 3=GND 4=D2+ 5=D2‑ 6/7/9/10=NC（**只在 PCB 有焊盘**，可悬空、也可接地当直通布线）8=GND（3 / 8 是 0.4 mm 加宽焊盘）；"尽量靠近连接器放置"、**无需串阻**。★ **没有面包板视图**（台架仍用 4 颗 `PESD5V0S1BA` = `TVS-Ada2P`）✓ 只出原理图 + PCB | `fzpz/TPD4E05U06.fzpz` |
+| PESD5V0S1BA | **料号即件名的 `PESD5V0S1BA`**（Nexperia，SOD-323 **双向** ESD / TVS：VRWM 5 V、VBR 5.5–9.5 V、10 V @ 1 A、130 W / 12 A 8/20 µs、IR 5 nA typ / 100 nA max、Cj 35 pF typ；脚 `1`/`2` 不分极性）。**面包板视图 = 两针 2.54 mm 排针 ＋ 针顶横焊的 SOD-323**（与上面 `TVS-Ada2P` **逐字同一张图** ⇒ 两件孔位相同、可互换不挪位）；**PCB 视图 = 裸 SOD-323 焊盘**（与 `SOD-323` 同一套数）；原理图 = 双向 TVS 符号；icon = SOD-323 顶视 ＋ 丝印 `TVS` | `fzpz/PESD5V0S1BA.fzpz` |
+| TPD4E05U06 | **TI 4 路 ESD / TVS 阵列**（订购料号 `TPD4E05U06DQAR`，USON-10 / DQA 2.5×1.0 mm、0.5 mm 间距；VRWM 5.5 V、漏电 0.01 nA typ / **10 nA max @VIO 2.5 V**、Cj 0.5 pF typ、±12 kV 接触 / ±15 kV 空气、钳位 10 V @ 1 A TLP；立创 C138714）。脚：1=D1+ 2=D1‑ 3=GND 4=D2+ 5=D2‑ 6/7/9/10=NC（**只在 PCB 有焊盘**，可悬空、也可接地当直通布线）8=GND（3 / 8 是 0.4 mm 加宽焊盘）；"尽量靠近连接器放置"、**无需串阻**。★ **没有面包板视图**（USON-10 插不进面包板 ⇒ 台架用 `PESD5V0S1BA` / `TVS-Ada2P`）✓ 只出原理图 + PCB | `fzpz/TPD4E05U06.fzpz` |
 | SY8089 | Silergy 同步降压 DC-DC（SOT-23-5） | `fzpz/SY8089.fzpz` |
 | SYB-118 | 面包板（690 孔；孔只在面包板视图里声明 ✓） | `fzpz/SYB-118.fzpz` |
 | Perfboard-60x40-19x14 | 万能板/洞洞板 60×40 mm（**双层**、19 列 × 14 行 @2.54 mm：底边 1..19、左侧 A..N；左右短边各 12 个 2×3 mm 圆角矩形焊盘；4 个 ⌀1.8 mm 安装孔；孔只在面包板视图里声明 ✓ —— 共 **290** 个连接器） | `fzpz/Perfboard-60x40-19x14.fzpz` |
