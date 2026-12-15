@@ -95,8 +95,9 @@ PART_CHECK_ALLOW = {
     # 证据 = `git show HEAD:` 取回改前那份 fzp，在临时目录跑同一个 fzp_check ⇒
     # rc=1、FAIL 3 行，与改后**逐条相同**（面包板 / 重复 id 与那一行 flip 无关）。
     # ★ 用户 2026-10-15 明示：pcb 重复 id 那处「一并回退、保持原状」⇒ 暂不修。
-    "NetLabel-Pad": "fzp_check 3 项既存 FAIL（无面包板视图 + breadboardView image='' + "
-                    "pcb 重复 id 'connector0pad'；2026-11-08 核过：改前 3 == 改后 3）",
+    "NetLabel-Pad": "fzp_check 1 项既存 FAIL：pcb 重复 id 'connector0pad'（2026-11-08 核过："
+                    "改前 3 == 改后 3；★ 2026-12-15 `fzp_check` ① 放开“未声明视图 = 有意省略”后，"
+                    "“无面包板视图 / breadboardView image=''”那 2 条不再报 ⇒ 剩 1 项 ✓）",
 }
 
 

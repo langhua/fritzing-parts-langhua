@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="PESD5V0S1BA">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>PESD5V0S1BA</title>
+ <label>D</label>
+ <date>2026-12-15</date>
+ <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>bidirectional</tag><tag>SOD-323</tag><tag>PESD5V0S1BA</tag><tag>PESD5V0</tag></tags>
+ <properties>
+  <property name="family">diode</property>
+  <property name="package">SOD-323</property>
+  <property name="part number">PESD5V0S1BA</property>
+  <property name="manufacturer">Nexperia</property>
+  <property name="VRWM">5 V</property>
+  <property name="VBR">5.5 - 9.5 V</property>
+  <property name="IR">5 nA typ / 100 nA max</property>
+  <property name="Cj">35 pF typ</property>
+  <property name="peak pulse">130 W / 12 A (8/20 us)</property>
+ </properties>
+ <description>PESD5V0S1BA: bidirectional ESD / transient voltage suppressor in SOD-323 (Nexperia). VRWM 5 V, VBR 5.5-9.5 V, clamping 10 V @ 1 A (8/20 us), peak pulse 130 W / 12 A (8/20 us), IR 5 nA typ / 100 nA max, Cj 35 pF typ. Pins 1 and 2 are interchangeable (bidirectional part).
+Bare SMD part: schematic + PCB only - an SOD-323 cannot be plugged into a breadboard, so there is no breadboard view; for the breadboard use TVS-Ada2P (the same SOD-323 soldered across a 2-pin 2.54 mm header). PCB footprint = 0.7 x 0.7 mm pads on a 2.15 mm pitch, identical to the SOD-323 part and to TVS-Ada2P's PCB view.</description>
+ <views>
+  <iconView>
+   <layers image="icon/PESD5V0S1BA_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <schematicView>
+   <layers image="schematic/PESD5V0S1BA_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/PESD5V0S1BA_pcb.svg">
+    <layer layerId="silkscreen"/>
+    <layer layerId="copper1"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="1" type="male">
+   <description>pin 1 - bidirectional TVS terminal (no polarity)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="2" type="male">
+   <description>pin 2 - bidirectional TVS terminal (no polarity)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

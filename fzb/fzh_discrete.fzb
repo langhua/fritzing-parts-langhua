@@ -55,6 +55,12 @@
         <instance moduleIdRef="TVS-Ada2P" path="C:/Users/huaru/Documents/Fritzing/parts/user/TVS-Ada2P.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="PESD5V0S1BA" path="C:/Users/huaru/Documents/Fritzing/parts/user/PESD5V0S1BA.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="TPD4E05U06" path="C:/Users/huaru/Documents/Fritzing/parts/user/TPD4E05U06.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="LED（发光二极管）">
         <views>
             <iconView layer="icon">

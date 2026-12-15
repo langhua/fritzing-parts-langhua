@@ -10,6 +10,9 @@ fzp_check.py — **开发辅助**：检查 `.fzp` 与四个视图 svg 是否对�
 查什么（这些错都**不报错、只是静默不好用**，所以值得机器查）：
   ① `.fzp` 能解析；四个视图的 `image=` 用的是**子目录路径**（icon/ breadboard/ schematic/ pcb/，
      AGENTS §4），而实际文件是本目录的 `svg.<view>.<id>_<view>.svg`
+     ★ **未声明的视图**（`.fzp` 里根本没有 `<XxxView>`）= 有意省略 → 只提示 ✓
+     （2026-12-15 加：贴片件 `TPD4E05U06` / `PESD5V0S1BA` 没有面包板视图 —— 用户定
+      "只在原理图和 PCB 中用" ✓；**声明了却写错 / 缺 svg 照旧 FAIL** ✗）
   ② 每个 connector：`<views>` 里至少有一条；每条 `svgId` / `terminalId`
      **必须在对应视图 svg 里真的存在**（拼错一个字母 = 那个脚连不上/不显示）
   ③ 反过来：svgs 里每个 `id="connector…"` 都得在 .fzp 里声明过（否则是没主的图形）
@@ -96,6 +99,15 @@ def main(argv):
     # ① 视图 → 实际 svg 文件
     svg_of, files = {}, {}
     for v in VIEWS:
+        # ★ 未声明 = 有意省略 ✓（2026-12-15 加，起因 = 贴片件 `TPD4E05U06` / `PESD5V0S1BA`：
+        #   用户定"可以没有面包板视图，只在原理图和 PCB 中用" ✓——USON-10 / SOD-323 插不进
+        #   面包板，本来就不该有面包板视图 ✗）。判据 = `.fzp` 里**根本没有** `<XxxView>` 元素：
+        #   声明了却写错 / 缺 svg ⇒ 照旧 FAIL ✗（这条只放过"没声明"）。
+        if root.find("./views/%sView" % v) is None:
+            notes.append("注: 本件没有 %s 视图（.fzp 里未声明）⇒ 视为**有意省略** ✓"
+                         "（如贴片封装插不进面包板 / 只在原理图+PCB 用 ✓）" % v)
+            files[v] = None
+            continue
         got = glob.glob(os.path.join(part_dir, "svg.%s.%s_%s.svg" % (v, part, v))) \
             or glob.glob(os.path.join(part_dir, "svg.%s.*.svg" % v))
         files[v] = got[0] if got else None

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3.051mm" height="1.40mm" viewBox="0 0 305.1 140">
+ <g id="copper1">
+  <rect x="19.66" y="35" width="70" height="70" id="connector0pin" style="fill:#f7bf13;fill-opacity:1;stroke:none"/>
+  <rect x="234.66" y="35" width="70" height="70" id="connector1pin" style="fill:#f7bf13;fill-opacity:1;stroke:none"/>
+ </g>
+ <g id="silkscreen">
+  <rect x="95" y="10" width="120" height="120" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+  <rect x="100" y="16" width="20" height="108" fill="#f0f0f0" stroke="none"/>
+ </g>
+</svg>

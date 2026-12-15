@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="TPD4E05U06">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>TPD4E05U06</title>
+ <label>U</label>
+ <date>2026-12-15</date>
+ <tags><tag>diode</tag><tag>tvs</tag><tag>esd</tag><tag>transient</tag><tag>protection</tag><tag>clamp</tag><tag>array</tag><tag>4-channel</tag><tag>USON-10</tag><tag>DQA</tag><tag>TPD4E05U06</tag><tag>TPD4E05U06DQAR</tag></tags>
+ <properties>
+  <property name="family">diode</property>
+  <property name="package">USON-10 (DQA, 2.5 x 1.0 mm, 0.5 mm pitch)</property>
+  <property name="part number">TPD4E05U06DQAR</property>
+  <property name="manufacturer">Texas Instruments</property>
+  <property name="VRWM">5.5 V</property>
+  <property name="ILEAK">10 nA max @ VIO 2.5 V (0.01 nA typ)</property>
+  <property name="Cj">0.5 pF typ</property>
+  <property name="ESD">+/-12 kV contact, +/-15 kV air gap</property>
+ </properties>
+ <description>TPD4E05U06 (TI, order code TPD4E05U06DQAR): 4-channel unidirectional ESD / surge clamp array in USON-10 (DQA, 2.5 x 1.0 mm, 0.5 mm pitch). Every channel is a bidirectional clamp from its I/O pin to GND, so any of the 4 I/O pins can be used for any line.
+Key data: VRWM 5.5 V; ILEAK 0.01 nA typ / 10 nA max at VIO 2.5 V; Cj 0.5 pF typ; clamping 10 V @ 1 A TLP and 14 V @ 5 A TLP; IEC 61000-4-2 +/-12 kV contact, +/-15 kV air gap. LCSC C138714. No series resistor required; place it as close to the connector as possible.
+Pins: 1 = D1+, 2 = D1-, 3 = GND, 4 = D2+, 5 = D2-, 6/7/9/10 = NC (no internal connection - leave open, or tie to GND for straight-through routing), 8 = GND. Pins 3 and 8 have wider (0.4 mm) lands.
+No breadboard view: USON-10 is a 0.5 mm-pitch leadless package and cannot be plugged into a breadboard - on the breadboard use four PESD5V0S1BA (part TVS-Ada2P) instead. Pins 6/7/9/10 exist only on the PCB view.</description>
+ <views>
+  <iconView>
+   <layers image="icon/TPD4E05U06_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <schematicView>
+   <layers image="schematic/TPD4E05U06_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/TPD4E05U06_pcb.svg">
+    <layer layerId="silkscreen"/>
+    <layer layerId="copper1"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="D1+" type="male">
+   <description>pin 1 - channel 1 I/O (clamps to GND)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="D1-" type="male">
+   <description>pin 2 - channel 1 I/O (clamps to GND)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="GND" type="male">
+   <description>pin 3 - GND (wider 0.4 mm land)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="D2+" type="male">
+   <description>pin 4 - channel 2 I/O (clamps to GND)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="D2-" type="male">
+   <description>pin 5 - channel 2 I/O (clamps to GND)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="NC" type="male">
+   <description>pin 6 - NC (no internal connection; PCB pad only - leave open or tie to GND)</description>
+   <views>
+    <pcbView><p layer="copper1" svgId="connector5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="NC" type="male">
+   <description>pin 7 - NC (no internal connection; PCB pad only - leave open or tie to GND)</description>
+   <views>
+    <pcbView><p layer="copper1" svgId="connector6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="GND" type="male">
+   <description>pin 8 - GND (wider 0.4 mm land)</description>
+   <views>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="NC" type="male">
+   <description>pin 9 - NC (no internal connection; PCB pad only - leave open or tie to GND)</description>
+   <views>
+    <pcbView><p layer="copper1" svgId="connector8pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="NC" type="male">
+   <description>pin 10 - NC (no internal connection; PCB pad only - leave open or tie to GND)</description>
+   <views>
+    <pcbView><p layer="copper1" svgId="connector9pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+ <buses>
+  <bus id="GND"><nodeMember connectorId="connector2"/><nodeMember connectorId="connector7"/></bus>
+ </buses>
+</module>
