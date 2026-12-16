@@ -29,4 +29,5 @@ if __name__ == "__main__":
                     mount_r=59, mount_xy=138, drop_mount=True,
                     silk=False,
                     board_color="#1a7a4c", copper_color="#c6cace",
-                    suffix="-1.27")
+                    suffix="-1.27",
+                    cut_holes=False)

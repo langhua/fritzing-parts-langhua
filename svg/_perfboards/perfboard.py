@@ -9,6 +9,10 @@
               （**A 在左下** ✓）；`silk=False` ⇒ 不画丝印（1.27 mm 那款实物没有丝印 ✓）
   孔垫        圆环 外径 2.0 mm / 孔 1.0 mm（金色）；孔是**真通孔**
               （even-odd 挖空 ⇒ 拖到导线上能从孔里看见下面的线 ✓）
+              ★ 1.27 mm 那款孔太多（2820 个），Fritzing 渲染 even-odd 挖空会**中途失效**
+                （孔不挖、安装孔也丢）⇒ 改用 `cut_holes=False`：板子一整块矩形，
+                每个孔画成**白色实心圆**（和 core 库 breadboard.svg 一个路子 ✓），
+                四个安装孔也画成白圆 ✓ 观感与挖空一致（用户 2026-12-16 验收 ✓）
   短边焊盘    左右短边各 `pads` 个**圆角矩形**焊盘（金色、**无孔**）：
               沿边方向 ~2.0 mm、朝板内 ~3.0 mm、圆角 ~0.5 mm，间距 2.54 mm
               ★ 沿边方向必须 < 2.54 mm，否则相邻焊盘会连成一整条（第一版踩过 ✗）
@@ -42,6 +46,19 @@ PAD_X_L = 70                 # 焊盘中心到板左边 1.78 mm
 MOUNT_R = 35                 # 安装孔半径 (0.89 mm -> 直径 1.78 mm)
 MOUNT_EDGE = 47              # 孔壁到板边 1.19 mm（用户实测 1.2 mm）
 MOUNT_XY = MOUNT_R + MOUNT_EDGE   # 孔心到板边 82 单位 = 2.08 mm
+
+# ★★ 2026-12-16：一条 `<path d="…">` 里塞太多孔 ⇒ **Fritzing 会中途不挖了** ✗
+#   （实测：1.27 mm 那款 2820 个孔，一条 128 KB 的 `d` ⇒ 右边十几列变成**空心环**
+#     ＝ 那些孔没被挖掉；排在最末尾的 4 个安装孔也一起没画出来 ✗ —— 用户截图报的
+#     「板子四个角的安装孔，必须有」就是这个 ✓）。
+#   ⇒ 孔多的时候把 `d` 拆成几条：每条都是「整块板 + 一部分孔」（各自 even-odd ✓ 叠起来
+#     还是「整块板 − 全部孔」✓）。老六款孔数 < 750（一条就够）⇒ 产物逐字节不变 ✓。
+PATH_CHUNK = 1000                 # 一条 path 最多装多少个孔（含安装孔）
+# ★★ 2026-12-16 结论：拆 path 救不了 Fritzing —— 2820 个孔就**一个都不挖**了
+#   （一条 128 KB 时还能挖到 ~2500 个，拆成 3 条 1000 孔的横带后连一个都不挖 ✗）。
+#   ⇒ 孔多的板（1.27 mm 那款）改用 Fritzing 自己画万能板的办法：**孔画成白色实心圆**
+#     （core 库的 breadboard.svg 就是 840 个 fill=#fff 的圆），板子只是一整块矩形，
+#     不再用 even-odd 挖洞 ✓ 老六款孔 < 750，一条 even-odd path 一直正常 ⇒ 保持不动。
 
 CAP_H = 30                   # font-size 42 的大写字高（≈0.72 em），丝印居中要用
 FONT = 42
@@ -80,7 +97,7 @@ class Board(object):
                  ring_r=RING_R, hole_r=HOLE_R, mount_r=MOUNT_R, mount_xy=MOUNT_XY,
                  font=FONT, cap_h=CAP_H, silk=True, drop_mount=False,
                  board_color=C_BOARD, copper_color=C_COPPER, silk_color=C_SILK,
-                 suffix=""):
+                 suffix="", path_chunk=PATH_CHUNK, cut_holes=True):
         self.size = size                       # "80x60" = 宽 80 mm x 高 60 mm
         self.cols, self.rows, self.pads = cols, rows, pads
         self.date = date
@@ -91,6 +108,8 @@ class Board(object):
         self.silk = silk
         self.drop_mount = drop_mount
         self.c_board, self.c_copper, self.c_silk = board_color, copper_color, silk_color
+        self.path_chunk = path_chunk
+        self.cut_holes = cut_holes
         w_mm, h_mm = [int(v) for v in size.split("x")]
         # 取整到 1 单位（0.0254 mm），比实际最多差 0.013 mm
         self.W = int(w_mm * 100 / 2.54 + 0.5)   # 80 mm -> 3150
@@ -145,12 +164,19 @@ class Board(object):
             '  <g id="%s">\n'
             % (_inch(self.W), _inch(self.H), self.W, self.H, gid))
 
-    def _board_path(self):
-        """板子轮廓 + 全部真通孔（even-odd 挖空）
+    def _board_paths(self):
+        """板子轮廓 + 全部真通孔（even-odd 挖空）⇒ **孔多时按“横带”拆成几条 path**
+
         ★ 孔要是**通的** —— 拖到导线上时能从孔里看见下面的线。
         ⇒ 用 even-odd 的 path 挖洞（Qt/W3C 都只靠 path + fill-rule，最稳），
-          铜环另画成描边圆（见 _pins()），孔心自然透空 ✓"""
-        d = "M0 0H%dV%dH0Z" % (self.W, self.H)
+          铜环另画成描边圆（见 _pins()），孔心自然透空 ✓
+        ★★ 孔太多时**必须拆**：一条超长 `d` 里 Fritzing 会中途不挖（空心环 ＋ 安装孔没了 ✗）
+        ★ 拆的是**互不重叠的横带**（不是「整块板 + 一部分孔」✗ 那样后一条会把前一条的孔
+          又填回去 ✓）—— 每条带只覆盖自己那条 y 区间，边界取在两行孔中间、再多伸一点
+          （`margin`），于是**压在边界上的孔会被相邻两条带都挖一次** ✓"""
+        if not self.cut_holes:
+            return ["M0 0H%dV%dH0Z" % (self.W, self.H)]   # 孔另画成白色实心圆，见 _pins()
+
         holes = []
         for c in range(self.cols):
             for r in range(self.rows):       # 按屏幕顺序（上->下）挖，和旧版逐字节一致
@@ -159,14 +185,50 @@ class Board(object):
                 holes.append((self.gx0 + c * self.pitch, self.gy0 + r * self.pitch,
                               self.hole_r))
         holes += [(x, y, self.mount_r) for x, y in self._mount_centers()]
-        for cx, cy, r in holes:
-            d += "M%d %da%d %d 0 1 0 %d 0a%d %d 0 1 0 %d 0Z" % (
+        head = "M0 0H%dV%dH0Z" % (self.W, self.H)
+
+        def arc(cx, cy, r):
+            return "M%d %da%d %d 0 1 0 %d 0a%d %d 0 1 0 %d 0Z" % (
                 cx - r, cy, r, r, 2 * r, r, r, -2 * r)
-        return d
+
+        if len(holes) <= self.path_chunk:
+            return [head + "".join(arc(*h) for h in holes)]     # 老六款：一条，逐字节不变 ✓
+
+        margin = max(self.hole_r, self.mount_r) + 2
+        rows_y = [self.gy0 + r * self.pitch for r in range(self.rows)]
+        bands, cur = [], []
+        for y in rows_y:
+            cur.append(y)
+            if len(cur) * self.cols >= self.path_chunk:
+                bands.append(cur)
+                cur = []
+        if cur:
+            bands.append(cur)
+        out = []
+        for band in bands:
+            ya = max(0, band[0] - self.pitch // 2 - margin)
+            yb = min(self.H, band[-1] + self.pitch // 2 + margin)
+            sel = [h for h in holes if (h[1] + h[2] > ya and h[1] - h[2] < yb)]
+            out.append("M0 %dH%dV%dH0Z" % (ya, self.W, yb)
+                       + "".join(arc(*h) for h in sel))
+        return out
 
     def _body(self):
-        return ('    <path id="board" d="%s" fill="%s" fill-rule="evenodd" '
-                'stroke="none"/>\n' % (self._board_path(), self.c_board))
+        paths = self._board_paths()
+        rule = 'fill-rule="evenodd" ' if self.cut_holes else ""
+        s = ('    <path id="board" d="%s" fill="%s" %sstroke="none"/>\n'
+             % (paths[0], self.c_board, rule))
+        for d in paths[1:]:
+            s += ('    <path d="%s" fill="%s" fill-rule="evenodd" stroke="none"/>\n'
+                  % (d, self.c_board))
+        if not self.cut_holes:
+            # 不走 even-odd 就得自己画安装孔（白圆 ⇒ 看起来是通孔 ✓）
+            s += '    <g id="mounts">'
+            for x, y in self._mount_centers():
+                s += ('<circle cx="%d" cy="%d" r="%d" fill="#ffffff" stroke="none"/>'
+                      % (x, y, self.mount_r))
+            s += "</g>\n"
+        return s
 
     def _pads(self):
         """左右短边各 `pads` 个圆角矩形焊盘：railL1../railR1..（编号从板顶往下）"""
@@ -185,15 +247,16 @@ class Board(object):
         s = []
         r_mid = (self.ring_r + self.hole_r) // 2
         sw = self.ring_r - self.hole_r
+        fill = "none" if self.cut_holes else "#ffffff"
         for c in range(self.cols):
             for r in range(self.rows):
                 if (c, self.rows - 1 - r) in self.gone:
                     continue
                 x, y = self.hole_xy(c, r)
                 s.append('    <g id="pin%d%s">'
-                         '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" '
+                         '<circle cx="%d" cy="%d" r="%d" fill="%s" stroke="%s" '
                          'stroke-width="%d"/></g>\n'
-                         % (c + 1, _letter(r), x, y, r_mid, self.c_copper, sw))
+                         % (c + 1, _letter(r), x, y, r_mid, fill, self.c_copper, sw))
         return "".join(s)
 
     def _silk(self):
