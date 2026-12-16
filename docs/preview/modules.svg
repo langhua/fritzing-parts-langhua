@@ -7851,6 +7851,24 @@
       </g>
   </svg>
   <text x="25.00" y="189.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">nanoDLA</text>
+  <svg id="p17" x="44.00" y="162.50" width="30.00" height="22.00" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+    <g id="p17_breadboard">
+      <rect x="7.4" y="1.2" width="17.2" height="25.0" rx="1.8" fill="#dfe6ea" stroke="#b9c3c9" stroke-width="0.6"/>
+      <rect x="9.0" y="5.2" width="14.0" height="19.0" rx="0.6" fill="#141419"/>
+      <rect x="13.6" y="26.2" width="4.8" height="4.8" rx="0.5" fill="#cfd3d8" stroke="#9aa1a7" stroke-width="0.4"/>
+      <circle cx="10.20" cy="3.4" r="1.3" fill="#f7bf13" stroke="none"/>
+      <circle cx="10.20" cy="3.4" r="0.62" fill="#1a1a1a" stroke="none"/>
+      <circle cx="13.10" cy="3.4" r="1.3" fill="#f7bf13" stroke="none"/>
+      <circle cx="13.10" cy="3.4" r="0.62" fill="#1a1a1a" stroke="none"/>
+      <circle cx="16.00" cy="3.4" r="1.3" fill="#f7bf13" stroke="none"/>
+      <circle cx="16.00" cy="3.4" r="0.62" fill="#1a1a1a" stroke="none"/>
+      <circle cx="18.90" cy="3.4" r="1.3" fill="#f7bf13" stroke="none"/>
+      <circle cx="18.90" cy="3.4" r="0.62" fill="#1a1a1a" stroke="none"/>
+      <circle cx="21.80" cy="3.4" r="1.3" fill="#f7bf13" stroke="none"/>
+      <circle cx="21.80" cy="3.4" r="0.62" fill="#1a1a1a" stroke="none"/>
+     </g>
+  </svg>
+  <text x="59.00" y="189.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">nanoDLA-V</text>
   <text x="8" y="198" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b">格内按各自比例缩放（不同格不同比例）；下方数字 = icon 文件自己声明的尺寸</text>
   <text x="8" y="202" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b">本库新做的元件按实物 1:1 画；早年从 fritzing-parts 导入的图标可能是视觉比例</text>
 </svg>

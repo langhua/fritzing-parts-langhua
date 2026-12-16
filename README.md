@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 151 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 152 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（155 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（156 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -188,6 +188,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | ATECC608B | Microchip CryptoAuthentication 安全元件（I2C，SOIC-8；4 个功能脚 GND/SDA/SCL/VCC + 4 个 NC；面包板=绿色转接板，排针行距 7.62mm，pin1 左下） | `fzpz/ATECC608B.fzpz` |
 | W25Q16JV | 16M-bit SPI NOR Flash（Winbond，SOIC-8 208-mil） | `fzpz/W25Q16JV.fzpz` |
 | nanoDLA | **DreamSourceLab nanoDLA 逻辑分析仪**（8 通道、USB、24 MHz 上限；**2×5 过孔排针 / 2.54mm**：一排 `CH0 CH2 CH4 CH6 GND` **插进面包板**、另一排 `CH1 CH3 CH5 CH7 GND` 悬在中缝里；丝印**竖排 90°**、本体为竖着的 USB 棒；引脚 = 2026-12-08 用户实物丝印、尺寸 = **暂按 18×48mm**（未量，改了重跑 `gen_part.py` 即可）；**只做面包板 + icon，不带原理图 / PCB**（台面仪器、不焊到板上）） | `fzpz/nanoDLA.fzpz` |
+| nanoDLA-V | 上面那颗的**中缝竖插版**（**同一个实物**，照实物重画：USB 棒竖着插，**一排进孔、另一排 2.54 mm 外落中缝**）：落孔排左→右 `CH0 CH2 CH4 CH6 GND`（connector0…4）、中缝排 `CH1 CH3 CH5 CH7 GND`（connector5…9，与 `nanoDLA` **同号**）；本体按用户 2026-12-16 照片实测 **53×24 mm**（外壳，不含 USB-A 头）；画法同 `WCH-LinkE-V`（落孔排在 `y=0`、中缝排在 `y=+2.54 mm`、本体朝下、USB-A 在最下端）；**只做面包板 + icon** | `fzpz/nanoDLA-V.fzpz` |
 | WCH-LinkE | WCH 官方 **USB 调试器/烧录器（Type-C 版）**（板 42×16.5×1.6mm，**Type-C 座** + 按键 `IAP`/`MODE` + **2×5 卧式排针、2.54mm 脚距**；**上层** `RX/TX/GND/3V3/RST`、**下层** `CLK/DIO/GND/3V3/5V0`（`CLK`=SWCLK、`DIO`=SWDIO）；引脚 = 2026-10-18 用户实物口述、尺寸 = 用户卡尺实测；面包板图 = **用户手改版**（`byhand_export` 出 `byHand_tables.py` ✓）；**只做面包板 + icon，不带原理图 / PCB**（台面工具、不焊到板上）） | `fzpz/WCH-LinkE.fzpz` |
 | WCH-LinkE-V | 上面那颗的**竖插版**（**同一个实物**，画的是它真正插在面包板上的姿态 —— 2×5 卧式排针上下叠着 ⇒ 板子竖着、**一排进孔、另一排落中缝**）：落孔排**左→右**`5V0 3V3 GND DIO CLK`、中缝排`RST 3V3 GND TX RX`（`connector` 编号与 `WCH-LinkE` **同号**）；引脚顺序 = 2026-12-16 用户实测；画法照 `nanoDLA`（板体朝下、Type-C 在最下端、丝印竖排）；**只做面包板 + icon** | `fzpz/WCH-LinkE-V.fzpz` |
 | XC6206P332MR | 3.3V 低压差线性稳压器 LDO（Torex XC6206 系列，SOT-23-3，200mA；面包板=淘宝式转接板，排针 2/3/1=VOUT/VIN/GND） | `fzpz/XC6206P332MR.fzpz` |

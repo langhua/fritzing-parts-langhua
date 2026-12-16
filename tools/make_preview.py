@@ -92,6 +92,8 @@ SHEETS = {
         ("WCH-LinkE-V", "WCH-LinkE-V"),
         # 2026-12-08 加：**逻辑分析仪**（台架要用它抓 `PC6` 的 WS2812 遥测 ✓）
         ("nanoDLA", "nanoDLA"),
+        # 2026-12-16 加：**中缝竖插版**（实物是 USB 棒 ⇒ 插面包板时棒子竖着、一排进孔一排落中缝 ✓）
+        ("nanoDLA-V", "nanoDLA-V"),
         # 两个从 fritzing-parts 导入的旧件没收录（icon 视图复用 breadboard），
         # 与 FPC05-2H10PX 同一原因：`lm393-a3144-hall-3pin/`、`SYB-118/` 里都没有独立 icon 文件。
     ]),

@@ -58,6 +58,9 @@
         <instance moduleIdRef="nanoDLA" path="C:/Users/huaru/Documents/Fritzing/parts/user/nanoDLA.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="nanoDLA-V" path="C:/Users/huaru/Documents/Fritzing/parts/user/nanoDLA-V.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="显示">
         <views>
             <iconView layer="icon">
