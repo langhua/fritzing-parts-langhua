@@ -104,6 +104,7 @@ SECTIONS = {
         ("仪器（逻辑分析仪）", ["nanoDLA", "nanoDLA-V"]),
         ("显示", ["TFTSPI1.9in", "UART1.9inIPS"]),
         ("LED / 指示", ["WS2812B-5050", "WS2812B-2020", "WS2812B-1010",
+                       "WS2812B-2020-bare", "WS2812B-1010-bare",
                        "WS2812B-5050-4x4", "3Pin-LED"]),
         ("感应 / 天线", ["NFC Coil"]),
     ],

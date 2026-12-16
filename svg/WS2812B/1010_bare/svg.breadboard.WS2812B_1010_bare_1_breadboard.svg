@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="0.1600in" height="0.1600in" viewBox="0 0 160 160">
+ <g id="breadboard">
+  <line x1="63.27" y1="63.27" x2="30" y2="30" stroke="#b9bdc1" stroke-width="16" stroke-linecap="round"/>
+  <line x1="63.27" y1="96.73" x2="30" y2="130" stroke="#b9bdc1" stroke-width="16" stroke-linecap="round"/>
+  <line x1="96.73" y1="96.73" x2="130" y2="130" stroke="#b9bdc1" stroke-width="16" stroke-linecap="round"/>
+  <line x1="96.73" y1="63.27" x2="130" y2="30" stroke="#b9bdc1" stroke-width="16" stroke-linecap="round"/>
+  <circle id="connector0pin" connectorname="DO" cx="30" cy="30" r="26" fill="#b9bdc1" stroke="none"/>
+  <circle id="connector1pin" connectorname="GND" cx="30" cy="130" r="26" fill="#b9bdc1" stroke="none"/>
+  <circle id="connector2pin" connectorname="DI" cx="130" cy="130" r="26" fill="#b9bdc1" stroke="none"/>
+  <circle id="connector3pin" connectorname="VDD" cx="130" cy="30" r="26" fill="#b9bdc1" stroke="none"/>
+  <rect x="60.31" y="60.31" width="39.37" height="39.37" rx="3.15" fill="#f2f2f2" stroke="#b9b9b9" stroke-width="2"/>
+  <circle cx="80" cy="80" r="11.81" fill="#e4edf6" stroke="#aab6c2" stroke-width="2"/>
+  <circle cx="76.06" cy="76.06" r="3.94" fill="#ffffff" fill-opacity="0.55" stroke="none"/>
+  <rect x="54.41" y="54.41" width="17.72" height="17.72" rx="2" fill="#f7bf13" stroke="#8f6f0a" stroke-width="1.5"/>
+  <rect x="54.41" y="87.87" width="17.72" height="17.72" rx="2" fill="#f7bf13" stroke="#8f6f0a" stroke-width="1.5"/>
+  <rect x="87.87" y="87.87" width="17.72" height="17.72" rx="2" fill="#f7bf13" stroke="#8f6f0a" stroke-width="1.5"/>
+  <rect x="87.87" y="54.41" width="17.72" height="17.72" rx="2" fill="#f7bf13" stroke="#8f6f0a" stroke-width="1.5"/>
+ </g>
+</svg>
