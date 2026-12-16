@@ -26,7 +26,7 @@ if __name__ == "__main__":
     perfboard.build(HERE, "80x60", 62, 46, 0,
                     date="2026-12-16",
                     pitch=50, ring_r=20, hole_r=13,
-                    mount_r=59, mount_xy=138, drop_mount=True, mount_block=True,
+                    mount_r=59, mount_xy=138, drop_mount=True, mount_block=4,
                     silk=False,
                     board_color="#1a7a4c", copper_color="#c6cace",
                     suffix="-1.27")

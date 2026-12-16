@@ -18,8 +18,9 @@
   安装孔      4 个角，⌀1.8 mm，**孔壁距板边 1.2 mm**（用户实测 ✓）；
               `drop_mount=True` ⇒ 被安装孔压到的那些孔**连连接器一起删掉**
               （1.27 mm 那款孔距小、安装孔大，四角本来就没孔 —— 照片上就是空的 ✓）
-              `mount_block=True`（1.27 mm 那款 ✓）：**整个 3×3 孔格删掉**（中间那格就是安装孔，
-              用户 2026-12-16 指出的「四个角上 8 个孔应去掉」⇒ 四角各删 9 格、8 个之外那格被安装孔占着）
+              `mount_block=N`（1.27 mm 那款用 N=4）：**每个角靠边最近的 N×N 孔格整个删掉**
+              （用户 2026-12-16 对实物数出来：左上缺 `1AT 2AT 3AT 4AT` + `1AS 1AR 1AQ`
+                ⇒ 加上原本就删的 9 格 = 4×4 = 16 格/角 ⇒ 2852 − 64 = 2788 个连接器 ✓）
   丝印        底边数字 / 左侧字母都**逆时针转 90°**，字心对齐列/行轴线、
               并居中于各自的边带；顶边写 "<高>*<宽>mm"（照实物，高在前 ✓）
   连接器      cols x rows + 2 x pads，全 female（是插座，不该被插），**只有面包板视图**
@@ -93,7 +94,7 @@ class Board(object):
     def __init__(self, size, cols, rows, pads, date, pitch=PITCH,
                  ring_r=RING_R, hole_r=HOLE_R, mount_r=MOUNT_R, mount_xy=MOUNT_XY,
                  font=FONT, cap_h=CAP_H, silk=True, drop_mount=False,
-                 mount_block=False,
+                 mount_block=0,
                  board_color=C_BOARD, copper_color=C_COPPER, silk_color=C_SILK,
                  suffix="", path_chunk=PATH_CHUNK):
         self.size = size                       # "80x60" = 宽 80 mm x 高 60 mm
@@ -131,20 +132,24 @@ class Board(object):
     def _holes_under_mount(self):
         """⇒ {(列, **屏幕行号**)}, 屏幕行号 0 = 最上面一行（与 `_board_path` 的循环一致）
 
-        `mount_block=True`：**整个 3×3 孔格都不要**（安装孔就占正中间那格 —— 1.27 mm 那款
-        实物就是这样：四角是「3×3 里 8 个孔没了、中间换成 ⌀3.0 安装孔」，用户 2026-12-16 指出 ✓）"""
+        `mount_block=N`（1.27 mm 那款用 N=4）：**每个角靠边最近的 N×N 孔格整个删掉**
+        —— 用户 2026-12-16 对着实物数出来的：左上角缺的是 `1AT 2AT 3AT 4AT` +
+        `1AS 1AR 1AQ`（原本删的那 9 格留着，再补上这 7 个 ⇒ 正好 4×4 = 16 格/角）✓
+        `mount_block=0` ⇒ 老规则：离安装孔心 < mount_r + ring_r 的孔删掉（老六款没开这个）"""
         if not self.drop_mount:
             return set()
         out = set()
         lim = (self.mount_r + self.ring_r) ** 2
-        blk = self.pitch * 3 // 2          # 3×3 块的半宽（1.5 个孔距）
+        n = self.mount_block or 0
         for c in range(self.cols):
             for rs in range(self.rows):
                 x = self.gx0 + c * self.pitch
                 y = self.gy0 + rs * self.pitch
                 for mx, my in self._mount_centers():
-                    if self.mount_block:
-                        if abs(x - mx) <= blk and abs(y - my) <= blk:
+                    if n:
+                        c0 = 0 if mx < self.W / 2.0 else self.cols - n
+                        r0 = 0 if my < self.H / 2.0 else self.rows - n
+                        if c0 <= c < c0 + n and r0 <= rs < r0 + n:
                             out.add((c, rs))
                             break
                     elif (x - mx) ** 2 + (y - my) ** 2 < lim:
