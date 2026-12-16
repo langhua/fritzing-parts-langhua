@@ -15,6 +15,10 @@
   ⇒ 100 单位 = 2.54 mm = 一个孔距 ✓）：
   · 4 个连接点（`connectorNpin`）摆在 **2.54 × 2.54 mm 的四个角**上 —— 那正是洞洞板的**孔心**
     ⇒ 把它拖到洞洞板上就是「4 只脚各落一个孔」✓（和转接板版一样好摆 ✓）；
+    ★ 2026-12-16 加 `pin_pitch_mm` 参数：给 1.27 mm 孔距那款洞洞板出一版 **1.27 × 1.27 mm**
+      四角版（用户定：1010 那款才值得单出一版 —— 它焊盘 0.45 mm、中心距 0.85 mm，
+      落 1.27 孔阵时焊盘离孔心只有 (1.27−0.85)/2 = 0.21 mm/轴，比 2.54 孔阵好焊得多 ✓）。
+      锡点/锡桥宽度跟着孔距缩（`blob_r`/`bridge_w`），否则 4 颗锡点会糊成一团 ✗；
   · 芯片本体按**实物尺寸**画在正中间（2020 = 2.0×2.0 mm；1010 = 1.0×1.0 mm），
     4 个焊盘按数据手册位置（2020：0.7 mm 焊盘、1.83 × 1.1 mm 间距；
     1010：0.45 mm 焊盘、0.85 × 0.85 mm 间距）；
@@ -56,20 +60,26 @@ class Bare(object):
     """一颗裸片：`pins` = {connector 号: (名字, sx, sy)}，sx/sy ∈ {-1,+1}（y 向下）"""
 
     def __init__(self, model, src_id, body_mm, pad_mm, pitch_mm, pins,
-                 date="2026-12-16", canvas=160.0):
+                 date="2026-12-16", canvas=160.0, pin_pitch_mm=2.54,
+                 variant="", name_tail="", title_tail=""):
         self.model = model
         self.src_id = src_id
-        self.part_id = "WS2812B_%s_bare_1" % model
-        self.fzpz_name = "WS2812B-%s-bare.fzpz" % model
+        self.part_id = "WS2812B_%s_bare%s_1" % (model, variant)
+        self.fzpz_name = "WS2812B-%s-bare%s.fzpz" % (model, name_tail)
         self.body_mm = body_mm
         self.pad_mm = pad_mm if isinstance(pad_mm, tuple) else (pad_mm, pad_mm)
         self.pitch_mm = pitch_mm          # (x, y) 焊盘中心距
         self.pins = pins
         self.date = date
+        self.pin_pitch_mm = pin_pitch_mm  # 4 个连接点之间的间距（= 洞洞板孔距）
+        self.title_tail = title_tail
         self.S = canvas                   # 画布边长（单位 = mil）；= 4.06 mm 够 2020/1010
         self.c = self.S / 2.0
-        self.half = PITCH / 2.0           # 50 单位 = 1.27 mm
-        self.out_dir = os.path.join(HERE, "%s_bare" % model)
+        self.half = round(pin_pitch_mm * MIL_PER_MM / 2.0, 6)   # 2.54 mm -> 50 单位
+        # 孔里那颗锡点 / 焊盘到孔心的锡桥：1.27 mm 孔距时必须跟着缩，否则相邻两颗会糊在一起
+        self.blob_r = min(26.0, self.half * 0.56)
+        self.bridge_w = min(16.0, self.half * 0.32)
+        self.out_dir = os.path.join(HERE, "%s_bare%s" % (model, variant))
 
     # ── 几何 ────────────────────────────────────────────────────────────
     def corner(self, sx, sy):
@@ -112,14 +122,16 @@ class Bare(object):
             _n, sx, sy = self.pins[idx]
             px, py = self.pad_center(sx, sy)
             cx, cy = self.corner(sx, sy)
-            s += ('  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="16" '
-                  'stroke-linecap="round"/>\n' % (_f(px), _f(py), _f(cx), _f(cy), C_SOLDER))
+            s += ('  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" '
+                  'stroke-linecap="round"/>\n'
+                  % (_f(px), _f(py), _f(cx), _f(cy), C_SOLDER, _f(self.bridge_w)))
         # 孔里那颗锡点 = 连接器（Fritzing 取元素中心当接线点 ✓）
         for idx in sorted(self.pins):
             name, sx, sy = self.pins[idx]
             cx, cy = self.corner(sx, sy)
-            s += ('  <circle id="connector%dpin" connectorname="%s" cx="%s" cy="%s" r="26" '
-                  'fill="%s" stroke="none"/>\n' % (idx, name, _f(cx), _f(cy), C_SOLDER))
+            s += ('  <circle id="connector%dpin" connectorname="%s" cx="%s" cy="%s" r="%s" '
+                  'fill="%s" stroke="none"/>\n'
+                  % (idx, name, _f(cx), _f(cy), _f(self.blob_r), C_SOLDER))
         # 芯片本体
         s += ('  <rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" stroke="%s" '
               'stroke-width="2"/>\n'
@@ -148,12 +160,13 @@ class Bare(object):
         c = 16.0
         px_ext = 2.0 * (self.pitch_mm[0] / 2.0 * MIL_PER_MM + self.pad_w() / 2.0)
         py_ext = 2.0 * (self.pitch_mm[1] / 2.0 * MIL_PER_MM + self.pad_h() / 2.0)
-        extent = max(self.body_side(), px_ext, py_ext, 2.0 * (self.half + 26.0))
+        extent = max(self.body_side(), px_ext, py_ext,
+                     2.0 * (self.half + self.blob_r))
         k = 28.0 / extent
         body = self.body_side() * k
         pad_w, pad_h = self.pad_w() * k, self.pad_h() * k
-        blob_r = 26.0 * k
-        leg_w = max(2.0, 16.0 * k)
+        blob_r = self.blob_r * k
+        leg_w = max(2.0, self.bridge_w * k)
         s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" '
              'viewBox="0 0 32 32">\n <g id="icon">\n')
@@ -221,7 +234,7 @@ class Bare(object):
             '<module fritzingVersion="1.0.3" moduleId="%s">\n'
             ' <version>1</version>\n'
             ' <author>Shi Jinghai</author>\n'
-            ' <title>WS2812B-%s bare (solder straight on perfboard)</title>\n'
+            ' <title>WS2812B-%s bare%s (solder straight on perfboard)</title>\n'
             ' <label>LED</label>\n'
             ' <date>%s</date>\n'
             ' <tags><tag>LED</tag><tag>RGB</tag><tag>addressable</tag><tag>WS2812B</tag>'
@@ -233,8 +246,8 @@ class Bare(object):
             ' </properties>\n'
             ' <description>WS2812B-%s bare die, drawn the way it is really used on a '
             'perfboard: the chip (%.1f x %.1f mm) sits between FOUR perfboard holes '
-            '2.54 mm apart and its four pads are soldered to those holes. The four '
-            'connectors are at the hole centres, so the part snaps onto the 2.54 mm '
+            '%.2f mm apart and its four pads are soldered to those holes. The four '
+            'connectors are at the hole centres, so the part snaps onto the %.2f mm '
             'perfboard grid exactly like the adapter-board version does. Pads: '
             '%.2f x %.2f mm, pad pitch %.2f x %.2f mm. Layout: %s.</description>\n'
             ' <views>\n'
@@ -262,8 +275,10 @@ class Bare(object):
             ' </views>\n'
             ' <connectors>\n%s </connectors>\n'
             '</module>\n'
-            % (self.part_id, self.model, self.date, self.model, self.body_mm,
+            % (self.part_id, self.model, self.title_tail, self.date, self.model,
+               self.body_mm,
                self.body_mm, self.model, self.model, self.body_mm, self.body_mm,
+               self.pin_pitch_mm, self.pin_pitch_mm,
                self.pad_mm[0], self.pad_mm[1], self.pitch_mm[0], self.pitch_mm[1],
                self.layout_text(),
                self.part_id, self.part_id, self.part_id, self.part_id, "".join(conns)))

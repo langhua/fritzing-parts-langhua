@@ -99,6 +99,9 @@
         <instance moduleIdRef="WS2812B_1010_bare_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/WS2812B_1010_bare_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="WS2812B_1010_bare_127_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/WS2812B_1010_bare_127_1.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="WS2812B_5050_4x4_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/WS2812B_5050_4x4_1.fzp">
             <views/>
         </instance>
