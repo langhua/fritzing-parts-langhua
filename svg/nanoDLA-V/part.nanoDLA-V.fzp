@@ -21,7 +21,7 @@
   <property name="threshold">fixed ~1.4V (FX2)</property>
   <property name="part number">nanoDLA</property>
 </properties>
- <description>DreamSourceLab nanoDLA, 8-channel USB logic analyzer (24 MHz), drawn in its BREADBOARD (vertical) position: the stick stands upright, one row of the 2x5 2.54mm header goes into the holes and the other row (2.54mm away) lands in the centre channel, where the breadboard has no holes. Row that goes into the holes, left to right: CH0 CH2 CH4 CH6 GND. Row in the channel: CH1 CH3 CH5 CH7 GND. Body size taken from the user photo: 53 x 24 mm (case, USB-A plug not included). Breadboard-only part (bench instrument, never soldered).</description>
+ <description>DreamSourceLab nanoDLA, 8-channel USB logic analyzer (24 MHz), drawn in its BREADBOARD (vertical) position: the stick stands upright, one row of the 2x5 2.54mm header goes into the holes and the other row (2.54mm away) lands in the centre channel, where the breadboard has no holes. Row that goes into the holes, left to right: GND CH6 CH4 CH2 CH0. Row in the channel: GND CH7 CH5 CH3 CH1. Body size taken from the user photo: 53 x 24 mm (case, USB-A plug not included). Breadboard-only part (bench instrument, never soldered).</description>
  <views>
   <iconView>
    <layers image="icon/nanoDLA-V_icon.svg">
@@ -36,7 +36,7 @@
  </views>
  <connectors>
   <connector id="connector0" name="CH0" type="male">
-   <description>落孔排（最左）CH0 = 通道 0</description>
+   <description>落孔排（最右）CH0 = 通道 0</description>
    <views>
     <breadboardView>
      <p layer="breadboard" svgId="connector0pin"/>
@@ -68,7 +68,7 @@
    </views>
   </connector>
   <connector id="connector4" name="GND" type="male">
-   <description>落孔排（最右）GND = 地</description>
+   <description>落孔排（最左）GND = 地</description>
    <views>
     <breadboardView>
      <p layer="breadboard" svgId="connector4pin"/>
@@ -76,7 +76,7 @@
    </views>
   </connector>
   <connector id="connector5" name="CH1" type="male">
-   <description>中缝排（最左）CH1 = 通道 1</description>
+   <description>中缝排（最右）CH1 = 通道 1</description>
    <views>
     <breadboardView>
      <p layer="breadboard" svgId="connector5pin"/>
@@ -108,7 +108,7 @@
    </views>
   </connector>
   <connector id="connector9" name="GND" type="male">
-   <description>中缝排（最右）GND = 地</description>
+   <description>中缝排（最左）GND = 地</description>
    <views>
     <breadboardView>
      <p layer="breadboard" svgId="connector9pin"/>

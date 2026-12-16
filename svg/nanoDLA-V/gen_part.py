@@ -11,11 +11,12 @@
   · 画法照 `WCH-LinkE-V`（同一套）：落孔排在 `y=0`（针名写在上方）、中缝排在 `y=+2.54 mm`
     （针名写在下方）、本体朝下伸、USB-A 在最下端
 
-★★ 引脚（与旧件 `nanoDLA` **同号** ✓ ⇒ 网表 / `add_nanodla.py` 的落孔都不用改）
-  · 落孔排（`y = 0`，**左→右**）：`CH0` `CH2` `CH4` `CH6` `GND` = connector0…4
-  · 中缝排（`y = +PITCH`，左→右）：`CH1` `CH3` `CH5` `CH7` `GND` = connector5…9
-  ⚠ 「左→右」沿用旧件（`CH0` 在最左）。实物丝印面朝自己 + USB 朝上时看着是反的
-    ⇒ 用户若插上发现 CH0 在最右，把 `ROW_LAND` / `ROW_CHAN` 两行反过来重跑即可。
+★★ 引脚（编号与旧件 `nanoDLA` **同号** ✓ ⇒ 网表 / `add_nanodla.py` 的落孔都不用改）
+  · 落孔排（`y = 0`，**左→右**）：`GND` `CH6` `CH4` `CH2` `CH0` = connector4…0
+  · 中缝排（`y = +PITCH`，左→右）：`GND` `CH7` `CH5` `CH3` `CH1` = connector9…5
+  ★ **左右顺序 = 用户 2026-12-16 对着实物实测**（丝印面朝自己、USB 朝上 ⇒ 从左到右是
+    `GND CH6 CH4 CH2 CH0`；旧件 `nanoDLA` 画的是反的，因为没有「翻面看」这回事 —— 见
+    `fritzing-wishlist.md` §2 ✓）。配对（同一列上下两根）不变：CH0↔CH1 … CH6↔CH7、GND↔GND ✓
 
 ★ 只做 **breadboard + icon** 两个视图（台面仪器不焊到板上 ✓；`fzp_check` 的
   `TOOL_FAMILIES` 已把 `logic analyzer` 列为例外 ✓）。
@@ -33,23 +34,23 @@ BODY_W_MM, BODY_L_MM = 24.0, 53.0       # 照片实测（含外壳，不含 USB 
 USB_W_MM, USB_L_MM = 12.0, 14.0         # USB-A 公头
 R_OUT, R_HOLE = 37.4, 17.7              # 金环 / 内孔（与旧件同口径 ✓）
 
-#  (connector id, 丝印名, 第几列 0..4) —— 左→右
-ROW_LAND = [("connector0", "CH0", 0), ("connector1", "CH2", 1), ("connector2", "CH4", 2),
-            ("connector3", "CH6", 3), ("connector4", "GND", 4)]
-ROW_CHAN = [("connector5", "CH1", 0), ("connector6", "CH3", 1), ("connector7", "CH5", 2),
-            ("connector8", "CH7", 3), ("connector9", "GND", 4)]
+#  (connector id, 丝印名, 第几列 0..4) —— **左→右**（用户 2026-12-16 实测 ✓）
+ROW_LAND = [("connector4", "GND", 0), ("connector3", "CH6", 1), ("connector2", "CH4", 2),
+            ("connector1", "CH2", 3), ("connector0", "CH0", 4)]
+ROW_CHAN = [("connector9", "GND", 0), ("connector8", "CH7", 1), ("connector7", "CH5", 2),
+            ("connector6", "CH3", 3), ("connector5", "CH1", 4)]
 
 PINS = [
-    ("connector0", "CH0", "落孔排（最左）CH0 = 通道 0"),
+    ("connector0", "CH0", "落孔排（最右）CH0 = 通道 0"),
     ("connector1", "CH2", "落孔排 CH2 = 通道 2"),
     ("connector2", "CH4", "落孔排 CH4 = 通道 4"),
     ("connector3", "CH6", "落孔排 CH6 = 通道 6"),
-    ("connector4", "GND", "落孔排（最右）GND = 地"),
-    ("connector5", "CH1", "中缝排（最左）CH1 = 通道 1"),
+    ("connector4", "GND", "落孔排（最左）GND = 地"),
+    ("connector5", "CH1", "中缝排（最右）CH1 = 通道 1"),
     ("connector6", "CH3", "中缝排 CH3 = 通道 3"),
     ("connector7", "CH5", "中缝排 CH5 = 通道 5"),
     ("connector8", "CH7", "中缝排 CH7 = 通道 7"),
-    ("connector9", "GND", "中缝排（最右）GND = 地"),
+    ("connector9", "GND", "中缝排（最左）GND = 地"),
 ]
 BUSES = [("GND", ["connector4", "connector9"])]
 
@@ -183,7 +184,7 @@ def fzp_xml():
         'its BREADBOARD (vertical) position: the stick stands upright, one row of the 2x5 '
         '2.54mm header goes into the holes and the other row (2.54mm away) lands in the '
         'centre channel, where the breadboard has no holes. Row that goes into the holes, '
-        'left to right: CH0 CH2 CH4 CH6 GND. Row in the channel: CH1 CH3 CH5 CH7 GND. '
+        'left to right: GND CH6 CH4 CH2 CH0. Row in the channel: GND CH7 CH5 CH3 CH1. '
         'Body size taken from the user photo: 53 x 24 mm (case, USB-A plug not included). '
         'Breadboard-only part (bench instrument, never soldered).</description>\n'
         ' <views>\n'

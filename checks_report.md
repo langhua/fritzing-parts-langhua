@@ -1,22 +1,22 @@
 # checks 报告（fritzing-parts-langhua）
 
-跑的时间：2026-12-16 14:21:00 ｜ python 3.13.14 ｜ 平台 win32
+跑的时间：2026-12-16 14:27:43 ｜ python 3.13.14 ｜ 平台 win32
 结果：**7 过 / 0 跳过 / 0 不合格**
 
 | 闸门 | 结果 | 用时 |
 |---|---|---|
-| G1 文本卫生（全仓） | PASS | 0.8s |
+| G1 文本卫生（全仓） | PASS | 0.7s |
 | G2 README 一致性（全仓） | PASS | 0.1s |
-| G3 生成器可重生成（全仓） | PASS | 13.4s |
+| G3 生成器可重生成（全仓） | PASS | 13.2s |
 | G4 fzpz 装箱一致（全仓） | PASS | 0.3s |
-| G5 元件闸门（改动件） | PASS | 0.6s |
+| G5 元件闸门（改动件） | PASS | 0.5s |
 | G6 单位口径（全仓） | PASS | 0.2s |
 | G7 元件箱小节覆盖（全仓） | PASS | 0.2s |
 
 ## 明细
 
 ### G1 文本卫生（全仓） -> PASS
-- tracked 文件 1212 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
+- tracked 文件 1217 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
 
 ### G2 README 一致性（全仓） -> PASS
 - check_readme_table.py rc=0；=== 全部通过 ===
@@ -32,8 +32,7 @@
 - 注（外来包，仓库里没有同名源文件 ⇒ 不判它）：LM393-A3144-HALL-3PINS.fzpz（5 条）
 
 ### G5 元件闸门（改动件） -> PASS
-- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 2 个件
-- 已过：WCH-LinkE-V / fzp_check rc=0
+- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 1 个件
 - 已过：nanoDLA-V / fzp_check rc=0
 
 ### G6 单位口径（全仓） -> PASS
