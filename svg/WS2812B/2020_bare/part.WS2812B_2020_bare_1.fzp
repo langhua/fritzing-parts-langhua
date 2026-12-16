@@ -11,7 +11,7 @@
   <property name="package">WS2812B-2020 (2.0x2.0mm, bare die)</property>
   <property name="part number">WS2812B-2020</property>
  </properties>
- <description>WS2812B-2020 bare die, drawn the way it is really used on a perfboard: the chip (2.0 x 2.0 mm) sits between FOUR perfboard holes 2.54 mm apart and its four pads are soldered to those holes. The four connectors are at the hole centres, so the part snaps onto the 2.54 mm perfboard grid exactly like the adapter-board version does. Pads: 0.70 mm, pad pitch 1.10 x 1.83 mm. Layout: DO top-right, GND top-left, DI bottom-left, VDD bottom-right.</description>
+ <description>WS2812B-2020 bare die, drawn the way it is really used on a perfboard: the chip (2.0 x 2.0 mm) sits between FOUR perfboard holes 2.54 mm apart and its four pads are soldered to those holes. The four connectors are at the hole centres, so the part snaps onto the 2.54 mm perfboard grid exactly like the adapter-board version does. Pads: 0.70 x 0.70 mm, pad pitch 1.10 x 1.83 mm. Layout: DO top-right, GND top-left, DI bottom-left, VDD bottom-right.</description>
  <views>
   <iconView>
    <layers image="icon/WS2812B_2020_bare_1_icon.svg">

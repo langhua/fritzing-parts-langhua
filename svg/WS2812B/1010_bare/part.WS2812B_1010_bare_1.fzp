@@ -11,7 +11,7 @@
   <property name="package">WS2812B-1010 (1.0x1.0mm, bare die)</property>
   <property name="part number">WS2812B-1010</property>
  </properties>
- <description>WS2812B-1010 bare die, drawn the way it is really used on a perfboard: the chip (1.0 x 1.0 mm) sits between FOUR perfboard holes 2.54 mm apart and its four pads are soldered to those holes. The four connectors are at the hole centres, so the part snaps onto the 2.54 mm perfboard grid exactly like the adapter-board version does. Pads: 0.45 mm, pad pitch 0.85 x 0.85 mm. Layout: DO top-left, GND bottom-left, DI bottom-right, VDD top-right.</description>
+ <description>WS2812B-1010 bare die, drawn the way it is really used on a perfboard: the chip (1.0 x 1.0 mm) sits between FOUR perfboard holes 2.54 mm apart and its four pads are soldered to those holes. The four connectors are at the hole centres, so the part snaps onto the 2.54 mm perfboard grid exactly like the adapter-board version does. Pads: 0.45 x 0.45 mm, pad pitch 0.85 x 0.85 mm. Layout: DO top-left, GND bottom-left, DI bottom-right, VDD top-right.</description>
  <views>
   <iconView>
    <layers image="icon/WS2812B_1010_bare_1_icon.svg">

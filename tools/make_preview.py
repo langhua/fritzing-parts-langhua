@@ -86,6 +86,7 @@ SHEETS = {
         # 2026-12-16 加：**裸片版**（没有转接板；直接焊在洞洞板 4 个孔上 ✓ 用户提）
         ("WS2812B/2020_bare", "WS2812B-2020-bare"),
         ("WS2812B/1010_bare", "WS2812B-1010-bare"),
+        ("WS2812B/5050_bare", "WS2812B-5050-bare"),
         ("WS2812B/5050_4x4", "WS2812B-5050-4x4"),
         ("TFTSPI1.9in", "TFTSPI1.9in"), ("UART1.9inIPS", "UART1.9inIPS"),
         ("3Pin-LED", "3Pin-LED"),

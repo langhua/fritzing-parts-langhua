@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
-"""WS2812B **裸片**（2020 / 1010）—— 直接焊在洞洞板上的那一款（**没有**绿色转接板）✓
+"""WS2812B **裸片**（2020 / 1010 / 5050）—— 直接焊在洞洞板上的那一款（**没有**绿色转接板）✓
 
 ★ 为什么要有它（2026-12-16 用户提 ✓）：
   现实里 WS2812B-2020 / -1010 **只卖裸片**（"转接板"不是能买到的东西 ✗）——
   用户把 2020 直接焊在洞洞板的孔上、再拖三根导线来测（`bench-instruments.md` 有实物照片 ✓）。
   库里的 `WS2812B-2020` / `WS2812B-1010` 画的是**绿色转接板**（4 只脚落在 2.54 mm 网格上），
   画出来好插、但和手里那颗不是一回事 ⇒ 另做「裸片版」；**转接板版保留** ✓。
+  ★ 5050 同理（用户 2026-12-16 问「5050 也能这么用吗」✓）：它的焊盘 **1.5×1.0 mm、中心距
+    4.90×3.20 mm** ⇒ 摆在 2×2 孔格（5.08×2.54）正中间时，焊盘离孔心只有 **0.09 / 0.33 mm**
+    （比 2020 的 0.80 mm 还近 ✓）⇒ 一样能直接焊 ✓；只是本体 5×5 会把那 4 颗孔**盖住**
+    （实物如此：从铜面那侧焊）✓。
 
 ★ 画法（**1 单位 = 1 mil**，与洞洞板件 `svg/_perfboards/perfboard.py` 同一套 ✓
   ⇒ 100 单位 = 2.54 mm = 一个孔距 ✓）：
@@ -52,17 +56,17 @@ class Bare(object):
     """一颗裸片：`pins` = {connector 号: (名字, sx, sy)}，sx/sy ∈ {-1,+1}（y 向下）"""
 
     def __init__(self, model, src_id, body_mm, pad_mm, pitch_mm, pins,
-                 date="2026-12-16"):
+                 date="2026-12-16", canvas=160.0):
         self.model = model
         self.src_id = src_id
         self.part_id = "WS2812B_%s_bare_1" % model
         self.fzpz_name = "WS2812B-%s-bare.fzpz" % model
         self.body_mm = body_mm
-        self.pad_mm = pad_mm
+        self.pad_mm = pad_mm if isinstance(pad_mm, tuple) else (pad_mm, pad_mm)
         self.pitch_mm = pitch_mm          # (x, y) 焊盘中心距
         self.pins = pins
         self.date = date
-        self.S = 160.0                    # 画布 160×160 单位 = 4.06 × 4.06 mm
+        self.S = canvas                   # 画布边长（单位 = mil）；= 4.06 mm 够 2020/1010
         self.c = self.S / 2.0
         self.half = PITCH / 2.0           # 50 单位 = 1.27 mm
         self.out_dir = os.path.join(HERE, "%s_bare" % model)
@@ -77,7 +81,13 @@ class Bare(object):
                 self.c + sy * self.pitch_mm[1] / 2.0 * MIL_PER_MM)
 
     def pad_side(self):
-        return self.pad_mm * MIL_PER_MM
+        return self.pad_mm[0] * MIL_PER_MM
+
+    def pad_w(self):
+        return self.pad_mm[0] * MIL_PER_MM
+
+    def pad_h(self):
+        return self.pad_mm[1] * MIL_PER_MM
 
     def body_side(self):
         return self.body_mm * MIL_PER_MM
@@ -93,7 +103,7 @@ class Bare(object):
                 'viewBox="%s">\n' % (w, h, vb))
 
     def breadboard_svg(self):
-        pad = self.pad_side()
+        pad_w, pad_h = self.pad_w(), self.pad_h()
         body = self.body_side()
         s = self._head(self.S, self.S, "0 0 %s %s" % (_f(self.S), _f(self.S)))
         s += ' <g id="breadboard">\n'
@@ -127,33 +137,41 @@ class Bare(object):
             px, py = self.pad_center(sx, sy)
             s += ('  <rect x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" stroke="%s" '
                   'stroke-width="1.5"/>\n'
-                  % (_f(px - pad / 2.0), _f(py - pad / 2.0), _f(pad), _f(pad),
+                  % (_f(px - pad_w / 2.0), _f(py - pad_h / 2.0), _f(pad_w), _f(pad_h),
                      C_PAD, C_PAD_EDGE))
         # 引脚名 / 极性标记都**不画**：芯片只有 2 mm，字挤不下（引脚名看原理图 ✓）
         s += ' </g>\n</svg>\n'
         return s
 
     def icon_svg(self):
-        """32×32 icon：同一张图缩小（2.54 mm 的角 ↔ 20 单位）"""
-        k = 20.0 / PITCH
+        """32×32 icon：同一张图缩小（按整件外廓缩到 28 单位 ✓ 5050 那种大件也放得下）"""
         c = 16.0
-        half = 10.0
+        px_ext = 2.0 * (self.pitch_mm[0] / 2.0 * MIL_PER_MM + self.pad_w() / 2.0)
+        py_ext = 2.0 * (self.pitch_mm[1] / 2.0 * MIL_PER_MM + self.pad_h() / 2.0)
+        extent = max(self.body_side(), px_ext, py_ext, 2.0 * (self.half + 26.0))
+        k = 28.0 / extent
         body = self.body_side() * k
-        pad = self.pad_side() * k
+        pad_w, pad_h = self.pad_w() * k, self.pad_h() * k
+        blob_r = 26.0 * k
+        leg_w = max(2.0, 16.0 * k)
         s = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" '
              'viewBox="0 0 32 32">\n <g id="icon">\n')
+
+        def pt(p):
+            return (c + (p[0] - self.c) * k, c + (p[1] - self.c) * k)
         for idx in sorted(self.pins):
             _n, sx, sy = self.pins[idx]
-            px, py = self.pad_center(sx, sy)
-            px, py = c + (px - self.c) * k, c + (py - self.c) * k
-            s += ('  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2.6" '
+            px, py = pt(self.pad_center(sx, sy))
+            hx, hy = pt(self.corner(sx, sy))
+            s += ('  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" '
                   'stroke-linecap="round"/>\n'
-                  % (_f(px), _f(py), _f(c + sx * half), _f(c + sy * half), C_SOLDER))
+                  % (_f(px), _f(py), _f(hx), _f(hy), C_SOLDER, _f(leg_w)))
         for idx in sorted(self.pins):
             _n, sx, sy = self.pins[idx]
-            s += '  <circle cx="%s" cy="%s" r="3.4" fill="%s"/>\n' % (
-                _f(c + sx * half), _f(c + sy * half), C_SOLDER)
+            hx, hy = pt(self.corner(sx, sy))
+            s += '  <circle cx="%s" cy="%s" r="%s" fill="%s"/>\n' % (
+                _f(hx), _f(hy), _f(blob_r), C_SOLDER)
         s += ('  <rect x="%s" y="%s" width="%s" height="%s" rx="1" fill="%s" stroke="%s" '
               'stroke-width="0.4"/>\n'
               % (_f(c - body / 2), _f(c - body / 2), _f(body), _f(body), C_BODY,
@@ -162,11 +180,10 @@ class Bare(object):
               % (_f(body * 0.30), C_LENS, C_LENS_EDGE))
         for idx in sorted(self.pins):
             _n, sx, sy = self.pins[idx]
-            px, py = self.pad_center(sx, sy)
-            px, py = c + (px - self.c) * k, c + (py - self.c) * k
+            px, py = pt(self.pad_center(sx, sy))
             s += ('  <rect x="%s" y="%s" width="%s" height="%s" rx="0.4" fill="%s" '
                   'stroke="%s" stroke-width="0.3"/>\n'
-                  % (_f(px - pad / 2), _f(py - pad / 2), _f(pad), _f(pad), C_PAD,
+                  % (_f(px - pad_w / 2), _f(py - pad_h / 2), _f(pad_w), _f(pad_h), C_PAD,
                      C_PAD_EDGE))
         s += ' </g>\n</svg>\n'
         return s
@@ -218,8 +235,8 @@ class Bare(object):
             'perfboard: the chip (%.1f x %.1f mm) sits between FOUR perfboard holes '
             '2.54 mm apart and its four pads are soldered to those holes. The four '
             'connectors are at the hole centres, so the part snaps onto the 2.54 mm '
-            'perfboard grid exactly like the adapter-board version does. Pads: %.2f mm, '
-            'pad pitch %.2f x %.2f mm. Layout: %s.</description>\n'
+            'perfboard grid exactly like the adapter-board version does. Pads: '
+            '%.2f x %.2f mm, pad pitch %.2f x %.2f mm. Layout: %s.</description>\n'
             ' <views>\n'
             '  <iconView>\n'
             '   <layers image="icon/%s_icon.svg">\n'
@@ -247,7 +264,8 @@ class Bare(object):
             '</module>\n'
             % (self.part_id, self.model, self.date, self.model, self.body_mm,
                self.body_mm, self.model, self.model, self.body_mm, self.body_mm,
-               self.pad_mm, self.pitch_mm[0], self.pitch_mm[1], self.layout_text(),
+               self.pad_mm[0], self.pad_mm[1], self.pitch_mm[0], self.pitch_mm[1],
+               self.layout_text(),
                self.part_id, self.part_id, self.part_id, self.part_id, "".join(conns)))
 
     def layout_text(self):
