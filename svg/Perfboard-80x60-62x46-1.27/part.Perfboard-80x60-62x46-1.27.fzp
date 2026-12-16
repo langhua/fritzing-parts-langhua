@@ -781,12 +781,6 @@
         <breadboardView><p layer="breadboardbreadboard" svgId="pin4A"/></breadboardView>
       </views>
     </connector>
-    <connector id="pin4D" name="4D" type="female">
-      <description>perfboard hole</description>
-      <views>
-        <breadboardView><p layer="breadboardbreadboard" svgId="pin4D"/></breadboardView>
-      </views>
-    </connector>
     <connector id="pin4E" name="4E" type="female">
       <description>perfboard hole</description>
       <views>
@@ -1013,12 +1007,6 @@
       <description>perfboard hole</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="pin4AP"/></breadboardView>
-      </views>
-    </connector>
-    <connector id="pin4AQ" name="4AQ" type="female">
-      <description>perfboard hole</description>
-      <views>
-        <breadboardView><p layer="breadboardbreadboard" svgId="pin4AQ"/></breadboardView>
       </views>
     </connector>
     <connector id="pin4AT" name="4AT" type="female">
@@ -15937,12 +15925,6 @@
         <breadboardView><p layer="breadboardbreadboard" svgId="pin59A"/></breadboardView>
       </views>
     </connector>
-    <connector id="pin59D" name="59D" type="female">
-      <description>perfboard hole</description>
-      <views>
-        <breadboardView><p layer="breadboardbreadboard" svgId="pin59D"/></breadboardView>
-      </views>
-    </connector>
     <connector id="pin59E" name="59E" type="female">
       <description>perfboard hole</description>
       <views>
@@ -16169,12 +16151,6 @@
       <description>perfboard hole</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="pin59AP"/></breadboardView>
-      </views>
-    </connector>
-    <connector id="pin59AQ" name="59AQ" type="female">
-      <description>perfboard hole</description>
-      <views>
-        <breadboardView><p layer="breadboardbreadboard" svgId="pin59AQ"/></breadboardView>
       </views>
     </connector>
     <connector id="pin59AT" name="59AT" type="female">

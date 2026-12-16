@@ -8,11 +8,8 @@
               （用户定：四边留边、居中 ✓）；列 -> 底边数字 1..cols；行 -> 左侧字母 A..
               （**A 在左下** ✓）；`silk=False` ⇒ 不画丝印（1.27 mm 那款实物没有丝印 ✓）
   孔垫        圆环 外径 2.0 mm / 孔 1.0 mm（金色）；孔是**真通孔**
-              （even-odd 挖空 ⇒ 拖到导线上能从孔里看见下面的线 ✓）
-              ★ 1.27 mm 那款孔太多（2820 个），Fritzing 渲染 even-odd 挖空会**中途失效**
-                （孔不挖、安装孔也丢）⇒ 改用 `cut_holes=False`：板子一整块矩形，
-                每个孔画成**白色实心圆**（和 core 库 breadboard.svg 一个路子 ✓），
-                四个安装孔也画成白圆 ✓ 观感与挖空一致（用户 2026-12-16 验收 ✓）
+              （even-odd 挖空 ⇒ 拖到导线上能从孔里看见下面的线 ✓ —— 用户 2026-12-16 明确要求：
+               孔必须**透明**，不许画成白色实心圆 ✗）
   短边焊盘    左右短边各 `pads` 个**圆角矩形**焊盘（金色、**无孔**）：
               沿边方向 ~2.0 mm、朝板内 ~3.0 mm、圆角 ~0.5 mm，间距 2.54 mm
               ★ 沿边方向必须 < 2.54 mm，否则相邻焊盘会连成一整条（第一版踩过 ✗）
@@ -21,6 +18,8 @@
   安装孔      4 个角，⌀1.8 mm，**孔壁距板边 1.2 mm**（用户实测 ✓）；
               `drop_mount=True` ⇒ 被安装孔压到的那些孔**连连接器一起删掉**
               （1.27 mm 那款孔距小、安装孔大，四角本来就没孔 —— 照片上就是空的 ✓）
+              `mount_block=True`（1.27 mm 那款 ✓）：**整个 3×3 孔格删掉**（中间那格就是安装孔，
+              用户 2026-12-16 指出的「四个角上 8 个孔应去掉」⇒ 四角各删 9 格、8 个之外那格被安装孔占着）
   丝印        底边数字 / 左侧字母都**逆时针转 90°**，字心对齐列/行轴线、
               并居中于各自的边带；顶边写 "<高>*<宽>mm"（照实物，高在前 ✓）
   连接器      cols x rows + 2 x pads，全 female（是插座，不该被插），**只有面包板视图**
@@ -48,17 +47,15 @@ MOUNT_EDGE = 47              # 孔壁到板边 1.19 mm（用户实测 1.2 mm）
 MOUNT_XY = MOUNT_R + MOUNT_EDGE   # 孔心到板边 82 单位 = 2.08 mm
 
 # ★★ 2026-12-16：一条 `<path d="…">` 里塞太多孔 ⇒ **Fritzing 会中途不挖了** ✗
-#   （实测：1.27 mm 那款 2820 个孔，一条 128 KB 的 `d` ⇒ 右边十几列变成**空心环**
+#   （实测：1.27 mm 那款 2816 个孔，一条 128 KB 的 `d` ⇒ 右边十几列变成**空心环**
 #     ＝ 那些孔没被挖掉；排在最末尾的 4 个安装孔也一起没画出来 ✗ —— 用户截图报的
 #     「板子四个角的安装孔，必须有」就是这个 ✓）。
-#   ⇒ 孔多的时候把 `d` 拆成几条：每条都是「整块板 + 一部分孔」（各自 even-odd ✓ 叠起来
-#     还是「整块板 − 全部孔」✓）。老六款孔数 < 750（一条就够）⇒ 产物逐字节不变 ✓。
+#   ⇒ 孔多的时候把 `d` 拆成**互不重叠的横带**（见 `_board_paths`）：
+#     每条带 = 自己那段 y 区间的板面 − 落在这段区间里的孔（各自 even-odd ✓）。
+#     Fritzing 1.0.3 实开确认：3 条带 × ~1050 孔 ⇒ **全部孔都通**（橙底测试，透出背景 ✓）。
+#   ⚠ 反例（别这么拆 ✗）：每条都写「整块板 + 一部分孔」—— 后一条的板面会把前一条挖的孔填回去。
+#   老六款孔数 < 750（一条就够）⇒ 产物逐字节不变 ✓。
 PATH_CHUNK = 1000                 # 一条 path 最多装多少个孔（含安装孔）
-# ★★ 2026-12-16 结论：拆 path 救不了 Fritzing —— 2820 个孔就**一个都不挖**了
-#   （一条 128 KB 时还能挖到 ~2500 个，拆成 3 条 1000 孔的横带后连一个都不挖 ✗）。
-#   ⇒ 孔多的板（1.27 mm 那款）改用 Fritzing 自己画万能板的办法：**孔画成白色实心圆**
-#     （core 库的 breadboard.svg 就是 840 个 fill=#fff 的圆），板子只是一整块矩形，
-#     不再用 even-odd 挖洞 ✓ 老六款孔 < 750，一条 even-odd path 一直正常 ⇒ 保持不动。
 
 CAP_H = 30                   # font-size 42 的大写字高（≈0.72 em），丝印居中要用
 FONT = 42
@@ -96,8 +93,9 @@ class Board(object):
     def __init__(self, size, cols, rows, pads, date, pitch=PITCH,
                  ring_r=RING_R, hole_r=HOLE_R, mount_r=MOUNT_R, mount_xy=MOUNT_XY,
                  font=FONT, cap_h=CAP_H, silk=True, drop_mount=False,
+                 mount_block=False,
                  board_color=C_BOARD, copper_color=C_COPPER, silk_color=C_SILK,
-                 suffix="", path_chunk=PATH_CHUNK, cut_holes=True):
+                 suffix="", path_chunk=PATH_CHUNK):
         self.size = size                       # "80x60" = 宽 80 mm x 高 60 mm
         self.cols, self.rows, self.pads = cols, rows, pads
         self.date = date
@@ -107,9 +105,9 @@ class Board(object):
         self.font, self.cap_h = font, cap_h
         self.silk = silk
         self.drop_mount = drop_mount
+        self.mount_block = mount_block
         self.c_board, self.c_copper, self.c_silk = board_color, copper_color, silk_color
         self.path_chunk = path_chunk
-        self.cut_holes = cut_holes
         w_mm, h_mm = [int(v) for v in size.split("x")]
         # 取整到 1 单位（0.0254 mm），比实际最多差 0.013 mm
         self.W = int(w_mm * 100 / 2.54 + 0.5)   # 80 mm -> 3150
@@ -131,18 +129,27 @@ class Board(object):
                 for y in (self.mount_xy, self.H - self.mount_xy)]
 
     def _holes_under_mount(self):
-        """⇒ {(列, **屏幕行号**)}, 屏幕行号 0 = 最上面一行（与 `_board_path` 的循环一致）"""
+        """⇒ {(列, **屏幕行号**)}, 屏幕行号 0 = 最上面一行（与 `_board_path` 的循环一致）
+
+        `mount_block=True`：**整个 3×3 孔格都不要**（安装孔就占正中间那格 —— 1.27 mm 那款
+        实物就是这样：四角是「3×3 里 8 个孔没了、中间换成 ⌀3.0 安装孔」，用户 2026-12-16 指出 ✓）"""
         if not self.drop_mount:
             return set()
         out = set()
         lim = (self.mount_r + self.ring_r) ** 2
+        blk = self.pitch * 3 // 2          # 3×3 块的半宽（1.5 个孔距）
         for c in range(self.cols):
             for rs in range(self.rows):
                 x = self.gx0 + c * self.pitch
                 y = self.gy0 + rs * self.pitch
-                if any((x - mx) ** 2 + (y - my) ** 2 < lim
-                       for mx, my in self._mount_centers()):
-                    out.add((c, rs))
+                for mx, my in self._mount_centers():
+                    if self.mount_block:
+                        if abs(x - mx) <= blk and abs(y - my) <= blk:
+                            out.add((c, rs))
+                            break
+                    elif (x - mx) ** 2 + (y - my) ** 2 < lim:
+                        out.add((c, rs))
+                        break
         return out
 
     def connector_ids(self):
@@ -167,16 +174,13 @@ class Board(object):
     def _board_paths(self):
         """板子轮廓 + 全部真通孔（even-odd 挖空）⇒ **孔多时按“横带”拆成几条 path**
 
-        ★ 孔要是**通的** —— 拖到导线上时能从孔里看见下面的线。
+        ★ 孔要是**通的** —— 拖到导线上时能从孔里看见下面的线（用户 2026-12-16 明确要求 ✗白圆）。
         ⇒ 用 even-odd 的 path 挖洞（Qt/W3C 都只靠 path + fill-rule，最稳），
           铜环另画成描边圆（见 _pins()），孔心自然透空 ✓
         ★★ 孔太多时**必须拆**：一条超长 `d` 里 Fritzing 会中途不挖（空心环 ＋ 安装孔没了 ✗）
         ★ 拆的是**互不重叠的横带**（不是「整块板 + 一部分孔」✗ 那样后一条会把前一条的孔
           又填回去 ✓）—— 每条带只覆盖自己那条 y 区间，边界取在两行孔中间、再多伸一点
           （`margin`），于是**压在边界上的孔会被相邻两条带都挖一次** ✓"""
-        if not self.cut_holes:
-            return ["M0 0H%dV%dH0Z" % (self.W, self.H)]   # 孔另画成白色实心圆，见 _pins()
-
         holes = []
         for c in range(self.cols):
             for r in range(self.rows):       # 按屏幕顺序（上->下）挖，和旧版逐字节一致
@@ -215,19 +219,11 @@ class Board(object):
 
     def _body(self):
         paths = self._board_paths()
-        rule = 'fill-rule="evenodd" ' if self.cut_holes else ""
-        s = ('    <path id="board" d="%s" fill="%s" %sstroke="none"/>\n'
-             % (paths[0], self.c_board, rule))
+        s = ('    <path id="board" d="%s" fill="%s" fill-rule="evenodd" stroke="none"/>\n'
+             % (paths[0], self.c_board))
         for d in paths[1:]:
             s += ('    <path d="%s" fill="%s" fill-rule="evenodd" stroke="none"/>\n'
                   % (d, self.c_board))
-        if not self.cut_holes:
-            # 不走 even-odd 就得自己画安装孔（白圆 ⇒ 看起来是通孔 ✓）
-            s += '    <g id="mounts">'
-            for x, y in self._mount_centers():
-                s += ('<circle cx="%d" cy="%d" r="%d" fill="#ffffff" stroke="none"/>'
-                      % (x, y, self.mount_r))
-            s += "</g>\n"
         return s
 
     def _pads(self):
@@ -247,7 +243,7 @@ class Board(object):
         s = []
         r_mid = (self.ring_r + self.hole_r) // 2
         sw = self.ring_r - self.hole_r
-        fill = "none" if self.cut_holes else "#ffffff"
+        fill = "none"
         for c in range(self.cols):
             for r in range(self.rows):
                 if (c, self.rows - 1 - r) in self.gone:
