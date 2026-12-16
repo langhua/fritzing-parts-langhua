@@ -215,6 +215,8 @@ SHEETS = {
         ("Perfboard-70x50-23x18", "Perfboard 70x50"),
         ("Perfboard-80x60-27x22", "Perfboard 80x60"),
         ("Perfboard-90x70-30x25", "Perfboard 90x70"),
+        # 2026-12-16 加：**1.27 mm 孔距**那款（绿油喷锡、没丝印、四角安装孔 ✓ 用户新买的）
+        ("Perfboard-80x60-62x46-1.27", "Perfboard 80x60 1.27mm"),
     ]),
 }
 

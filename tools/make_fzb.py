@@ -169,7 +169,8 @@ SECTIONS = {
         # ★ 孔只在面包板视图声明（这一条是当年踩过的坑，留在小节名里 ✓）
         ("万能板 / 洞洞板（孔只在面包板视图声明）",
          ["Perfboard 80x20", "Perfboard 70x30", "Perfboard 60x40",
-          "Perfboard 70x50", "Perfboard 80x60", "Perfboard 90x70"]),
+          "Perfboard 70x50", "Perfboard 80x60", "Perfboard 90x70",
+          "Perfboard 80x60 1.27mm"]),
     ],
 }
 

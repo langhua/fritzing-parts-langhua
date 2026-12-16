@@ -38,5 +38,8 @@
         <instance moduleIdRef="Perfboard-90x70-30x25-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Perfboard-90x70-30x25-ModuleID.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="Perfboard-80x60-62x46-1.27-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Perfboard-80x60-62x46-1.27-ModuleID.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>
