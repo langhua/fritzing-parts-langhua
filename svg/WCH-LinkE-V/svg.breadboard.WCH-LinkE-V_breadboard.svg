@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="19.548mm" height="51.048mm" viewBox="0 0 769.6 2009.8">
+ <g id="breadboard" transform="translate(184.8,210.0)">
+  <rect x="-124.8" y="-150.0" width="649.6" height="1653.5" rx="34" fill="#1d3a72" stroke="#12264c" stroke-width="8"/>
+  <rect x="105.0" y="700.0" width="190" height="190" rx="10" fill="#232323" stroke="#0a0a0f" stroke-width="5"/>
+  <circle cx="125.0" cy="720.0" r="9" fill="#f0f0f0" stroke="none"/>
+  <rect x="-50.0" y="1010.0" width="130" height="120" rx="16" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="5"/>
+  <circle cx="15.0" cy="1070.0" r="34" fill="#9a9a9a" stroke="none"/>
+  <text x="0" y="0" transform="translate(-30.0,1200) rotate(90)" font-family="OCRA" font-size="38" fill="#cfe0ff" text-anchor="start" stroke="none">IAP</text>
+  <rect x="320.0" y="1010.0" width="130" height="120" rx="16" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="5"/>
+  <circle cx="385.0" cy="1070.0" r="34" fill="#9a9a9a" stroke="none"/>
+  <text x="0" y="0" transform="translate(340.0,1200) rotate(90)" font-family="OCRA" font-size="38" fill="#cfe0ff" text-anchor="start" stroke="none">MODE</text>
+  <text x="0" y="0" transform="translate(200.0,430) rotate(90)" font-family="OCRA" font-size="62" fill="#f0f4f7" text-anchor="middle" stroke="none">WCH-LinkE</text>
+  <rect x="35.0" y="1353.5" width="330" height="386.2" rx="26" fill="#dcdcdc" stroke="#9a9a9a" stroke-width="8"/>
+  <rect x="110.0" y="1523.5" width="180" height="176.2" rx="16" fill="#8c8c8c" stroke="none"/>
+  <text x="0" y="0" transform="translate(0.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="end" stroke="none">5V0</text>
+  <text x="0" y="0" transform="translate(100.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="end" stroke="none">3V3</text>
+  <text x="0" y="0" transform="translate(200.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="end" stroke="none">GND</text>
+  <text x="0" y="0" transform="translate(300.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="end" stroke="none">DIO</text>
+  <text x="0" y="0" transform="translate(400.0,-58) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="end" stroke="none">CLK</text>
+  <text x="0" y="0" transform="translate(0.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="start" stroke="none">RST</text>
+  <text x="0" y="0" transform="translate(100.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="start" stroke="none">3V3</text>
+  <text x="0" y="0" transform="translate(200.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="start" stroke="none">GND</text>
+  <text x="0" y="0" transform="translate(300.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="start" stroke="none">TX</text>
+  <text x="0" y="0" transform="translate(400.0,158) rotate(90)" font-family="OCRA" font-size="40" fill="#f0f4f7" text-anchor="start" stroke="none">RX</text>
+  <circle cx="0.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector9pin" connectorname="5V0" cx="0.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="100.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector8pin" connectorname="3V3" cx="100.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="200.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector7pin" connectorname="GND" cx="200.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="300.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector6pin" connectorname="DIO" cx="300.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="400.0" cy="0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector5pin" connectorname="CLK" cx="400.0" cy="0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="0.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector4pin" connectorname="RST" cx="0.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="100.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector3pin" connectorname="3V3" cx="100.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="200.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector2pin" connectorname="GND" cx="200.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="300.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector1pin" connectorname="TX" cx="300.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+  <circle cx="400.0" cy="100.0" r="37.4" fill="#f7bf13" stroke="none"/>
+  <circle id="connector0pin" connectorname="RX" cx="400.0" cy="100.0" r="17.7" fill="#1a1a1a" stroke="none"/>
+ </g>
+</svg>

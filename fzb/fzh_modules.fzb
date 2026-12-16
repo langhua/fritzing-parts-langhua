@@ -45,6 +45,9 @@
         <instance moduleIdRef="WCH-LinkE" path="C:/Users/huaru/Documents/Fritzing/parts/user/WCH-LinkE.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="WCH-LinkE-V" path="C:/Users/huaru/Documents/Fritzing/parts/user/WCH-LinkE-V.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="仪器（逻辑分析仪）">
         <views>
             <iconView layer="icon">

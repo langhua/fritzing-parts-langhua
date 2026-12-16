@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+ <g id="breadboard">
+  <rect x="10.6" y="1.4" width="10.8" height="27.0" rx="1.4" fill="#1d3a72" stroke="#12264c" stroke-width="0.6"/>
+  <rect x="13.0" y="27.0" width="6.0" height="2.6" rx="0.5" fill="#dcdcdc" stroke="#9a9a9a" stroke-width="0.3"/>
+  <rect x="13.9" y="12.0" width="4.2" height="4.2" rx="0.4" fill="#232323"/>
+  <circle cx="12.20" cy="5.0" r="1.25" fill="#f7bf13" stroke="none"/>
+  <circle cx="12.20" cy="5.0" r="0.6" fill="#1a1a1a" stroke="none"/>
+  <circle cx="13.85" cy="5.0" r="1.25" fill="#f7bf13" stroke="none"/>
+  <circle cx="13.85" cy="5.0" r="0.6" fill="#1a1a1a" stroke="none"/>
+  <circle cx="15.50" cy="5.0" r="1.25" fill="#f7bf13" stroke="none"/>
+  <circle cx="15.50" cy="5.0" r="0.6" fill="#1a1a1a" stroke="none"/>
+  <circle cx="17.15" cy="5.0" r="1.25" fill="#f7bf13" stroke="none"/>
+  <circle cx="17.15" cy="5.0" r="0.6" fill="#1a1a1a" stroke="none"/>
+  <circle cx="18.80" cy="5.0" r="1.25" fill="#f7bf13" stroke="none"/>
+  <circle cx="18.80" cy="5.0" r="0.6" fill="#1a1a1a" stroke="none"/>
+ </g>
+</svg>
