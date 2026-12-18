@@ -98,6 +98,16 @@
         <instance moduleIdRef="DW06D_8cd96964717473906d8cdd14631e5d20_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/DW06D_8cd96964717473906d8cdd14631e5d20_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="过流保护（自恢复保险丝）">
+        <views>
+            <iconView layer="icon">
+                <geometry z="-1" x="-1" y="-1"/>
+            </iconView>
+        </views>
+        </instance>
+        <instance moduleIdRef="PPTC-0.5A-0603" path="C:/Users/huaru/Documents/Fritzing/parts/user/PPTC-0.5A-0603.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="电池">
         <views>
             <iconView layer="icon">

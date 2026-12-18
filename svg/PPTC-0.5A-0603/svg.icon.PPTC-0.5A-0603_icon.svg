@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- PPTC-0.5A-0603 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2.90mm" height="1.15mm" viewBox="-1.45 -0.57 2.90 1.15">
+ <g id="icon">
+  <rect x="-1.250" y="-0.475" width="0.900" height="0.950" fill="#c0c0c0" stroke="none"/>
+  <rect x="0.350" y="-0.475" width="0.900" height="0.950" fill="#c0c0c0" stroke="none"/>
+  <rect x="-0.800" y="-0.400" width="1.60" height="0.80" fill="#3a4a2a" stroke="none"/>
+ </g>
+</svg>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="5.08mm" height="7.62mm" viewBox="0 0 200 300">
+ <g id="breadboard">
+  <rect x="10" y="160" width="80" height="80" rx="6" ry="6" fill="#1c1c1c" stroke="#000000" stroke-width="4"/>
+  <rect x="110" y="160" width="80" height="80" rx="6" ry="6" fill="#1c1c1c" stroke="#000000" stroke-width="4"/>
+  <rect x="68.5" y="96" width="63" height="31" fill="#3a4a2a" stroke="none"/>
+  <rect x="68.5" y="96" width="9" height="31" fill="#c0c0c0" stroke="none"/>
+  <rect x="122.5" y="96" width="9" height="31" fill="#c0c0c0" stroke="none"/>
+  <line x1="50" y1="178" x2="73" y2="127" stroke="#c0c0c0" stroke-width="7" stroke-linecap="round"/>
+  <line x1="150" y1="178" x2="127" y2="127" stroke="#c0c0c0" stroke-width="7" stroke-linecap="round"/>
+  <circle id="connector0pin" connectorname="1" cx="50" cy="200" r="26" fill="#d4af37" stroke="#8a6d00" stroke-width="3"/>
+  <circle cx="50" cy="200" r="12" fill="#2b2b2b" stroke="none"/>
+  <text x="50" y="278" font-size="46" fill="#e8e8e8" text-anchor="middle" dominant-baseline="central" font-family="DroidSans">1</text>
+  <circle id="connector1pin" connectorname="2" cx="150" cy="200" r="26" fill="#d4af37" stroke="#8a6d00" stroke-width="3"/>
+  <circle cx="150" cy="200" r="12" fill="#2b2b2b" stroke="none"/>
+  <text x="150" y="278" font-size="46" fill="#e8e8e8" text-anchor="middle" dominant-baseline="central" font-family="DroidSans">2</text>
+ </g>
+</svg>
