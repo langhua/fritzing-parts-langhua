@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- KF301-5.08-2P -->
+<svg xmlns="http://www.w3.org/2000/svg" width="11.36mm" height="10.80mm" viewBox="-5.68 -5.40 11.36 10.80">
+  <g id="silkscreen">
+   <rect x="-5.080" y="-3.800" width="10.160" height="7.600" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+   <line x1="-4.180" y1="-3.500" x2="-4.780" y2="-2.900" stroke="#f0f0f0" stroke-width="0.12" stroke-linecap="round"/>
+  </g>
+  <g id="copper1">
+   <g id="copper0">
+    <circle id="connector0pad" connectorname="1" cx="-2.540" cy="-0.800" r="1.025" fill="none" stroke="#F7BD13" stroke-width="0.550"/>
+    <circle id="connector1pad" connectorname="2" cx="2.540" cy="-0.800" r="1.025" fill="none" stroke="#F7BD13" stroke-width="0.550"/>
+   </g>
+  </g>
+</svg>

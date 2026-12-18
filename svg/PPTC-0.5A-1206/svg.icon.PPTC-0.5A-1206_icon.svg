@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- PPTC-0.5A-1206 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="4.50mm" height="2.00mm" viewBox="-2.25 -1.00 4.50 2.00">
+ <g id="icon">
+  <rect x="-2.050" y="-0.900" width="1.150" height="1.800" fill="#c0c0c0" stroke="none"/>
+  <rect x="0.900" y="-0.900" width="1.150" height="1.800" fill="#c0c0c0" stroke="none"/>
+  <rect x="-1.600" y="-0.800" width="3.20" height="1.60" fill="#3a4a2a" stroke="none"/>
+  <text x="0" y="0.38" font-size="0.95" fill="#d8d8d8" text-anchor="middle" font-family="DroidSans">0.5</text>
+ </g>
+</svg>
