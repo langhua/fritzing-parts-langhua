@@ -130,8 +130,10 @@ def main(argv):
     broot = ET.parse(bpath).getroot()
     holes = {c.get("id") for c in broot.iter("connector")
              if re.fullmatch(r"pin\w+", c.get("id") or "")}
-    if len(holes) < 800:
-        raise SystemExit("✗ 板子 fzp 里只读到 %d 颗孔（应 800+）✗ —— 是不是拿错部件了？" % len(holes))
+    # ★ 2026-12-18 放宽：以前只认 830 那块（800+ 孔）；现在也用 SYB-170 迷你板（170 孔）
+    #   ⇒ 门槛降到 100，仍能挡住"拿错部件"（如 3 列的排针）。
+    if len(holes) < 100:
+        raise SystemExit("✗ 板子 fzp 里只读到 %d 颗孔（应 100+）✗ —— 是不是拿错部件了？" % len(holes))
     bus_list = []
     for b in broot.iter("bus"):
         mem = set()
@@ -143,7 +145,10 @@ def main(argv):
                     mem.add(v)
         if mem:
             bus_list.append(mem)
-    print("   板孔 %d 颗 ✓｜bus %d 条 ✓（126×5 + 4×50 = 830 ✓）" % (len(holes), len(bus_list)))
+    # ★ 2026-12-18：不再写死 830（现在也核 SYB-170 那 170 孔 / 34 bus 的板 ✓）
+    print("   板孔 %d 颗 ✓｜bus %d 条 ✓（%s）"
+          % (len(holes), len(bus_list),
+             "830：126×5 + 4×50" if len(holes) >= 800 else "%d 孔小板" % len(holes)))
 
     # ── ② 实例索引 ─────────────────────────────────────────────────────────
     by_mi, by_title = {}, {}
