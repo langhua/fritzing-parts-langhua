@@ -113,42 +113,50 @@ def main(argv):
     root = read_fz(fzz)
     host = child(root, "instances") or root
 
-    # ── ① 板子部件：孔集 与 bus ─────────────────────────────────────────────
-    board = None
+    # ── ① 板子部件：孔集 与 bus ★★ 2026-12-18 起支持**多块板**（系统总图那种）──
+    #   每块板的孔按**板实例的 modelIndex** 分命名空间（`H:{mi}:{cid}`）：
+    #   两块 830 的孔名完全一样（`pin1A`…）⇒ 不分开就会把两块板并成同一块 ✗。
+    boards = []
     for e in root.iter("instance"):
         mid = (e.get("moduleIdRef") or "")
         if mid.startswith("Wire") or mid.endswith("BreadboardLogoTextModuleID"):
             continue
         if "breadboard" in mid.lower() and child(child(e, "views"), "breadboardView") is not None:
-            board = e
-            break
-    if board is None:
-        raise SystemExit("✗ 这张图里没有面包板实例 ✗（没画面包板视图就没得核 ✓）")
-    bpath = resolve_fzp(board.get("path"))
-    if not os.path.isfile(bpath):
-        raise SystemExit("✗ 找不到板子部件的 fzp：%s ✗" % bpath)
-    broot = ET.parse(bpath).getroot()
-    holes = {c.get("id") for c in broot.iter("connector")
-             if re.fullmatch(r"pin\w+", c.get("id") or "")}
-    # ★ 2026-12-18 放宽：以前只认 830 那块（800+ 孔）；现在也用 SYB-170 迷你板（170 孔）
-    #   ⇒ 门槛降到 100，仍能挡住"拿错部件"（如 3 列的排针）。
-    if len(holes) < 100:
-        raise SystemExit("✗ 板子 fzp 里只读到 %d 颗孔（应 100+）✗ —— 是不是拿错部件了？" % len(holes))
-    bus_list = []
-    for b in broot.iter("bus"):
-        mem = set()
-        for d in b.iter():
-            if d is b:
-                continue
-            for k, v in d.attrib.items():
-                if k in ("id", "connectorId", "connector", "member") and v in holes:
-                    mem.add(v)
-        if mem:
-            bus_list.append(mem)
-    # ★ 2026-12-18：不再写死 830（现在也核 SYB-170 那 170 孔 / 34 bus 的板 ✓）
-    print("   板孔 %d 颗 ✓｜bus %d 条 ✓（%s）"
-          % (len(holes), len(bus_list),
-             "830：126×5 + 4×50" if len(holes) >= 800 else "%d 孔小板" % len(holes)))
+            boards.append(e)
+    if not boards:
+        raise SystemExit("✗ 这张图里没有面包板实例 ✗（没画面板板视图就没得核 ✓）")
+    board_info = []                      # [(mi, 板名, holes:set, bus_list:list[set])]
+    for b in boards:
+        bpath = resolve_fzp(b.get("path"))
+        if not os.path.isfile(bpath):
+            raise SystemExit("✗ 找不到板子部件的 fzp：%s ✗" % bpath)
+        broot = ET.parse(bpath).getroot()
+        holes = {c.get("id") for c in broot.iter("connector")
+                 if re.fullmatch(r"pin\w+", c.get("id") or "")}
+        # ★ 2026-12-18 放宽：以前只认 830 那块（800+ 孔）；现在也用 SYB-170 迷你板（170 孔）
+        #   ⇒ 门槛降到 100，仍能挡住"拿错部件"（如 3 列的排针）。
+        if len(holes) < 100:
+            raise SystemExit("✗ 板子 fzp 里只读到 %d 颗孔（应 100+）✗ —— 是不是拿错部件了？" % len(holes))
+        bus_list = []
+        for bus in broot.iter("bus"):
+            mem = set()
+            for d in bus.iter():
+                if d is bus:
+                    continue
+                for k, v in d.attrib.items():
+                    if k in ("id", "connectorId", "connector", "member") and v in holes:
+                        mem.add(v)
+            if mem:
+                bus_list.append(mem)
+        board_info.append((b.get("modelIndex"), os.path.basename(bpath), holes, bus_list))
+    board_mis = {mi for mi, *_ in board_info}
+    for mi, nm, holes, bus_list in board_info:
+        # ★ 2026-12-18：不再写死 830（现在也核 SYB-170 那 170 孔 / 34 bus 的板 ✓）
+        print("   板 %-40s 孔 %3d 颗 ✓｜bus %3d 条 ✓（%s）"
+              % (nm[:40], len(holes), len(bus_list),
+                 "830：126×5 + 4×50" if len(holes) >= 800 else "%d 孔小板" % len(holes)))
+    if len(board_info) > 1:
+        print("   ⇒ 本图有 **%d 块面包板**：孔按板实例 modelIndex 分命名空间 ✓" % len(board_info))
 
     # ── ② 实例索引 ─────────────────────────────────────────────────────────
     by_mi, by_title = {}, {}
@@ -157,7 +165,6 @@ def main(argv):
         t = (e.findtext("title") or "").strip()
         if t and not (e.get("moduleIdRef") or "").startswith("Wire"):
             by_title[t] = e
-    bmi = board.get("modelIndex")
     wire_mis = {e.get("modelIndex") for e in root.iter("instance")
                 if (e.get("moduleIdRef") or "").startswith("Wire")
                 and child(child(e, "views"), "breadboardView") is not None}
@@ -174,8 +181,8 @@ def main(argv):
         """目标 → 统一节点名 ✓（孔 / 导线 / 零件脚 三类 ✓）"""
         if mi is None:
             return None
-        if mi == bmi:
-            return "H:" + cid
+        if mi in board_mis:
+            return "H:%s:%s" % (mi, cid)
         if mi in wire_mis:
             return "W:" + mi                      # 导线整根 = 一个导体 ✓（两端短接 ✓）
         e = by_mi.get(mi)
@@ -186,12 +193,14 @@ def main(argv):
 
     # ── ③ 并查集：一律按"谁声明接了谁" ✓ ────────────────────────────────────
     uf = UF()
-    for h in holes:
-        uf.add("H:" + h)
-    for mem in bus_list:
-        first = sorted(mem)[0]
-        for h in sorted(mem)[1:]:
-            uf.union("H:" + first, "H:" + h)
+    for mi, _nm, holes, bus_list in board_info:
+        for h in holes:
+            uf.add("H:%s:%s" % (mi, h))
+        for mem in bus_list:
+            first = sorted(mem)[0]
+            for h in sorted(mem)[1:]:
+                uf.union("H:%s:%s" % (mi, first), "H:%s:%s" % (mi, h))
+    board_holes = {mi: holes for mi, _nm, holes, _b in board_info}
     n_edge, n_bad_target, dangling = 0, [], []
     all_pins = set()                     # ★ 这张图上**真的画到的脚** ✓（用来区分"没接"与"没这只脚" ✓）
     for e in root.iter("instance"):
@@ -200,13 +209,13 @@ def main(argv):
         vb = child(child(e, "views"), "breadboardView")
         if vb is None:
             continue
-        is_board = (mi == bmi)
+        is_board = (mi in board_mis)
         is_wire = mid.startswith("Wire")
         for cm in vb.iter("connector"):
             cid = cm.get("connectorId")
             if is_board:
-                me = "H:" + cid
-                if cid not in holes:              # 板子连接器名不是孔名 ⇒ 不管（板子自己还有别的脚 ✓）
+                me = "H:%s:%s" % (mi, cid)
+                if cid not in board_holes[mi]:    # 板子连接器名不是孔名 ⇒ 不管（板子自己还有别的脚 ✓）
                     continue
             elif is_wire:
                 me = "W:" + mi

@@ -115,11 +115,24 @@ def make_stub(tmpl, mi, color, x, y):
 
 
 def is_deco_stub(e):
-    """纯装饰色条：有面包板视图的导线，且该视图里**没有 connectors** ✓"""
+    """纯装饰色条：有面包板视图的导线，且**所有视图里都没有 connectors** ✓
+
+    ★ 2026-12-18 修 ✗：以前只看**面包板视图**有没有 `<connectors>` 就删 ⇒ 像
+      `pixel-breadboard116.fzz` 那种"connectors 只写在 schematicView 里"的导线
+      （实测 200 根 ✓ 图上面包板那段是画出来给人看的 ✓）会被当装饰色条删掉 ✗✗
+      （合成系统总图时实测丢了 818 段 ✓）。改成**所有视图都没有**才算装饰 ✓。
+    """
     if not (e.get("moduleIdRef") or "").startswith("Wire"):
         return False
-    sub = child(child(e, "views"), "breadboardView")
-    return sub is not None and child(sub, "connectors") is None
+    v = child(e, "views")
+    sub = child(v, "breadboardView") if v is not None else None
+    if sub is None:
+        return False
+    for vw in v:
+        cs = child(vw, "connectors")
+        if cs is not None and len(list(cs)):
+            return False
+    return True
 
 
 def load_legend(path=None):
