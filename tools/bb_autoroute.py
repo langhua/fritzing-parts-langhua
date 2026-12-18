@@ -42,7 +42,10 @@ CROSS = 40.0                     # 跟一根已布线交叉 = 40 单位
 #     被推成「先往西过头、再往东回来」的 U 形 ✗ —— 正是用户嫌的那种走法 ✗）。
 #     40 ≈ 4 个拐弯 ⇒「能躲就躲、躲的代价太大就不躲」✓
 HUG = 3.0                        # 贴着元件本体 / 别的线（< HUG_D）一点点折价
-HUG_D = 2.0
+HUG_D = 5.0                      # ★ 2026-12-19 从 2 提到 **5**（= 1.4 mm）：
+#   2 单位太窄 ⇒ 两根线**并排 4.5 单位**（1.27 mm，实物就是挨着）在模型里"不算挤" ✗
+#   ⇒ `la` 版 DATA_B 被建议挪到 `y=49.5`、正好并到 RELAY（row I）旁边 ⇒ 图上像一根粗线 ✗
+#   ⇒ 提到 5：并排走就会被罚 ⇒ 宁可各走各的 ✓
 HOLE_PEN = 0.05                  # 压到一颗**没用过**的孔 = 0.05 单位 —— 只用来**破平局** ✓
 #   ★ 为什么要这么小：`TURN` 是 10 ⇒ 0.05×N 永远**够不着**一个拐弯的价 ✓
 #     （0.05×30 颗 = 1.5 < 10）⇒「能直着走就别拐」这一条不会被它翻掉 ✓，
@@ -79,18 +82,36 @@ def board_buses(fzz):
     raise SystemExit("✗ 这张图里没有面包板实例 ✗")
 
 
-def build_grid():
-    """候选 x / y 线：孔心 ＋ 相邻孔之间的缝（缝里没有孔 ✓）"""
+def build_grid(off=(0.0, 0.0)):
+    """候选 x / y 线：孔心 ＋ 相邻孔之间的缝（缝里没有孔 ✓）；`off` = 板子平移（同 `hole_xy` ✓）"""
     xs = sorted({9.0 * c for c in range(1, 64)} | {9.0 * c + 4.5 for c in range(1, 63)})
     ys = sorted({9.0, 18.0, 45.0, 54.0, 63.0, 72.0, 81.0, 108.0, 117.0, 126.0,
                  135.0, 144.0, 171.0, 180.0} |
                 {13.5, 31.5, 49.5, 58.5, 67.5, 76.5, 94.5, 112.5, 121.5, 130.5,
                  139.5, 157.5, 175.5})
-    return xs, ys
+    return [x + off[0] for x in xs], [y + off[1] for y in ys]
 
 
 def seg_crosses(a, b, c, d):
     return BC.seg_intersect(a, b, c, d) or BC.t_touch(a, b, c, d) or BC.seg_overlap(a, b, c, d)
+
+
+def cross_here(a, b, p, q):
+    r"""(a→b) 与 (p→q) 的交叉点是否**落在本条栅格边上**（走半开区间 `t < 1−ε` ✓）
+
+    ★ 2026-12-19 修：A\* 的边是小段（相邻两条栅格线之间）⇒ 交叉点**正好落在栅格结点**时
+      （例如 x=247.5 那条竖线过 `y=63` 的 row H 横线）上下两条边**各算一次** ✗ ⇒ 一个交叉
+      罚 80 ⇒ 模型宁可选更长/更拐的走法 ✗（实测 `la` 版 RELAY 就是这么被算坏的 ✓）。
+      修法：只有 `t ∈ [0, 1)` 的那条边算它 ✓（相邻那条的 t=1 ⇒ 不算）。
+    """
+    rx, ry = b[0] - a[0], b[1] - a[1]
+    sx, sy = q[0] - p[0], q[1] - p[1]
+    den = rx * sy - ry * sx
+    if abs(den) < 1e-12:
+        return False
+    t = ((p[0] - a[0]) * sy - (p[1] - a[1]) * sx) / den
+    u = ((p[0] - a[0]) * ry - (p[1] - a[1]) * rx) / den
+    return (-1e-9 <= t < 1.0 - 1e-6) and (-1e-9 <= u <= 1.0 + 1e-9)
 
 
 def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
@@ -130,7 +151,7 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
         raise SystemExit("✗ 参考孔那条铜片上没有空闲孔（起 %d 个 / 止 %d 个）"
                          % (len(starts), len(ends)))
 
-    xs, ys = build_grid()
+    xs, ys = build_grid(off)
     xi = {x: i for i, x in enumerate(xs)}
     yi = {y: j for j, y in enumerate(ys)}
 
@@ -169,7 +190,7 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
             hard = any(BC.seg_hits_box(a, b, box) for _, box in boxes)
             c = 0.0
             for _, p, q in others:
-                if seg_crosses(a, b, p, q):
+                if cross_here(a, b, p, q) or BC.seg_overlap(a, b, p, q):
                     c += CROSS
                 elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
                     c += HUG
@@ -311,16 +332,65 @@ def evaluate(fzz, pts, start_ref, end_ref):
     return round(cost, 1), ln, len(segs) - 1, ncross, hits, sorted(set(occl)), freehits
 
 
+def check(fzz, tol=8.0, max_pairs=60):
+    """**闸门模式**：把图上每根「两头都是孔」的导线跟模型的最优解比 —— 超差就报出来 ✗
+
+    用户 2026-12-19：「这类问题反复出现，真的无解吗？」
+    ⇒ 解 = 把"手写的那根是不是已经最优"变成**机器能查的一句话**：
+      每根线都拿 `evaluate()`（同一套代价）跟 `solve()` 的最优解比，`现在 − 最优 > tol` 就点名。
+    返回 (被点名的列表, 扫过的根数)。
+    """
+    holes, _buses = board_buses(fzz)
+    if len(holes) < 800:
+        print("⚠ 这块板只有 %d 颗孔（不是 830 那块）⇒ 栅格/行距不适用，跳过 ✓" % len(holes))
+        return [], 0
+    links, _plugged = BC.load(fzz)
+    bad, n = [], 0
+    for lk in links:
+        if lk.legend:
+            continue
+        hs = [h[0] for h in lk.holes]
+        if len(hs) != 2:
+            continue
+        n += 1
+        pts = [lk.segs[0][0]] + [b for a, b in lk.segs]
+        cur = evaluate(fzz, pts, hs[0], hs[1])[0]
+        res, _ns, _ne = solve(fzz, hs[0], hs[1], 1, max_pairs)
+        if not res:
+            continue
+        best = res[0][0]
+        if cur - best > tol:
+            bad.append((cur - best, ",".join(lk.wids), hs, cur, res[0]))
+    bad.sort(reverse=True)
+    return bad, n
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("fzz")
-    ap.add_argument("--start", required=True, help="参考孔（指到那条铜片上就行）")
-    ap.add_argument("--end", required=True)
+    ap.add_argument("--start", help="参考孔（指到那条铜片上就行）")
+    ap.add_argument("--end")
     ap.add_argument("--net", default="", help="（可选，只为报告好看）")
     ap.add_argument("--top", type=int, default=5)
     ap.add_argument("--pairs", type=int, default=40,
                     help="最多试多少对 (起,止) 孔 —— 按曼哈顿距离取最近的 ✓")
+    ap.add_argument("--check", action="store_true",
+                    help="闸门模式：扫全图，「现在这根」比模型最优差 tol 以上就点名 ✗")
+    ap.add_argument("--tol", type=float, default=8.0)
     a = ap.parse_args(argv)
+    if a.check:
+        bad, n = check(a.fzz, a.tol, max(60, a.pairs))
+        print("%s ｜ 查了 %d 根（两头都是孔的）｜ 超差 (>%.0f) 的 **%d** 根"
+              % (a.fzz, n, a.tol, len(bad)))
+        for d, wids, hs, cur, best in bad:
+            cost, rl, rb, rc, sh, eh, pts = best
+            print("  ✗ %-24s %s  现在 %.0f  最优 %.0f（差 %.0f）"
+                  % (wids, "/".join(hs), cur, cost, d))
+            print("        最优: %s → %s  长 %.0f 拐 %d 交叉 %d  bends = [%s]"
+                  % (sh, eh, rl, rb, rc, ", ".join("(%.1f, %.1f)" % p for p in pts[1:-1])))
+        return 1 if bad else 0
+    if not (a.start and a.end):
+        ap.error("要 --start/--end（或加 --check 扫全图）")
     res, ns, ne = solve(a.fzz, a.start, a.end, a.top, a.pairs)
     if not res:
         print("✗ 没找到能走的路 —— 摆位可能真的堵死了（先 `bb_precheck` 看摆位）")
