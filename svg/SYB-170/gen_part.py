@@ -80,11 +80,16 @@ def _body_svg(gid):
     return "".join(L)
 
 
-def _svg(gid, layer_id):
+# 图标用**紧贴板身**的 viewBox（不吃板身上方那 30 的空白）—— 图标不参与孔位对账 ✓
+VB_ICON = (0.0, 26.0, 137.04, 101.2)
+
+
+def _svg(gid, layer_id, vb=None):
+    vx, vy, vw, vh = vb or (VB_X, VB_Y, VB_W, VB_H)
     return ('<?xml version="1.0" encoding="utf-8"?>\n'
             '<svg xmlns="http://www.w3.org/2000/svg" width="%.3fmm" height="%.3fmm" '
             'viewBox="%.2f %.2f %.2f %.2f">\n%s</svg>\n'
-            % (VB_W * MM, VB_H * MM, VB_X, VB_Y, VB_W, VB_H, _body_svg(layer_id)))
+            % (vw * MM, vh * MM, vx, vy, vw, vh, _body_svg(layer_id)))
 
 
 def breadboard_svg():
@@ -92,7 +97,7 @@ def breadboard_svg():
 
 
 def icon_svg():
-    return _svg("icon", "icon")
+    return _svg("icon", "icon", VB_ICON)
 
 
 def fzp_xml():
