@@ -77,7 +77,8 @@ SPACER_VIEW = ('        <views>\n            <iconView layer="icon">\n'
 # 每个箱内部的小节：**本表必须恰好盖住该组全部条目**（自检会拦漏/重/写错名字）
 SECTIONS = {
     "chips": [
-        ("MCU", ["CH32V203C8T6", "CH32V203F8U6", "CH32V002J4M6", "CH32V003J4M6",
+        ("MCU", ["CH32V203C8T6", "CH32V203F8U6", "CH32V006F8P7", "CH32V006F8U7",
+                 "CH32V002J4M6", "CH32V003J4M6",
                  "CH32V002F4U6", "CH32V003F4U6", "CH32V002D4U6"]),
         ("USB 接口芯片", ["CH340C", "CH340E", "CH340K", "CH340N", "CH340X", "CH347F", "CH347T"]),
         # ★ 2026-12-14：`CH213K`/`MAX40200` 挪到「分立器件」的二极管小节（见 discrete）✓

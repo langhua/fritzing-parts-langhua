@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1.6667in" height="2.0444in" viewBox="0 0 150 184">
+ <g id="schematic">
+  <rect x="34" y="10" width="84" height="160" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+  <line class="pin" id="connector0pin" connectorname="PD4" x1="34" y1="18" x2="10" y2="18" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector0terminal" x="10" y="18" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="20" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PD4</text>
+  <text x="22" y="15" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">1</text>
+  <line class="pin" id="connector1pin" connectorname="PD5" x1="34" y1="34" x2="10" y2="34" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector1terminal" x="10" y="34" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="36" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PD5</text>
+  <text x="22" y="31" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">2</text>
+  <line class="pin" id="connector2pin" connectorname="PD6" x1="34" y1="50" x2="10" y2="50" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector2terminal" x="10" y="50" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="52" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PD6</text>
+  <text x="22" y="47" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">3</text>
+  <line class="pin" id="connector3pin" connectorname="PD7" x1="34" y1="66" x2="10" y2="66" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector3terminal" x="10" y="66" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="68" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PD7</text>
+  <text x="22" y="63" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">4</text>
+  <line class="pin" id="connector4pin" connectorname="PA1" x1="34" y1="82" x2="10" y2="82" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector4terminal" x="10" y="82" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="84" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PA1</text>
+  <text x="22" y="79" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">5</text>
+  <line class="pin" id="connector5pin" connectorname="PA2" x1="34" y1="98" x2="10" y2="98" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector5terminal" x="10" y="98" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="100" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PA2</text>
+  <text x="22" y="95" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">6</text>
+  <line class="pin" id="connector6pin" connectorname="VSS" x1="34" y1="114" x2="10" y2="114" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector6terminal" x="10" y="114" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="116" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">VSS</text>
+  <text x="22" y="111" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">7</text>
+  <line class="pin" id="connector7pin" connectorname="PD0" x1="34" y1="130" x2="10" y2="130" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector7terminal" x="10" y="130" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="132" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PD0</text>
+  <text x="22" y="127" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">8</text>
+  <line class="pin" id="connector8pin" connectorname="VDD" x1="34" y1="146" x2="10" y2="146" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector8terminal" x="10" y="146" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="148" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">VDD</text>
+  <text x="22" y="143" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">9</text>
+  <line class="pin" id="connector9pin" connectorname="PC0" x1="34" y1="162" x2="10" y2="162" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector9terminal" x="10" y="162" width="0.0001" height="0.0001" fill="none"/>
+  <text x="41" y="164" font-size="7" fill="#000000" text-anchor="start" font-family="DroidSans">PC0</text>
+  <text x="22" y="159" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">10</text>
+  <line class="pin" id="connector19pin" connectorname="PD3" x1="118" y1="18" x2="142" y2="18" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector19terminal" x="142" y="18" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="20" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PD3</text>
+  <text x="130" y="15" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">20</text>
+  <line class="pin" id="connector18pin" connectorname="PD2" x1="118" y1="34" x2="142" y2="34" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector18terminal" x="142" y="34" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="36" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PD2</text>
+  <text x="130" y="31" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">19</text>
+  <line class="pin" id="connector17pin" connectorname="PD1" x1="118" y1="50" x2="142" y2="50" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector17terminal" x="142" y="50" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="52" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PD1</text>
+  <text x="130" y="47" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">18</text>
+  <line class="pin" id="connector16pin" connectorname="PC7" x1="118" y1="66" x2="142" y2="66" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector16terminal" x="142" y="66" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="68" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC7</text>
+  <text x="130" y="63" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">17</text>
+  <line class="pin" id="connector15pin" connectorname="PC6" x1="118" y1="82" x2="142" y2="82" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector15terminal" x="142" y="82" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="84" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC6</text>
+  <text x="130" y="79" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">16</text>
+  <line class="pin" id="connector14pin" connectorname="PC5" x1="118" y1="98" x2="142" y2="98" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector14terminal" x="142" y="98" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="100" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC5</text>
+  <text x="130" y="95" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">15</text>
+  <line class="pin" id="connector13pin" connectorname="PC4" x1="118" y1="114" x2="142" y2="114" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector13terminal" x="142" y="114" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="116" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC4</text>
+  <text x="130" y="111" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">14</text>
+  <line class="pin" id="connector12pin" connectorname="PC3" x1="118" y1="130" x2="142" y2="130" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector12terminal" x="142" y="130" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="132" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC3</text>
+  <text x="130" y="127" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">13</text>
+  <line class="pin" id="connector11pin" connectorname="PC2" x1="118" y1="146" x2="142" y2="146" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector11terminal" x="142" y="146" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="148" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC2</text>
+  <text x="130" y="143" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">12</text>
+  <line class="pin" id="connector10pin" connectorname="PC1" x1="118" y1="162" x2="142" y2="162" stroke="#787878" stroke-width="1.0"/>
+  <rect class="terminal" id="connector10terminal" x="142" y="162" width="0.0001" height="0.0001" fill="none"/>
+  <text x="111" y="164" font-size="7" fill="#000000" text-anchor="end" font-family="DroidSans">PC1</text>
+  <text x="130" y="159" font-size="7" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">11</text>
+  <text x="76" y="90" font-size="14" fill="#000000" text-anchor="middle" font-family="DroidSans" transform="rotate(90 76 90)">CH32V006</text>
+ </g>
+</svg>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="CH32V006F8U7">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>CH32V006F8U7</title>
+ <label>U</label>
+ <date>2026-09-24</date>
+ <tags><tag>IC</tag><tag>MCU</tag><tag>RISC-V</tag><tag>CH32V006</tag></tags>
+ <properties>
+  <property name="family">WCH RISC-V MCU</property>
+  <property name="chip">CH32V006</property>
+  <property name="pins">20</property>
+  <property name="part number">CH32V006F8U7</property>
+  <property name="package">QFN20</property>
+ </properties>
+ <description>WCH CH32V006F8U7 RISC-V MCU, QFN20 3x3 mm / 0.4 mm pitch, 2.0-5.5 V (2.0 V min; ADC needs VDD >= 2.4 V), 12-bit ADC (8+2 ch), 62 KB flash / 8 KB SRAM, 18 I/O. Pin compatible with CH32V003F4U6 / CH32V002F4U6 - drop-in. Exposed pad EPAD (internally VSS) - route to GND.</description>
+ <views>
+  <iconView><layers image="icon/CH32V006F8U7_icon.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView fliphorizontal="true" flipvertical="true"><layers image="breadboard/CH32V006F8U7_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView fliphorizontal="true" flipvertical="true"><layers image="schematic/CH32V006F8U7_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/CH32V006F8U7_pcb.svg"><layer layerId="silkscreen"/><layer layerId="copper0"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <buses>
+  <bus id="GND">
+   <nodeMember connectorId="connector3"/>
+   <nodeMember connectorId="connector20"/>
+   <nodeMember connectorId="connector21"/>
+   <nodeMember connectorId="connector22"/>
+   <nodeMember connectorId="connector23"/>
+   <nodeMember connectorId="connector24"/>
+   <nodeMember connectorId="connector25"/>
+   <nodeMember connectorId="connector26"/>
+   <nodeMember connectorId="connector27"/>
+   <nodeMember connectorId="connector28"/>
+   <nodeMember connectorId="connector29"/>
+  </bus>
+ </buses>
+ <connectors>
+  <connector id="connector0" name="PD7" type="male">
+   <description>pin 1 - PD7 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="PA1" type="male">
+   <description>pin 2 - PA1 (ADC_IN1)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="PA2" type="male">
+   <description>pin 3 - PA2 (ADC_IN0)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector2pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="VSS" type="male">
+   <description>pin 4 - ground</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector3pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="PD0" type="male">
+   <description>pin 5 - PD0 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector4pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="VDD" type="male">
+   <description>pin 6 - supply 2.5 / 3.3 / 5 V</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector5pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="PC0" type="male">
+   <description>pin 7 - PC0 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector6pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="PC1" type="male">
+   <description>pin 8 - PC1 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector7pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="PC2" type="male">
+   <description>pin 9 - PC2 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector8pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="PC3" type="male">
+   <description>pin 10 - PC3 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector9pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" name="PC4" type="male">
+   <description>pin 11 - PC4 (ADC_IN2)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin" terminalId="connector10terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector10pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector11" name="PC5" type="male">
+   <description>pin 12 - PC5 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector11pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector11pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector12" name="PC6" type="male">
+   <description>pin 13 - PC6 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector12pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector12pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector13" name="PC7" type="male">
+   <description>pin 14 - PC7 digital I/O</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector13pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector13pin" terminalId="connector13terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector13pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector14" name="PD1" type="male">
+   <description>pin 15 - PD1 (SWIO debug)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector14pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector14pin" terminalId="connector14terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector14pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector15" name="PD2" type="male">
+   <description>pin 16 - PD2 (ADC_IN3)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector15pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector15pin" terminalId="connector15terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector15pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector16" name="PD3" type="male">
+   <description>pin 17 - PD3 (ADC_IN4)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector16pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector16pin" terminalId="connector16terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector16pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector17" name="PD4" type="male">
+   <description>pin 18 - PD4 (ADC_IN7)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector17pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector17pin" terminalId="connector17terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector17pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector18" name="PD5" type="male">
+   <description>pin 19 - PD5 (ADC_IN5)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector18pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector18pin" terminalId="connector18terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector18pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector19" name="PD6" type="male">
+   <description>pin 20 - PD6 (ADC_IN6)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector19pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector19pin" terminalId="connector19terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector19pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector20" name="EPAD" type="male">
+   <description>exposed pad (datasheet pin 0, internally VSS) - EPAD, route to GND</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector20pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector20pin" terminalId="connector20terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector20pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector21" name="EPAD_VIA1" type="male">
+   <description>thermal via 1 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector21pad"/>
+    <p layer="copper1" svgId="connector21pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector22" name="EPAD_VIA2" type="male">
+   <description>thermal via 2 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector22pad"/>
+    <p layer="copper1" svgId="connector22pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector23" name="EPAD_VIA3" type="male">
+   <description>thermal via 3 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector23pad"/>
+    <p layer="copper1" svgId="connector23pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector24" name="EPAD_VIA4" type="male">
+   <description>thermal via 4 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector24pad"/>
+    <p layer="copper1" svgId="connector24pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector25" name="EPAD_VIA5" type="male">
+   <description>thermal via 5 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector25pad"/>
+    <p layer="copper1" svgId="connector25pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector26" name="EPAD_VIA6" type="male">
+   <description>thermal via 6 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector26pad"/>
+    <p layer="copper1" svgId="connector26pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector27" name="EPAD_VIA7" type="male">
+   <description>thermal via 7 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector27pad"/>
+    <p layer="copper1" svgId="connector27pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector28" name="EPAD_VIA8" type="male">
+   <description>thermal via 8 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector28pad"/>
+    <p layer="copper1" svgId="connector28pad"/>
+   </pcbView></views>
+  </connector>
+  <connector id="connector29" name="EPAD_VIA9" type="male">
+   <description>thermal via 9 of the exposed pad - plated through, same net as the exposed pad, routable on both copper layers</description>
+   <views><pcbView>
+    <p layer="copper0" svgId="connector29pad"/>
+    <p layer="copper1" svgId="connector29pad"/>
+   </pcbView></views>
+  </connector>
+</connectors>
+</module>

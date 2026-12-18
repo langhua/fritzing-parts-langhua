@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.9b" moduleId="CH32V006F8P7">
+ <version>1</version>
+ <author>Shi Jinghai</author>
+ <title>CH32V006F8P7</title>
+ <label>U</label>
+ <date>2026-12-18</date>
+ <tags><tag>IC</tag><tag>MCU</tag><tag>RISC-V</tag><tag>CH32V006</tag><tag>TSSOP20</tag></tags>
+ <properties>
+  <property name="family">WCH RISC-V MCU</property>
+  <property name="chip">CH32V006</property>
+  <property name="pins">20</property>
+  <property name="part number">CH32V006F8P7</property>
+  <property name="package">TSSOP20</property>
+ </properties>
+ <description>WCH CH32V006F8P7 RISC-V MCU, TSSOP20 4.4x6.5 mm / 0.65 mm pitch, 2.0-5.5 V (2.0 V min; ADC needs VDD >= 2.4 V), 12-bit ADC (8+2 ch), 62 KB flash / 8 KB SRAM, 18 I/O, OPA, TouchKey. Easy-to-hand-solder alternative to the QFN20 CH32V006F8U7 / CH32V006F4U6.</description>
+ <views>
+  <iconView><layers image="icon/CH32V006F8P7_icon.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView fliphorizontal="true" flipvertical="true"><layers image="breadboard/CH32V006F8P7_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView fliphorizontal="true" flipvertical="true"><layers image="schematic/CH32V006F8P7_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/CH32V006F8P7_pcb.svg"><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="PD4" type="male">
+   <description>pin 1 - PD4: T1/T2/SCK_/OPO0/A7</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="PD5" type="male">
+   <description>pin 2 - PD5: T2/TX/RX_/MISO_/A5 (ADC_IN5)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="PD6" type="male">
+   <description>pin 3 - PD6: T2/RX/TX_/MOSI_/A6 (ADC_IN6)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector2pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="PD7" type="male">
+   <description>pin 4 - PD7: T2C4/OPP1/PA4/OPN2, RST pin</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector3pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="PA1" type="male">
+   <description>pin 5 - PA1: T1/T2/OPN0/XI/A1</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector4pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="PA2" type="male">
+   <description>pin 6 - PA2: T1/T2/U2TX_/OPP0/XO/A0</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector5pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="VSS" type="male">
+   <description>pin 7 - VSS: ground</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector6pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="PD0" type="male">
+   <description>pin 8 - PD0: T1/SDA_/TX_/OPN1</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector7pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="VDD" type="male">
+   <description>pin 9 - VDD: supply 2.0-5.5 V (ADC needs VDD >= 2.4 V)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector8pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="PC0" type="male">
+   <description>pin 10 - PC0: T1/T2/NSS_/TX_/MOSI_</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector9pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" name="PC1" type="male">
+   <description>pin 11 - PC1: T1C2N_/T2/RX_/SDA/NSS</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin" terminalId="connector10terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector10pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector11" name="PC2" type="male">
+   <description>pin 12 - PC2: T1C3N_/T2/SCL</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector11pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector11pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector12" name="PC3" type="male">
+   <description>pin 13 - PC3: T1/T2</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector12pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector12pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector13" name="PC4" type="male">
+   <description>pin 14 - PC4: T1C1_/T1/MCO/A2</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector13pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector13pin" terminalId="connector13terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector13pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector14" name="PC5" type="male">
+   <description>pin 15 - PC5: T1C2_/T1/T2/TX_/SCK</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector14pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector14pin" terminalId="connector14terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector14pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector15" name="PC6" type="male">
+   <description>pin 16 - PC6: T1C3_/T1/RX_/MOSI</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector15pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector15pin" terminalId="connector15terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector15pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector16" name="PC7" type="male">
+   <description>pin 17 - PC7: T1C4_/T1/T2/MISO</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector16pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector16pin" terminalId="connector16terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector16pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector17" name="PD1" type="male">
+   <description>pin 18 - PD1: 1-wire SWIO debug / T1/SCL_/RX_/OPP3</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector17pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector17pin" terminalId="connector17terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector17pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector18" name="PD2" type="male">
+   <description>pin 19 - PD2: T1/T2/U2TX_/A3</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector18pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector18pin" terminalId="connector18terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector18pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector19" name="PD3" type="male">
+   <description>pin 20 - PD3: T1/T2/U2RX_/NSS_/OPP2/A4</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector19pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector19pin" terminalId="connector19terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector19pad"/></pcbView>
+   </views>
+  </connector>
+</connectors>
+</module>

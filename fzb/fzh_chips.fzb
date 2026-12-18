@@ -16,6 +16,12 @@
         <instance moduleIdRef="CH32V203F8U6" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH32V203F8U6.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="CH32V006F8P7" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH32V006F8P7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="CH32V006F8U7" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH32V006F8U7.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="CH32V002J4M6" path="C:/Users/huaru/Documents/Fritzing/parts/user/CH32V002J4M6.fzp">
             <views/>
         </instance>
