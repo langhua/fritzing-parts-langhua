@@ -37,7 +37,10 @@ import bb_compare as BC          # noqa: E402
 import bb_probe as BP            # noqa: E402
 
 TURN = 10.0                      # 一个 90° 拐弯 = 10 单位（≈2.8 mm 的"难看"折价 ✓）
-CROSS = 400.0                    # 跟一根已布线交叉 = 400 单位
+CROSS = 40.0                     # 跟一根已布线交叉 = 40 单位
+#   ★ 2026-12-19 调过：原来写 400 ⇒ 为了躲开**一个**交叉宁可多绕 100 单位（`la` 版 RELAY 那根
+#     被推成「先往西过头、再往东回来」的 U 形 ✗ —— 正是用户嫌的那种走法 ✗）。
+#     40 ≈ 4 个拐弯 ⇒「能躲就躲、躲的代价太大就不躲」✓
 HUG = 3.0                        # 贴着元件本体 / 别的线（< HUG_D）一点点折价
 HUG_D = 2.0
 HOLE_PEN = 0.05                  # 压到一颗**没用过**的孔 = 0.05 单位 —— 只用来**破平局** ✓
@@ -79,10 +82,10 @@ def board_buses(fzz):
 def build_grid():
     """候选 x / y 线：孔心 ＋ 相邻孔之间的缝（缝里没有孔 ✓）"""
     xs = sorted({9.0 * c for c in range(1, 64)} | {9.0 * c + 4.5 for c in range(1, 63)})
-    ys = [4.5] + sorted({9.0, 18.0, 45.0, 54.0, 63.0, 72.0, 81.0, 108.0, 117.0, 126.0,
-                         135.0, 144.0, 171.0, 180.0} |
-                        {13.5, 31.5, 49.5, 58.5, 67.5, 76.5, 94.5, 112.5, 121.5, 130.5,
-                         139.5, 157.5, 175.5}) + [184.5]
+    ys = sorted({9.0, 18.0, 45.0, 54.0, 63.0, 72.0, 81.0, 108.0, 117.0, 126.0,
+                 135.0, 144.0, 171.0, 180.0} |
+                {13.5, 31.5, 49.5, 58.5, 67.5, 76.5, 94.5, 112.5, 121.5, 130.5,
+                 139.5, 157.5, 175.5})
     return xs, ys
 
 
@@ -257,6 +260,55 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
         res.append((round(cost, 1), ln, len(pts) - 2, ncross, sh, eh, pts))
     res.sort()
     return res[:top_k], len(starts), len(ends)
+
+
+def evaluate(fzz, pts, start_ref, end_ref):
+    """给一条**折线**打分（口径与 `solve` 的代价**完全同一套** ✓）—— 用来公平对比"现在这根 vs 算出来的那根"
+
+    ⇒ (代价, 长度, 拐弯, 交叉, 穿本体?, 压到的已占孔列表, 压到的空孔数)
+    """
+    links, plugged = BC.load(fzz)
+    off = BC.board_off(fzz)
+    boxes = BC.part_boxes(fzz)
+    holes, _buses = board_buses(fzz)
+    drop = {id(lk) for lk in links
+            if start_ref in [x[0] for x in lk.holes] and end_ref in [x[0] for x in lk.holes]}
+    others, wire_ends = [], set()
+    for lk in links:
+        if lk.legend or id(lk) in drop:
+            continue
+        for a, b in lk.segs:
+            others.append((lk.wids[0], a, b))
+        wire_ends |= {x[0] for x in lk.holes}
+    occupied = set(plugged) | wire_ends
+    hp = {h: BC.hole_xy(h, off) for h in holes}
+    hp = {h: p for h, p in hp.items() if p}
+    mine = {start_ref, end_ref}
+    segs = list(zip(pts[:-1], pts[1:]))
+    ln = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs)
+    ncross, hits, occl, freehits, hug = 0, False, [], 0, 0
+    for a, b in segs:
+        for _, box in boxes:
+            if BC.seg_hits_box(a, b, box):
+                hits = True
+            if box[0] - HUG_D < max(a[0], b[0]) and min(a[0], b[0]) < box[2] + HUG_D and \
+               box[1] - HUG_D < max(a[1], b[1]) and min(a[1], b[1]) < box[3] + HUG_D:
+                hug += 1
+        for _, p, q in others:
+            if seg_crosses(a, b, p, q):
+                ncross += 1
+            elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+                hug += 1
+        for h, p in hp.items():
+            if h in mine:
+                continue
+            if BC.obscures(a, b, p) >= BC.OBSCURE_LIMIT:
+                if h in occupied:
+                    occl.append(h)
+                else:
+                    freehits += 1
+    cost = ln + TURN * (len(segs) - 1) + CROSS * ncross + HUG * hug + HOLE_PEN * freehits
+    return round(cost, 1), ln, len(segs) - 1, ncross, hits, sorted(set(occl)), freehits
 
 
 def main(argv):
