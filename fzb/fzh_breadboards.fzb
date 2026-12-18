@@ -13,6 +13,9 @@
         <instance moduleIdRef="Breadboard-SYB118-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Breadboard-SYB118-ModuleID.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="Breadboard-SYB170-ModuleID" path="C:/Users/huaru/Documents/Fritzing/parts/user/Breadboard-SYB170-ModuleID.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="万能板 / 洞洞板（孔只在面包板视图声明）">
         <views>
             <iconView layer="icon">

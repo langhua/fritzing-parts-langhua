@@ -1,0 +1,1644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module moduleId="Breadboard-SYB170-ModuleID" fritzingVersion="1.0.3">
+  <version>1</version>
+  <author>Shi Jinghai</author>
+  <title>SYB-170 Breadboard</title>
+  <date>2026-12-18</date>
+  <label>Breadboard</label>
+  <tags>
+    <tag>breadboard</tag>
+    <tag>SYB-170</tag>
+    <tag>170</tag>
+  </tags>
+  <properties>
+    <property name="family">Breadboard</property>
+    <property name="size">SYB-170</property>
+    <property name="pins">170</property>
+  </properties>
+  <taxonomy>prototyping.breadboard.breadboard.breadboard0</taxonomy>
+  <description>Mini breadboard, 170 tie points: 17 columns x (A-E) + 17 columns x (F-J); 2.54 mm pitch; no power rails. Hole ids and grid follow the same convention as the 830-point SYB-118 (pin{col}{row}, 9 sketch units per 2.54 mm) so the repo breadboard tools work unchanged.</description>
+  <views>
+    <iconView>
+      <layers image="icon/SYB-170_icon.svg">
+        <layer layerId="icon"/>
+      </layers>
+    </iconView>
+    <breadboardView>
+      <layers image="breadboard/SYB-170_1.svg">
+        <layer layerId="breadboardbreadboard"/>
+      </layers>
+    </breadboardView>
+    <schematicView>
+      <layers image="breadboard/SYB-170_1.svg">
+        <layer layerId="breadboardbreadboard"/>
+      </layers>
+    </schematicView>
+    <pcbView>
+      <layers image="breadboard/SYB-170_1.svg">
+        <layer layerId="breadboardbreadboard"/>
+      </layers>
+    </pcbView>
+  </views>
+  <connectors ignoreTerminalPoints="true">
+    <connector id="pin1A" name="pin1A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1B" name="pin1B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1C" name="pin1C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1D" name="pin1D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1E" name="pin1E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1F" name="pin1F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1G" name="pin1G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1H" name="pin1H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1I" name="pin1I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin1J" name="pin1J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin1J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2A" name="pin2A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2B" name="pin2B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2C" name="pin2C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2D" name="pin2D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2E" name="pin2E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2F" name="pin2F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2G" name="pin2G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2H" name="pin2H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2I" name="pin2I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin2J" name="pin2J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin2J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3A" name="pin3A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3B" name="pin3B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3C" name="pin3C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3D" name="pin3D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3E" name="pin3E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3F" name="pin3F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3G" name="pin3G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3H" name="pin3H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3I" name="pin3I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin3J" name="pin3J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin3J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4A" name="pin4A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4B" name="pin4B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4C" name="pin4C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4D" name="pin4D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4E" name="pin4E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4F" name="pin4F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4G" name="pin4G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4H" name="pin4H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4I" name="pin4I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin4J" name="pin4J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin4J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5A" name="pin5A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5B" name="pin5B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5C" name="pin5C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5D" name="pin5D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5E" name="pin5E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5F" name="pin5F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5G" name="pin5G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5H" name="pin5H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5I" name="pin5I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin5J" name="pin5J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin5J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6A" name="pin6A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6B" name="pin6B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6C" name="pin6C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6D" name="pin6D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6E" name="pin6E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6F" name="pin6F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6G" name="pin6G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6H" name="pin6H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6I" name="pin6I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin6J" name="pin6J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin6J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7A" name="pin7A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7B" name="pin7B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7C" name="pin7C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7D" name="pin7D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7E" name="pin7E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7F" name="pin7F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7G" name="pin7G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7H" name="pin7H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7I" name="pin7I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin7J" name="pin7J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin7J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8A" name="pin8A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8B" name="pin8B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8C" name="pin8C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8D" name="pin8D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8E" name="pin8E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8F" name="pin8F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8G" name="pin8G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8H" name="pin8H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8I" name="pin8I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin8J" name="pin8J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin8J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9A" name="pin9A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9B" name="pin9B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9C" name="pin9C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9D" name="pin9D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9E" name="pin9E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9F" name="pin9F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9G" name="pin9G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9H" name="pin9H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9I" name="pin9I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin9J" name="pin9J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin9J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10A" name="pin10A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10B" name="pin10B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10C" name="pin10C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10D" name="pin10D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10E" name="pin10E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10F" name="pin10F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10G" name="pin10G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10H" name="pin10H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10I" name="pin10I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin10J" name="pin10J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin10J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11A" name="pin11A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11B" name="pin11B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11C" name="pin11C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11D" name="pin11D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11E" name="pin11E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11F" name="pin11F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11G" name="pin11G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11H" name="pin11H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11I" name="pin11I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin11J" name="pin11J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin11J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12A" name="pin12A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12B" name="pin12B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12C" name="pin12C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12D" name="pin12D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12E" name="pin12E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12F" name="pin12F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12G" name="pin12G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12H" name="pin12H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12I" name="pin12I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin12J" name="pin12J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin12J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13A" name="pin13A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13B" name="pin13B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13C" name="pin13C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13D" name="pin13D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13E" name="pin13E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13F" name="pin13F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13G" name="pin13G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13H" name="pin13H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13I" name="pin13I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin13J" name="pin13J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin13J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14A" name="pin14A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14B" name="pin14B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14C" name="pin14C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14D" name="pin14D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14E" name="pin14E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14F" name="pin14F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14G" name="pin14G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14H" name="pin14H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14I" name="pin14I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin14J" name="pin14J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin14J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15A" name="pin15A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15B" name="pin15B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15C" name="pin15C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15D" name="pin15D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15E" name="pin15E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15F" name="pin15F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15G" name="pin15G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15H" name="pin15H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15I" name="pin15I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin15J" name="pin15J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin15J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16A" name="pin16A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16B" name="pin16B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16C" name="pin16C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16D" name="pin16D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16E" name="pin16E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16F" name="pin16F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16G" name="pin16G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16H" name="pin16H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16I" name="pin16I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin16J" name="pin16J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin16J"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17A" name="pin17A" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17A"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17B" name="pin17B" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17B"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17C" name="pin17C" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17C"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17D" name="pin17D" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17D"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17E" name="pin17E" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17E"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17F" name="pin17F" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17F"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17G" name="pin17G" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17G"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17H" name="pin17H" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17H"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17I" name="pin17I" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17I"/>
+        </breadboardView>
+      </views>
+    </connector>
+    <connector id="pin17J" name="pin17J" type="female">
+      <description>breadboard socket</description>
+      <views>
+        <breadboardView>
+          <p layer="breadboardbreadboard" svgId="pin17J"/>
+        </breadboardView>
+      </views>
+    </connector>
+  </connectors>
+  <buses>
+    <bus id="bus1A-E">
+      <nodeMember connectorId="pin1A"/>
+      <nodeMember connectorId="pin1B"/>
+      <nodeMember connectorId="pin1C"/>
+      <nodeMember connectorId="pin1D"/>
+      <nodeMember connectorId="pin1E"/>
+    </bus>
+    <bus id="bus1F-J">
+      <nodeMember connectorId="pin1F"/>
+      <nodeMember connectorId="pin1G"/>
+      <nodeMember connectorId="pin1H"/>
+      <nodeMember connectorId="pin1I"/>
+      <nodeMember connectorId="pin1J"/>
+    </bus>
+    <bus id="bus2A-E">
+      <nodeMember connectorId="pin2A"/>
+      <nodeMember connectorId="pin2B"/>
+      <nodeMember connectorId="pin2C"/>
+      <nodeMember connectorId="pin2D"/>
+      <nodeMember connectorId="pin2E"/>
+    </bus>
+    <bus id="bus2F-J">
+      <nodeMember connectorId="pin2F"/>
+      <nodeMember connectorId="pin2G"/>
+      <nodeMember connectorId="pin2H"/>
+      <nodeMember connectorId="pin2I"/>
+      <nodeMember connectorId="pin2J"/>
+    </bus>
+    <bus id="bus3A-E">
+      <nodeMember connectorId="pin3A"/>
+      <nodeMember connectorId="pin3B"/>
+      <nodeMember connectorId="pin3C"/>
+      <nodeMember connectorId="pin3D"/>
+      <nodeMember connectorId="pin3E"/>
+    </bus>
+    <bus id="bus3F-J">
+      <nodeMember connectorId="pin3F"/>
+      <nodeMember connectorId="pin3G"/>
+      <nodeMember connectorId="pin3H"/>
+      <nodeMember connectorId="pin3I"/>
+      <nodeMember connectorId="pin3J"/>
+    </bus>
+    <bus id="bus4A-E">
+      <nodeMember connectorId="pin4A"/>
+      <nodeMember connectorId="pin4B"/>
+      <nodeMember connectorId="pin4C"/>
+      <nodeMember connectorId="pin4D"/>
+      <nodeMember connectorId="pin4E"/>
+    </bus>
+    <bus id="bus4F-J">
+      <nodeMember connectorId="pin4F"/>
+      <nodeMember connectorId="pin4G"/>
+      <nodeMember connectorId="pin4H"/>
+      <nodeMember connectorId="pin4I"/>
+      <nodeMember connectorId="pin4J"/>
+    </bus>
+    <bus id="bus5A-E">
+      <nodeMember connectorId="pin5A"/>
+      <nodeMember connectorId="pin5B"/>
+      <nodeMember connectorId="pin5C"/>
+      <nodeMember connectorId="pin5D"/>
+      <nodeMember connectorId="pin5E"/>
+    </bus>
+    <bus id="bus5F-J">
+      <nodeMember connectorId="pin5F"/>
+      <nodeMember connectorId="pin5G"/>
+      <nodeMember connectorId="pin5H"/>
+      <nodeMember connectorId="pin5I"/>
+      <nodeMember connectorId="pin5J"/>
+    </bus>
+    <bus id="bus6A-E">
+      <nodeMember connectorId="pin6A"/>
+      <nodeMember connectorId="pin6B"/>
+      <nodeMember connectorId="pin6C"/>
+      <nodeMember connectorId="pin6D"/>
+      <nodeMember connectorId="pin6E"/>
+    </bus>
+    <bus id="bus6F-J">
+      <nodeMember connectorId="pin6F"/>
+      <nodeMember connectorId="pin6G"/>
+      <nodeMember connectorId="pin6H"/>
+      <nodeMember connectorId="pin6I"/>
+      <nodeMember connectorId="pin6J"/>
+    </bus>
+    <bus id="bus7A-E">
+      <nodeMember connectorId="pin7A"/>
+      <nodeMember connectorId="pin7B"/>
+      <nodeMember connectorId="pin7C"/>
+      <nodeMember connectorId="pin7D"/>
+      <nodeMember connectorId="pin7E"/>
+    </bus>
+    <bus id="bus7F-J">
+      <nodeMember connectorId="pin7F"/>
+      <nodeMember connectorId="pin7G"/>
+      <nodeMember connectorId="pin7H"/>
+      <nodeMember connectorId="pin7I"/>
+      <nodeMember connectorId="pin7J"/>
+    </bus>
+    <bus id="bus8A-E">
+      <nodeMember connectorId="pin8A"/>
+      <nodeMember connectorId="pin8B"/>
+      <nodeMember connectorId="pin8C"/>
+      <nodeMember connectorId="pin8D"/>
+      <nodeMember connectorId="pin8E"/>
+    </bus>
+    <bus id="bus8F-J">
+      <nodeMember connectorId="pin8F"/>
+      <nodeMember connectorId="pin8G"/>
+      <nodeMember connectorId="pin8H"/>
+      <nodeMember connectorId="pin8I"/>
+      <nodeMember connectorId="pin8J"/>
+    </bus>
+    <bus id="bus9A-E">
+      <nodeMember connectorId="pin9A"/>
+      <nodeMember connectorId="pin9B"/>
+      <nodeMember connectorId="pin9C"/>
+      <nodeMember connectorId="pin9D"/>
+      <nodeMember connectorId="pin9E"/>
+    </bus>
+    <bus id="bus9F-J">
+      <nodeMember connectorId="pin9F"/>
+      <nodeMember connectorId="pin9G"/>
+      <nodeMember connectorId="pin9H"/>
+      <nodeMember connectorId="pin9I"/>
+      <nodeMember connectorId="pin9J"/>
+    </bus>
+    <bus id="bus10A-E">
+      <nodeMember connectorId="pin10A"/>
+      <nodeMember connectorId="pin10B"/>
+      <nodeMember connectorId="pin10C"/>
+      <nodeMember connectorId="pin10D"/>
+      <nodeMember connectorId="pin10E"/>
+    </bus>
+    <bus id="bus10F-J">
+      <nodeMember connectorId="pin10F"/>
+      <nodeMember connectorId="pin10G"/>
+      <nodeMember connectorId="pin10H"/>
+      <nodeMember connectorId="pin10I"/>
+      <nodeMember connectorId="pin10J"/>
+    </bus>
+    <bus id="bus11A-E">
+      <nodeMember connectorId="pin11A"/>
+      <nodeMember connectorId="pin11B"/>
+      <nodeMember connectorId="pin11C"/>
+      <nodeMember connectorId="pin11D"/>
+      <nodeMember connectorId="pin11E"/>
+    </bus>
+    <bus id="bus11F-J">
+      <nodeMember connectorId="pin11F"/>
+      <nodeMember connectorId="pin11G"/>
+      <nodeMember connectorId="pin11H"/>
+      <nodeMember connectorId="pin11I"/>
+      <nodeMember connectorId="pin11J"/>
+    </bus>
+    <bus id="bus12A-E">
+      <nodeMember connectorId="pin12A"/>
+      <nodeMember connectorId="pin12B"/>
+      <nodeMember connectorId="pin12C"/>
+      <nodeMember connectorId="pin12D"/>
+      <nodeMember connectorId="pin12E"/>
+    </bus>
+    <bus id="bus12F-J">
+      <nodeMember connectorId="pin12F"/>
+      <nodeMember connectorId="pin12G"/>
+      <nodeMember connectorId="pin12H"/>
+      <nodeMember connectorId="pin12I"/>
+      <nodeMember connectorId="pin12J"/>
+    </bus>
+    <bus id="bus13A-E">
+      <nodeMember connectorId="pin13A"/>
+      <nodeMember connectorId="pin13B"/>
+      <nodeMember connectorId="pin13C"/>
+      <nodeMember connectorId="pin13D"/>
+      <nodeMember connectorId="pin13E"/>
+    </bus>
+    <bus id="bus13F-J">
+      <nodeMember connectorId="pin13F"/>
+      <nodeMember connectorId="pin13G"/>
+      <nodeMember connectorId="pin13H"/>
+      <nodeMember connectorId="pin13I"/>
+      <nodeMember connectorId="pin13J"/>
+    </bus>
+    <bus id="bus14A-E">
+      <nodeMember connectorId="pin14A"/>
+      <nodeMember connectorId="pin14B"/>
+      <nodeMember connectorId="pin14C"/>
+      <nodeMember connectorId="pin14D"/>
+      <nodeMember connectorId="pin14E"/>
+    </bus>
+    <bus id="bus14F-J">
+      <nodeMember connectorId="pin14F"/>
+      <nodeMember connectorId="pin14G"/>
+      <nodeMember connectorId="pin14H"/>
+      <nodeMember connectorId="pin14I"/>
+      <nodeMember connectorId="pin14J"/>
+    </bus>
+    <bus id="bus15A-E">
+      <nodeMember connectorId="pin15A"/>
+      <nodeMember connectorId="pin15B"/>
+      <nodeMember connectorId="pin15C"/>
+      <nodeMember connectorId="pin15D"/>
+      <nodeMember connectorId="pin15E"/>
+    </bus>
+    <bus id="bus15F-J">
+      <nodeMember connectorId="pin15F"/>
+      <nodeMember connectorId="pin15G"/>
+      <nodeMember connectorId="pin15H"/>
+      <nodeMember connectorId="pin15I"/>
+      <nodeMember connectorId="pin15J"/>
+    </bus>
+    <bus id="bus16A-E">
+      <nodeMember connectorId="pin16A"/>
+      <nodeMember connectorId="pin16B"/>
+      <nodeMember connectorId="pin16C"/>
+      <nodeMember connectorId="pin16D"/>
+      <nodeMember connectorId="pin16E"/>
+    </bus>
+    <bus id="bus16F-J">
+      <nodeMember connectorId="pin16F"/>
+      <nodeMember connectorId="pin16G"/>
+      <nodeMember connectorId="pin16H"/>
+      <nodeMember connectorId="pin16I"/>
+      <nodeMember connectorId="pin16J"/>
+    </bus>
+    <bus id="bus17A-E">
+      <nodeMember connectorId="pin17A"/>
+      <nodeMember connectorId="pin17B"/>
+      <nodeMember connectorId="pin17C"/>
+      <nodeMember connectorId="pin17D"/>
+      <nodeMember connectorId="pin17E"/>
+    </bus>
+    <bus id="bus17F-J">
+      <nodeMember connectorId="pin17F"/>
+      <nodeMember connectorId="pin17G"/>
+      <nodeMember connectorId="pin17H"/>
+      <nodeMember connectorId="pin17I"/>
+      <nodeMember connectorId="pin17J"/>
+    </bus>
+  </buses>
+</module>

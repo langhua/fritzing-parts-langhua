@@ -216,6 +216,8 @@ SHEETS = {
     ]),
     "breadboards": ("面包板 / 万能板", 4, [
         ("SYB-118", "SYB-118"),
+        # ★ 2026-12-18 加：**迷你面包板 170 点**（T 节点小板的载体 ✓）
+        ("SYB-170", "SYB-170"),
         ("Perfboard-80x20-27x6", "Perfboard 80x20"),
         ("Perfboard-70x30-23x10", "Perfboard 70x30"),
         ("Perfboard-60x40-19x14", "Perfboard 60x40"),
