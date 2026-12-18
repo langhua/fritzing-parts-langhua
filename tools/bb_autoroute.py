@@ -56,30 +56,38 @@ ROW_HOLES = {"Z": 9.0, "Y": 18.0, "J": 45.0, "I": 54.0, "H": 63.0, "G": 72.0, "F
 
 
 def board_buses(fzz):
-    """板子部件的孔集 ＋ 每条 bus（同一块铜片）= `([hole…], [{hole…}…])` ✓（与 bb_probe 同一口径）"""
+    """板子部件的孔集 ＋ 每条 bus（同一块铜片）= `([hole…], [{hole…}…])` ✓（与 bb_probe 同一口径）
+
+    ⚠ 一次只算**一块**板：多块板（系统总图那种）孔名会重名、坐标还各自平移 ⇒ 直接拒绝 ✓
+    """
     root = BP.read_fz(fzz)
+    found = []
     for e in root.iter("instance"):
         mid = (e.get("moduleIdRef") or "")
         if mid.startswith("Wire") or "LogoText" in mid:
             continue
         if "breadboard" in mid.lower() and \
                 BP.child(BP.child(e, "views"), "breadboardView") is not None:
-            bpath = BP.resolve_fzp(e.get("path"))
-            broot = ET.parse(bpath).getroot()
-            holes = {c.get("id") for c in broot.iter("connector")
-                     if re.fullmatch(r"pin\w+", c.get("id") or "")}
-            buses = []
-            for bus in broot.iter("bus"):
-                mem = set()
-                for d in bus.iter():
-                    if d is bus:
-                        continue
-                    mem |= {v for k, v in d.attrib.items()
-                            if k in ("id", "connectorId", "connector", "member") and v in holes}
-                if mem:
-                    buses.append(mem)
-            return holes, buses
-    raise SystemExit("✗ 这张图里没有面包板实例 ✗")
+            found.append(e)
+    if not found:
+        raise SystemExit("✗ 这张图里没有面包板实例 ✗")
+    if len(found) > 1:
+        raise ValueError("这张图里有 %d 块面包板 —— 本工具一次只算一块 ✗" % len(found))
+    bpath = BP.resolve_fzp(found[0].get("path"))
+    broot = ET.parse(bpath).getroot()
+    holes = {c.get("id") for c in broot.iter("connector")
+             if re.fullmatch(r"pin\w+", c.get("id") or "")}
+    buses = []
+    for bus in broot.iter("bus"):
+        mem = set()
+        for d in bus.iter():
+            if d is bus:
+                continue
+            mem |= {v for k, v in d.attrib.items()
+                    if k in ("id", "connectorId", "connector", "member") and v in holes}
+        if mem:
+            buses.append(mem)
+    return holes, buses
 
 
 def build_grid(off=(0.0, 0.0)):
@@ -116,7 +124,7 @@ def cross_here(a, b, p, q):
 
 def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
     links, plugged = BC.load(fzz)
-    off = BC.board_off(fzz)
+    off = BC.board_off(fzz, quiet=True)
     boxes = BC.part_boxes(fzz)
     holes, buses = board_buses(fzz)
 
@@ -289,7 +297,7 @@ def evaluate(fzz, pts, start_ref, end_ref):
     ⇒ (代价, 长度, 拐弯, 交叉, 穿本体?, 压到的已占孔列表, 压到的空孔数)
     """
     links, plugged = BC.load(fzz)
-    off = BC.board_off(fzz)
+    off = BC.board_off(fzz, quiet=True)
     boxes = BC.part_boxes(fzz)
     holes, _buses = board_buses(fzz)
     drop = {id(lk) for lk in links
@@ -340,7 +348,11 @@ def check(fzz, tol=8.0, max_pairs=60):
       每根线都拿 `evaluate()`（同一套代价）跟 `solve()` 的最优解比，`现在 − 最优 > tol` 就点名。
     返回 (被点名的列表, 扫过的根数)。
     """
-    holes, _buses = board_buses(fzz)
+    try:
+        holes, _buses = board_buses(fzz)
+    except ValueError as exc:
+        print("⚠ %s ⇒ 跳过 ✓" % exc)
+        return [], 0
     if len(holes) < 800:
         print("⚠ 这块板只有 %d 颗孔（不是 830 那块）⇒ 栅格/行距不适用，跳过 ✓" % len(holes))
         return [], 0
