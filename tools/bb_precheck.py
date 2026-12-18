@@ -655,6 +655,33 @@ def main(argv):
     if box9_miss:
         print("   ⚠ ⑨ 量不到本体框 %d 件（不算违规 ✓）：%s"
               % (len(box9_miss), ", ".join(box9_miss[:6])))
+    # ★★ ⑩ 一颗孔只能插一样东西（2026-12-19 加 ✓，用户"面包板的每个孔，只允许接一根线啊"点出来的 ✗）
+    #   ④ 只管"件脚 vs 件脚"、`bb_compare` 的 bad_end 只管"线端点落在别人脚上（且不是自己端点）"
+    #   ⇒ 「**同一颗孔里既插了件脚、又接了导线端点**」谁都不报 ✗✗（实测：屏那张 8 颗全中 ✗）。
+    #   实物上：一个孔只有一个弹片位置 ⇒ 只能**一根脚或一根线** ✓。
+    #   正解 = 同一 5 孔铜片的**另一颗孔**（例如件脚插 row J、导线插同列 row F ✓）。
+    wh = {}
+    for e in sroot.iter("instance"):
+        if not (e.get("moduleIdRef") or "").startswith("Wire"):
+            continue
+        wt = (e.findtext("title") or "").strip()
+        for cm in e.iter("connector"):
+            for c in cm.iter("connect"):
+                if (c.get("layer") or "") == "breadboardbreadboard":
+                    # ★ 用 set：老图里同一个 `connector1` 块可能**重复写了两遍**（116 就是 ✓）
+                    #   ⇒ 那不是"两根线"，别误报 ✓
+                    wh.setdefault(c.get("connectorId"), set()).add(
+                        "%s.%s" % (wt, cm.get("connectorId")))
+    wh = {h: sorted(v) for h, v in wh.items()}
+    mixed = sorted(set(dup) & set(wh))
+    wdup = sorted(h for h, v in wh.items() if len(v) > 1)
+    ok &= rep("⑩", "一颗孔只插一样东西（件脚 与 导线端点 不能同一个孔 ✓）", mixed + wdup,
+              "；".join("%s←%s + %s" % (h, "+".join(dup.get(h, [])), "+".join(wh.get(h, [])))
+                        for h in mixed[:6]) +
+              ("；" + "，".join("%s←%s" % (h, "+".join(wh[h])) for h in wdup[:4]) if wdup else ""))
+    if mixed or wdup:
+        print("      —— ✗ 实物插不进去（一个孔只有一根弹片）⇒ 端点挪到**同一 5 孔铜片**的另一颗孔"
+              "（例：件脚插 row J、导线插同列 row F ✓）")
     print("⇒ %s **%s**" % ("✓" if ok else "✗",
                           "允许布线（摆位到位 ✓）" if ok else
                           "不准布线（先把脚落到孔上／把重叠的挪开 —— §A.4／§A.5 ✗）"))
