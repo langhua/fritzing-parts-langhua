@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 161 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 160 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（165 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（164 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -135,7 +135,6 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | BAT54C-Ada7510 | **BAT54C 双管共阴钳位板**（= `SOT23-Adapter-7510` ＋ 板上已焊 `BAT54C`（SOT-23，丝印 `KL3`）；**整体件**；7.5×10mm；孔位与 `BAT54-Ada7510` **逐字节相同** ⇒ 换件不挪位；`connector0`=丝印 `1`=`A1`、`connector1`=丝印 `2`=`A2`、`connector2`=丝印 `3`=`K`（共用阴极）✓ 一颗同时钳两个节点） | `fzpz/BAT54C-Ada7510.fzpz` |
 | PMOS-Ada7510 | **P 沟道 MOS 转接板**（= SOT23-Adapter-7510 ＋ 板上已焊一颗 SOT-23 P-MOS；**整体件**；7.5×10mm；connector0=丝印 1=**G**、connector1=丝印 2=**S**、connector2=丝印 3=**D**，与 Fritzing 核心件 SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD **同号同义** ✓）。原理图符号**逐字沿用 Fritzing 核心件**（CC-BY-SA 3.0，见 svg/_assets/LICENSE-pmos_pchannel_core.txt）；面包板/PCB 按转接板外形自绘 ✓。★ 典型用法：S=电源进线、D=板内 5V、G 经 100 kΩ 到 GND ⇒ 压降 <5 mV 的**防倒灌** | `fzpz/PMOS-Ada7510.fzpz` |
 | CH213 | **理想二极管芯片**（沁恒 `CH213` 家族，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ 件名取**家族名 `CH213`**（2026-12-14 用户："改成 CH213 吧，通用些"）⇒ `CH213C/D/E/F/K` 都用这一件；具体某颗的型号自己记在草图上。★ 防倒灌就用这件 ✓ | `fzpz/CH213.fzpz` |
-| PPTC-0.5A-1206 | **自恢复保险丝（PPTC / polyfuse）0.5 A，1206 贴片**：Ihold 0.5 A、Itrip 1.0 A（典型 2×）、Vmax 6 V 档；1206 通用 land（焊盘 1.15×1.80、中心距 2.95）；面包板 = 绿色转接板 2 针；原理图 = 电阻框 + 斜线带尾巴（PTC 画法）。像素链配电板每路 0.5 A 限流用 | `fzpz/PPTC-0.5A-1206.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |

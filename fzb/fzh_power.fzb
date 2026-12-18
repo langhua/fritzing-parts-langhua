@@ -114,15 +114,5 @@
         <instance moduleIdRef="Li300mAh-1.25-SMD_48518d54a67ea743b3828b1dbb568ec1_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/Li300mAh-1.25-SMD_48518d54a67ea743b3828b1dbb568ec1_1.fzp">
             <views/>
         </instance>
-        <instance moduleIdRef="__spacer__" modelIndex="3" path="过流保护（自恢复保险丝）">
-        <views>
-            <iconView layer="icon">
-                <geometry z="-1" x="-1" y="-1"/>
-            </iconView>
-        </views>
-        </instance>
-        <instance moduleIdRef="PPTC-0.5A-1206" path="C:/Users/huaru/Documents/Fritzing/parts/user/PPTC-0.5A-1206.fzp">
-            <views/>
-        </instance>
     </instances>
 </module>
