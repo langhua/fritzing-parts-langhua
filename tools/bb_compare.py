@@ -492,6 +492,71 @@ def _apply(m, x, y):
     return (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])
 
 
+def _path_pts(d):
+    """svg `path/@d` → 点的**绝对**坐标（M/L/H/V/C/S/Q/T/A/Z ＋ 小写相对指令 ✓）。
+
+    ★ 2026-12-19 修：以前把 `d` 里**所有数字**成对当绝对坐标塞进包围盒 ✗ —— 相对指令
+      （`l-99.8,0` 之类，电阻的 `Shadow` 路径里就有）会算出负坐标 ✗ ⇒ 实测 `R100` 的盒子
+      左边多出 **10 单位**（真身从 62 起，盒子里写 52.7 ✗）⇒ 挡住了「col 6 竖下来」的判断 ✗。
+    """
+    toks = re.findall(r"[MmLlHhVvCcSsQqTtAaZz]|-?\d*\.?\d+(?:[eE][-+]?\d+)?", d or "")
+    out = []
+    x = y = sx = sy = 0.0
+    cmd = None
+    i = 0
+
+    def num():
+        nonlocal i
+        v = float(toks[i])
+        i += 1
+        return v
+
+    while i < len(toks):
+        t = toks[i]
+        if t.isalpha():
+            cmd = t
+            i += 1
+            if cmd in "Zz":
+                x, y = sx, sy
+                out.append((x, y))
+                continue
+        if cmd is None:
+            break
+        rel, c = cmd.islower(), cmd.upper()
+        if c == "M":
+            nx, ny = num(), num()
+            x, y = (x + nx, y + ny) if rel else (nx, ny)
+            sx, sy = x, y
+            out.append((x, y))
+            cmd = "l" if rel else "L"
+        elif c == "L":
+            nx, ny = num(), num()
+            x, y = (x + nx, y + ny) if rel else (nx, ny)
+            out.append((x, y))
+        elif c == "H":
+            nx = num()
+            x = x + nx if rel else nx
+            out.append((x, y))
+        elif c == "V":
+            ny = num()
+            y = y + ny if rel else ny
+            out.append((x, y))
+        elif c in ("C", "S", "Q", "T"):
+            n = {"C": 6, "S": 4, "Q": 4, "T": 4}[c]
+            vs = [num() for _ in range(n)]
+            for k in range(0, n, 2):
+                out.append((x + vs[k] if rel else vs[k], y + vs[k + 1] if rel else vs[k + 1]))
+            x, y = out[-1]
+        elif c == "A":
+            vs = [num() for _ in range(7)]
+            x = x + vs[5] if rel else vs[5]
+            y = y + vs[6] if rel else vs[6]
+            out.append((x, y))
+        else:
+            i += 1
+    return out
+
+
 def _local_bbox(sroot):
     """svg 里所有图元（含嵌套 transform ✓）的坐标包围盒（局部单位 ✓）"""
     pts = []
@@ -524,9 +589,8 @@ def _local_bbox(sroot):
                 for x, y in ((g("x1"), g("y1")), (g("x2"), g("y2"))):
                     pts.append(_apply(m2, x, y))
         elif t == "path":
-            v = nums(el.get("d") or "")
-            for i in range(0, len(v) - 1, 2):
-                pts.append(_apply(m2, v[i], v[i + 1]))
+            for px, py in _path_pts(el.get("d")):
+                pts.append(_apply(m2, px, py))
         for c in el:
             walk(c, m2)
 
