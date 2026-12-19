@@ -45,6 +45,78 @@ COLOR_NAME = {"#404040": "GND(黑)", "#cc1414": "5V(红)", "#418dd9": "DATA_IN(�
               "#fa50e6": "COIL_B(粉)", "#999999": "灰", "#ffffff": "白",
               "#fff800": "黄", "#a37911": "赭"}
 
+# ── 「出脚短段」（2026-12-19 用户定 ✓；规则正文 = 库仓 `docs/breadboard-routing-rules.md` **A14**）──
+#   用户原话：「我有个猜想，你是在用画 PCB 板的方式画面包板。**面包板不用这么画，即不用先画一个
+#   短线以离开芯片或元件，面包板直接画就行**」✓
+#   ⇒ 跳线从孔里出来**直接走** ✓（沿这颗孔所在铜片的走向 ✓）；**不许**先走一小段（< 一孔距）再拐 ✗
+#     —— 那一段唯一的作用是"绕开焊盘"，而面包板上**孔就是端子**（铜片在板子下面 ✓），
+#        它从**空孔上方跨过去**完全没问题 ✓（只有**接了线的孔**才不许被盖 ✓ = 遮挡那条 ✓）。
+#   ★ 唯一例外：沿走向的**相邻孔被占用**（插了脚 / 接了线 ✓）⇒ 必须先让开 ✓
+#     （例：`CHAIN_DATA` 从 `53J` 出发、正下方 `53F` 是 J3 的脚 ✓）。
+#   ★ 只报告、不当闸门（先看几版实测再决定要不要收紧 ✓）。
+_RAIL_ROWS = ("X", "W", "Y", "Z")            # 这 4 行是电源轨 ⇒ 铜片**横向** ✓（其余 = 列孔、竖向 ✓）
+#   ★ 「短段」阈值 **5.4 单位 = 0.6 孔距**（孔距 9 ✓）：实测全仓的"出脚脚"都是 **4.5**（= 半格 ✓），
+#     而最短的真走线段是 **8.0** ⇒ 取 5.4 正好落在中间 ✓（8.0/8.99 那些不算 ✓）
+_STUB_LEN = 5.4
+_GROUP = {"A": "ABCDE", "B": "ABCDE", "C": "ABCDE", "D": "ABCDE", "E": "ABCDE",
+          "F": "FGHIJ", "G": "FGHIJ", "H": "FGHIJ", "I": "FGHIJ", "J": "FGHIJ"}
+
+
+def _blocked_ahead(hid, row, col, body, occupied):
+    """"让开"必要吗 ✓：stub 之后线要往 `body`（向量）那边走 ⇒ 那一侧的**同一条铜片**上有被占用的孔吗 ✓
+
+    ★ 方向必须按线自己要去的那边看 ✓ —— 例：`8E` 那条铜片（`A…E` 行）里 `8C` 插着 nano 的脚，
+      但线是**往上**（进上半区 `F…J`）走的 ⇒ 不算被挡 ⇒ 出脚短段照样报 ✓；
+      而 `53J` 那条铜片的 `53F` 是 J3 的脚、线正是要**往下**走 ⇒ 让开是必须的 ✓。
+    """
+    if row in _RAIL_ROWS:
+        if abs(body[0]) < 1e-9:
+            return False
+        step = 1 if body[0] > 0 else -1
+        rng = range(col + step, 62, step) if step > 0 else range(col + step, 0, step)
+        return any("pin%d%s" % (c, row) in occupied for c in rng)
+    if abs(body[1]) < 1e-9:                 # 线往横向走 ⇒ 不是"沿铜片走"⇒ 谈不上被挡 ✓
+        return False
+    g = _GROUP[row]
+    i = g.index(row) + (-1 if body[1] > 0 else 1)      # y 越大越往下 ⇒ 组里下标越小 ✓
+    while 0 <= i < 5:
+        if "pin%d%s" % (col, g[i]) in occupied:
+            return True
+        i += -1 if body[1] > 0 else 1
+    return False
+
+
+def stub_ends(lk, occupied, off=(0.0, 0.0)):
+    """`lk` 两头的「出脚短段」⇒ [(孔, 长度), …]（见上面那段口径 ✓）"""
+    if len(lk.segs) < 2:
+        return []
+    pts = lk.pts
+    if len(pts) < 3:
+        return []
+    out = []
+    for p, q, b in ((pts[0], pts[1], pts[2]), (pts[-1], pts[-2], pts[-3])):
+        ln = math.hypot(q[0] - p[0], q[1] - p[1])
+        if ln >= _STUB_LEN:                         # 一孔距量级的"真走线段" ⇒ 不是出脚脚 ✓
+            continue
+        hid = next((h for h, _mi in lk.holes
+                    if abs(hole_xy(h, off)[0] - p[0]) < 0.6
+                    and abs(hole_xy(h, off)[1] - p[1]) < 0.6), None)
+        if hid is None:                             # 起点是元件脚（不是孔）⇒ 本尺子不管 ✓
+            continue
+        m = re.fullmatch(r"pin(\d+)([A-Z])", hid)
+        if not m:
+            continue
+        col, row = int(m.group(1)), m.group(2)
+        horiz = abs(q[0] - p[0]) > abs(q[1] - p[1])
+        perp = (not horiz) if row in _RAIL_ROWS else horiz
+        if not perp:                                # 沿铜片走向出来的 ⇒ 正常 ✓
+            continue
+        body = (b[0] - q[0], b[1] - q[1])           # stub 之后线往哪边走 ✓
+        if _blocked_ahead(hid, row, col, body, occupied):
+            continue
+        out.append((hid, ln))
+    return out
+
 
 def tag(e):
     return e.tag.split("}")[-1]
@@ -752,6 +824,10 @@ def metrics(links, plugged, fzz=None, verbose=False):
             if point_seg_dist(mid, c, d) < NEAR_DIST or point_seg_dist(c, a, b) < NEAR_DIST:
                 crowd += 1
     dup = sorted(h for h, n in ends.items() if n > 1)
+    # 「出脚短段」（A14 ✓）：只报告 ✓
+    stubs = []
+    for lk in links:
+        stubs += stub_ends(lk, watch, off)
     # ★ 「斜线段数」（2026-09-26 用户美学 ✓）：正交（水平/垂直）的线好看 ✓、斜线不好看 ✗
     # ★ 2026-09-27 加**抖动容差** ✓（用户定：「把容差加上，其它不动，一次只改一个问题」✓）：
     #   原先判据是**零容差**（`> 1e-6` ✗）⇒ 手画的线常见的 0.01~0.14 单位（0.003~0.04mm ✗）
@@ -793,7 +869,7 @@ def metrics(links, plugged, fzz=None, verbose=False):
         "hidden": hidden, "bad_end": bad_end, "plugged": len(plugged),
         "crowd": crowd / max(1, len(segs)), "cross_pairs": cross_pairs,
         "diag": len(diag), "touch": t_touches, "part_hits": part_hits,
-        "per_wire": per_wire,
+        "per_wire": per_wire, "stub": stubs,
     }
     return m
 
@@ -830,6 +906,9 @@ def show(path, links, plugged, m, detail=False, tagv=""):
     if m["hidden"]:
         print("    [!] 引线遮挡了接线孔 ✗: %s"
               % ", ".join("%s(%.0f%%)" % (h, f * 100) for h, f in sorted(m["hidden"].items())))
+    if m.get("stub"):
+        print("    [·] 出脚短段 %d 处 ✓（报告；A14 = 孔里出来该直接走）: %s"
+              % (len(m["stub"]), ", ".join("%s(%.1f)" % x for x in m["stub"])))
     if detail:
         for lk in sorted([x for x in links if not x.legend],
                          key=lambda l: (l.color, sorted(x[0] for x in l.holes))):
