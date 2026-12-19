@@ -24,6 +24,7 @@ r"""面包板跳线的**自动选孔 ＋ 自动走线**（正交栅格 A\* ✓�
 `--net=<名>` 只是给报告加个标题，不影响结果。
 """
 import argparse
+import bisect
 import heapq
 import math
 import os
@@ -38,7 +39,7 @@ import bb_probe as BP            # noqa: E402
 
 TURN = 10.0                      # 一个 90° 拐弯 = 10 单位（≈2.8 mm 的"难看"折价 ✓）
 CROSS = 40.0                     # 跟一根已布线交叉 = 40 单位
-CROSS_PRIOR = 400.0              # ★ 2026-12-19：**顺序布线**时，后布的线去交叉"先布好的"（模型布的）= 400
+CROSS_PRIOR = 60.0               # ★ 2026-12-19：**顺序布线**时，后布的线去交叉"先布好的"（模型布的）= 60
                                  #   ⇒ 先布的说了算；后布的宁可绕远也别交叉 ✓（用户：「应该先布线
                                  #     11B-19H，然后 6A-43H 自然会换个走法」✓）
 #   ★ 2026-12-19 调过：原来写 400 ⇒ 为了躲开**一个**交叉宁可多绕 100 单位（`la` 版 RELAY 那根
@@ -60,6 +61,29 @@ HOLE_PEN = 0.05                  # 压到一颗**没用过**的孔 = 0.05 单位
 ROW_HOLES = {"Z": 9.0, "Y": 18.0, "J": 45.0, "I": 54.0, "H": 63.0, "G": 72.0, "F": 81.0,
              "E": 108.0, "D": 117.0, "C": 126.0, "B": 135.0, "A": 144.0,
              "X": 171.0, "W": 180.0}
+# ★★ 2026-12-19 用户（手改的 `_la_byHand.fzz`）：「有时候人眼看，使用 **45° 斜线**更清晰明确，
+#   短直线不容易看清」⇒ A* 的邻居里**也加上 45° 斜线**：方向状态 4 → 8，拐弯**按角度**折价
+#   （45° = 半个拐弯 TURN/2 ✓）。斜线只有 `|dx| == |dy|` 才算（栅格间距 4.5/9/13.5 不等 ⇒
+#   得逐对试，见 `_solve_ctx` 里的 `diag` 表 ✓）；斜线照样要过 `seg_hits_box` / `obscures` /
+#   交叉 那几道检查（`bb_compare` 的几何函数本来就吃任意线段 ✓），所以
+#   `bb_compare` 报的「斜线段」只是计数、**不是违规** ✓。
+DIRV = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+DIRSIGN = {(1, 1): 4, (1, -1): 5, (-1, 1): 6, (-1, -1): 7}
+TURNC = [[0.0] * 8 for _ in range(9)]      # 第 9 行（下标 8）= "还没走过" ⇒ 不收拐弯费 ✓
+for _i in range(8):
+    for _j in range(8):
+        _a = math.atan2(DIRV[_i][1], DIRV[_i][0])
+        _b = math.atan2(DIRV[_j][1], DIRV[_j][0])
+        _d = abs(_a - _b)
+        TURNC[_i][_j] = TURN * (min(_d, 2 * math.pi - _d) / (math.pi / 2))
+DIAG = 1.7                       # ★ 斜线的"长度折价"：斜着走 1 单位算 **1.7** ✓
+MAX_POP = 12000                  # A\* 每次最多弹这么多个状态 —— 超了就判"走不通" ✓
+#   （加了 45° 斜线之后方向状态 4→8、邻居也多了 ⇒ 老图里那些**真的走不通**的线会把整个状态空间
+#    摊开，`pixel-breadboard116.fzz` 从 ~1 分钟涨到 10 分钟以上 ✗ ⇒ 加这道闸 ✓）
+#   为什么不是 1.0：那样**每个拐角都会被切掉**（模型会把长线的直角都换成 45° ✗ ——
+#   用户说的是「**有时候**人眼看，使用 45° 斜线更清晰明确」，不是"全部斜线" ✓）。
+#   1.7 的实测效果：`8J→7Z` 那种"小 L 弯"（27 竖直 ＋ 9x9 斜线）49.8 < 正交 L 的 51 ✓；
+#   而"把长线的直角切掉"这种省不了拐弯的 ⇒ 打平 ⇒ **保持直角** ✓（五张图 `--check` 仍 0 超差 ✓）
 
 
 def board_buses(fzz):
@@ -248,6 +272,26 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
             if abs(p[1] - ry) < 1e-6:
                 by_row.setdefault(rn, []).append((h, p))
                 break
+    # 斜线用：孔按 x 排序（二分扫条带 ✓）
+    hp_by_x = sorted(hp.items(), key=lambda kv: kv[1][0])
+    hp_xs = [p[0] for _h, p in hp_by_x]
+    # ★ 45° 斜线邻居表（`|dx| == |dy|` 才算 45°；栅格间距不等 ⇒ 只能逐对试 ✓）
+    diag = {}
+    for i in range(len(xs)):
+        for j in range(len(ys)):
+            nb = []
+            for (sx, sy), nd in DIRSIGN.items():
+                k = 1
+                while 0 <= i + sx * k < len(xs):
+                    ddx = abs(xs[i + sx * k] - xs[i])
+                    if ddx > 13.5:                       # 斜线最长一小格（9）+ 一点余量 ✓
+                        break                            #   —— 30 时分支太多，慢 10 倍 ✗
+                    jj = yi.get(round(ys[j] + sy * ddx, 6))
+                    if jj is not None:
+                        nb.append((i + sx * k, jj, nd))
+                    k += 1
+            if nb:
+                diag[(i, j)] = nb
 
     def cover(a, b):
         """这段线压到了哪些孔（吃/不吃"已占孔"的判据分两档，见下面 ✓）"""
@@ -257,11 +301,21 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
             if abs(9.0 * c - a[0]) <= 2.6:
                 lo, hi = min(a[1], b[1]) - 2.6, max(a[1], b[1]) + 2.6
                 out = [(h, p) for h, p in by_col.get(c, []) if lo <= p[1] <= hi]
-        else:                                             # 横线：只可能压同一行的孔
+        elif abs(a[1] - b[1]) < 1e-9:                     # 横线：只可能压同一行的孔
             lo, hi = min(a[0], b[0]) - 2.6, max(a[0], b[0]) + 2.6
             for rn, ry in ROW_HOLES.items():
                 if abs(a[1] - ry) <= 2.6:
                     out += [(h, p) for h, p in by_row.get(rn, []) if lo <= p[0] <= hi]
+        else:                                             # ★ 斜线：扫条带里的孔（少，用二分 ✓）
+            lo_x, hi_x = min(a[0], b[0]) - 2.6, max(a[0], b[0]) + 2.6
+            lo_y, hi_y = min(a[1], b[1]) - 2.6, max(a[1], b[1]) + 2.6
+            k0 = bisect.bisect_left(hp_xs, lo_x)
+            for k in range(k0, len(hp_xs)):
+                if hp_xs[k] > hi_x:
+                    break
+                h, p = hp_by_x[k]
+                if lo_y <= p[1] <= hi_y:
+                    out.append((h, p))
         return out
 
     edge_cache = {}
@@ -272,7 +326,7 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
         e = edge_cache.get(key)
         if e is None:
             hard = any(BC.seg_hits_box(a, b, box) for _, box in boxes)
-            elen = abs(b[0] - a[0]) + abs(b[1] - a[1])   # 这一小段多长（HUG 按长度罚 ✓）
+            elen = math.hypot(b[0] - a[0], b[1] - a[1])  # 这一小段多长（HUG 按长度罚 ✓；斜线也对 ✓）
             c = 0.0
             for _, p, q in others:
                 if cross_here(a, b, p, q) or BC.seg_overlap(a, b, p, q):
@@ -311,11 +365,15 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
         s, e = hp[sh], hp[eh]
         mine = {sh, eh}
         si, sj, ei, ej = xi[s[0]], yi[s[1]], xi[e[0]], yi[e[1]]
-        best = {(si, sj, 0): 0.0}
+        best = {(si, sj, 8): 0.0}
         prev = {}
-        pq = [(abs(s[0] - e[0]) + abs(s[1] - e[1]), 0.0, si, sj, 0)]
+        pq = [(max(abs(s[0] - e[0]), abs(s[1] - e[1])), 0.0, 0.0, si, sj, 8)]
+        pops = 0
         while pq:
-            f, g, i, j, d = heapq.heappop(pq)
+            pops += 1
+            if pops > MAX_POP:
+                return None, None       # ★ 炸了就放弃（老图里"根本走不通"的那些会把整个状态空间摊开 ✗）
+            f, _nz, g, i, j, d = heapq.heappop(pq)
             if g > best.get((i, j, d), 1e18) + 1e-9:
                 continue
             if (i, j) == (ei, ej):
@@ -326,22 +384,33 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
                 path.reverse()
                 return path, g
             a = (xs[i], ys[j])
-            for di, dj, nd in ((1, 0, 1), (-1, 0, 1), (0, 1, 2), (0, -1, 2)):
-                ni, nj = i + di, j + dj
-                if not (0 <= ni < len(xs) and 0 <= nj < len(ys)):
-                    continue
+            cand = []
+            if i + 1 < len(xs):
+                cand.append((i + 1, j, 0))
+            if i - 1 >= 0:
+                cand.append((i - 1, j, 1))
+            if j + 1 < len(ys):
+                cand.append((i, j + 1, 2))
+            if j - 1 >= 0:
+                cand.append((i, j - 1, 3))
+            cand += diag.get((i, j), ())                 # ★ 45° 斜线（用户要的 ✓）
+            for ni, nj, nd in cand:
                 b = (xs[ni], ys[nj])
                 hard, extra = edge(a, b, mine)
                 if hard:
                     continue
-                step = abs((xs[ni] - xs[i]) if di else (ys[nj] - ys[j]))
-                ng = g + step + extra + (TURN if (d and d != nd) else 0.0)
+                step = math.hypot(xs[ni] - xs[i], ys[nj] - ys[j])
+                if nd >= 4:
+                    step *= DIAG                         # 斜线按折价算 ✓
+                ng = g + step + extra + TURNC[d][nd]
                 k = (ni, nj, nd)
                 if ng < best.get(k, 1e18) - 1e-9:
                     best[k] = ng
                     prev[k] = (i, j, d)
-                    heapq.heappush(pq, (ng + abs(xs[ni] - e[0]) + abs(ys[nj] - e[1]),
-                                        ng, ni, nj, nd))
+                    # ★ `-ng` 作第二关键字：f 打平时**先走深的** ✓（原来比 g 小的先出 ⇒ 像 BFS
+                    #   一样把整片都摊开 ⇒ 加了斜线之后慢 10 倍 ✗；这只改平局的先后、**不改最优解** ✓）
+                    heapq.heappush(pq, (ng + max(abs(xs[ni] - e[0]), abs(ys[nj] - e[1])),
+                                        -ng, ng, ni, nj, nd))
         return None, None
 
     def simplify(path):
@@ -349,9 +418,8 @@ def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
         out = [pts[0]]
         for k in range(1, len(pts) - 1):
             a, b, c = out[-1], pts[k], pts[k + 1]
-            if (abs(a[0] - b[0]) < 1e-9 and abs(b[0] - c[0]) < 1e-9) or \
-               (abs(a[1] - b[1]) < 1e-9 and abs(b[1] - c[1]) < 1e-9):
-                continue
+            if abs((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])) < 1e-9:
+                continue                                 # 共线（含斜线）⇒ 中间那段没拐弯 ✓
             out.append(b)
         out.append(pts[-1])
         return out
@@ -422,8 +490,20 @@ def _eval_path(ctx, pts, mine, others, extra, occupied):
     ln = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs)
     ncross, hits, occl, freehits, cost = 0, False, [], 0, 0.0
     for seg_a, seg_b in segs:
+        # ★ 交叉按**整段**算（✗ 不能按切开的每一小段算：切点正好落在交叉点上会被**算两次** ✗✗
+        #   —— 实测 `la` 的 `CH0` 就是这样被多算 60 分、`--check` 冤枉了它 ✓）
+        for _, p, q in others:
+            if seg_crosses(seg_a, seg_b, p, q):
+                ncross += 1
+                cost += CROSS
+        for p, q, w in extra:                             # 模型先布好的线（交叉 = 重罚 ✓）
+            if seg_crosses(seg_a, seg_b, p, q):
+                ncross += 1
+                cost += w
         for a, b in _split(seg_a, seg_b, xs, ys):
-            elen = abs(b[0] - a[0]) + abs(b[1] - a[1])
+            elen = math.hypot(b[0] - a[0], b[1] - a[1])
+            diag_piece = abs(b[0] - a[0]) > 1e-9 and abs(b[1] - a[1]) > 1e-9
+            cost += elen * (DIAG if diag_piece else 1.0)   # 斜线按折价算 ✓（跟 A* 一致）
             for _, box in boxes:
                 if BC.seg_hits_box(a, b, box):
                     hits = True
@@ -431,16 +511,10 @@ def _eval_path(ctx, pts, mine, others, extra, occupied):
                    box[1] - HUG_D < max(a[1], b[1]) and min(a[1], b[1]) < box[3] + HUG_D:
                     cost += HUG * elen
             for _, p, q in others:
-                if seg_crosses(a, b, p, q):
-                    ncross += 1
-                    cost += CROSS
-                elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+                if BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
                     cost += HUG * elen
-            for p, q, w in extra:                         # 模型先布好的线（交叉 = 重罚 ✓）
-                if seg_crosses(a, b, p, q):
-                    ncross += 1
-                    cost += w
-                elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+            for p, q, w in extra:
+                if BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
                     cost += HUG * elen
             for h, p in hp.items():
                 if h in mine:
@@ -450,7 +524,12 @@ def _eval_path(ctx, pts, mine, others, extra, occupied):
                         occl.append(h)
                     else:
                         freehits += 1
-    cost += ln + TURN * (len(segs) - 1) + HOLE_PEN * freehits
+    for k in range(1, len(segs)):
+        v1 = (segs[k - 1][1][0] - segs[k - 1][0][0], segs[k - 1][1][1] - segs[k - 1][0][1])
+        v2 = (segs[k][1][0] - segs[k][0][0], segs[k][1][1] - segs[k][0][1])
+        ang = abs(math.atan2(v1[0] * v2[1] - v1[1] * v2[0], v1[0] * v2[0] + v1[1] * v2[1]))
+        cost += TURN * (min(ang, math.pi) / (math.pi / 2))   # 拐弯按角度算（45° = 半个 ✓）
+    cost += HOLE_PEN * freehits
     return round(cost, 1), ln, len(segs) - 1, ncross, hits, sorted(set(occl)), freehits
 
 
