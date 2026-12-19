@@ -38,10 +38,17 @@ import bb_probe as BP            # noqa: E402
 
 TURN = 10.0                      # 一个 90° 拐弯 = 10 单位（≈2.8 mm 的"难看"折价 ✓）
 CROSS = 40.0                     # 跟一根已布线交叉 = 40 单位
+CROSS_PRIOR = 400.0              # ★ 2026-12-19：**顺序布线**时，后布的线去交叉"先布好的"（模型布的）= 400
+                                 #   ⇒ 先布的说了算；后布的宁可绕远也别交叉 ✓（用户：「应该先布线
+                                 #     11B-19H，然后 6A-43H 自然会换个走法」✓）
 #   ★ 2026-12-19 调过：原来写 400 ⇒ 为了躲开**一个**交叉宁可多绕 100 单位（`la` 版 RELAY 那根
 #     被推成「先往西过头、再往东回来」的 U 形 ✗ —— 正是用户嫌的那种走法 ✗）。
 #     40 ≈ 4 个拐弯 ⇒「能躲就躲、躲的代价太大就不躲」✓
-HUG = 3.0                        # 贴着元件本体 / 别的线（< HUG_D）一点点折价
+HUG = 0.35                       # 贴着元件本体 / 别的线（< HUG_D）一点点折价 —— ★ 2026-12-19 改成**按长度**
+#   （原来是"每条栅格边 3" ✗ ⇒ ① 跟 `evaluate()` 的"每整段 3"对不上，`--check` 的「现在 − 最优」
+#    被低估十几分 ✗（用户那条 DATA_B 差 8.8 分却一声不响）；② 栅格间距 4.5…27 不等 ⇒ 同样长度
+#    罚得不一样 ✗。现在 `cost += HUG × 这一小段的长度`（≈ 9 单位 3.15，跟原来 3 差不多 ✓）
+#    ⇒ `A*` 与 `evaluate()` 同一套算法 ✓、也跟栅格疏密无关 ✓
 HUG_D = 5.0                      # ★ 2026-12-19 从 2 提到 **5**（= 1.4 mm）：
 #   2 单位太窄 ⇒ 两根线**并排 4.5 单位**（1.27 mm，实物就是挨着）在模型里"不算挤" ✗
 #   ⇒ `la` 版 DATA_B 被建议挪到 `y=49.5`、正好并到 RELAY（row I）旁边 ⇒ 图上像一根粗线 ✗
@@ -122,21 +129,98 @@ def cross_here(a, b, p, q):
     return (-1e-9 <= t < 1.0 - 1e-6) and (-1e-9 <= u <= 1.0 + 1e-9)
 
 
-def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
+def _strip_of(buses, h):
+    """这颗孔所在的那条铜片（= 等价孔集合 ✓）"""
+    for b in buses:
+        if h in b:
+            return b
+    return frozenset([h])
+
+
+def _ctx(fzz):
+    """把一张图读一遍（`solve` / `solve_seq` / `check` 共用这一份 ✓ —— 免得每根线都重读）"""
     links, plugged = BC.load(fzz)
     off = BC.board_off(fzz, quiet=True)
-    boxes = BC.part_boxes(fzz)
     holes, buses = board_buses(fzz)
+    hp = {}
+    for h in holes:
+        p = BC.hole_xy(h, off)
+        if p:
+            hp[h] = p
+    xs, ys = build_grid(off)
+    return dict(links=links, plugged=plugged, boxes=BC.part_boxes(fzz),
+                buses=buses, hp=hp, xs=xs, ys=ys)
 
-    def strip_of(h):
-        for b in buses:
-            if h in b:
-                return b
-        return frozenset([h])
+
+def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
+    """单根：给 (起, 止) 参考孔 ⇒ 返回最优的若干走法 ✓"""
+    return _solve_ctx(_ctx(fzz), start_ref, end_ref, top_k, max_pairs)
+
+
+def solve_seq(fzz, specs, top_k=1, max_pairs=40, ctx=None):
+    r"""★★ 2026-12-19 **顺序布线**（用户：「应该先布线 11B-19H，然后 6A-43H 自然会换个走法」✓）
+
+    一根一根来，**先布的说了算** ✓：第 k 根布线时，前 k−1 根的（模型算出来的）走法已经画在板上 ——
+    ① 它们**占的孔**算"已占"（后来的线不许压 ✗）；② **交叉**它们的走法 ⇒ `CROSS_PRIOR`（400）重罚
+    ⇒ 后来的线宁可绕远、也不会去踩先布好的那根 ✓（这正是"先布简单的、长的自然会让"✓）。
+
+    ★ `specs` 里点名的那些导线 ⇒ **全部先当"不存在"** ✓（它们都会被重布 —— 不能让 SWIO_A 现在
+      占着 row H 的那条老路子去吓唬先布的 DATA_B ✗，不然 DATA_B 又会自己让开 ✓ 就白改了这一版 ✓）。
+
+    `specs` = [(起参考孔, 止参考孔, 名字)]，**按优先级从高到低** ✓。
+    返回 [(name, sh, eh, pts, cost, ln, bends, 交叉数), …]（走路失败的那根 ⇒ pts=None）。
+    """
+    ctx = ctx or _ctx(fzz)
+    links, buses = ctx["links"], ctx["buses"]
+    free = set()
+    for spec in specs:
+        sa, sb = _strip_of(buses, spec[0]), _strip_of(buses, spec[1])
+        for lk in links:
+            hs = [x[0] for x in lk.holes]
+            if len(hs) == 2 and ((hs[0] in sa and hs[1] in sb) or (hs[0] in sb and hs[1] in sa)):
+                free.add(id(lk))
+    out, extra, extra_occ = [], [], set()
+    for spec in specs:
+        name, (start_ref, end_ref) = (spec[2], spec[:2]) if len(spec) > 2 else ("", spec[:2])
+        res, _ns, _ne = _solve_ctx(ctx, start_ref, end_ref, top_k, max_pairs,
+                                   skip_ids=free, extra=extra, extra_occ=extra_occ)
+        if not res:
+            out.append((name, start_ref, end_ref, None, 0.0, 0.0, 0, 0))
+            continue
+        cost, ln, nb, nc, sh, eh, pts = res[0]
+        out.append((name, sh, eh, pts, cost, ln, nb, nc))
+        # 这一根"钉死"：它压到的孔 ＋ 起止孔 ⇒ 后来的线都不许用 ✗
+        for h in (sh, eh):
+            if h in ctx["hp"]:
+                extra_occ.add(h)
+        for a, b in zip(pts[:-1], pts[1:]):
+            extra.append((a, b, CROSS_PRIOR))
+            for h, p in ctx["hp"].items():
+                if h not in extra_occ and BC.obscures(a, b, p) >= BC.OBSCURE_LIMIT:
+                    extra_occ.add(h)
+    return out
+
+
+def _solve_ctx(ctx, start_ref, end_ref, top_k=5, max_pairs=40,
+               skip_ids=(), extra=(), extra_occ=()):
+    """`skip_ids` = 要从"别人"里剔掉的导线（自己那根）
+       `extra` = [(a, b, 罚分)]：模型**已经布好**的线（后来的线交叉它要重罚 ✓）
+       `extra_occ` = 额外的"已占孔"（那些线占掉的孔 ✓）"""
+    links, plugged, boxes = ctx["links"], ctx["plugged"], ctx["boxes"]
+    buses, hp, xs, ys = ctx["buses"], ctx["hp"], ctx["xs"], ctx["ys"]
 
     # 图上已有的那根（起 → 止）导线 ⇒ 忽略 ✓（要算的是"换成哪根"）
-    drop = {id(lk) for lk in links
-            if start_ref in [x[0] for x in lk.holes] and end_ref in [x[0] for x in lk.holes]}
+    #   ★ 按「铜片」认（不是按孔名认 ✗）—— 不然参考孔写 `19H` 而图上是 `19J` 就认不出来 ⇒ 那根线的
+    #     两头孔会被当成"已占"，结果"走不通" ✗（`--seq` 实测踩过 ✓）
+    sa, sb = _strip_of(buses, start_ref), _strip_of(buses, end_ref)
+
+    def _is_ours(lk):
+        hs = [x[0] for x in lk.holes]
+        if len(hs) != 2:
+            return False
+        return (hs[0] in sa and hs[1] in sb) or (hs[0] in sb and hs[1] in sa)
+
+    drop = set(skip_ids) | {id(lk) for lk in links if _is_ours(lk)}
     others, wire_ends = [], set()
     for lk in links:
         if lk.legend or id(lk) in drop:
@@ -144,22 +228,14 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
         for a, b in lk.segs:
             others.append((lk.wids[0], a, b))
         wire_ends |= {x[0] for x in lk.holes}
-    occupied = set(plugged) | wire_ends
-    watch = sorted(occupied)
+    occupied = set(plugged) | wire_ends | set(extra_occ)
 
-    hp = {}
-    for h in holes:
-        p = BC.hole_xy(h, off)
-        if p:
-            hp[h] = p
-
-    starts = [h for h in strip_of(start_ref) if h in hp and h not in occupied]
-    ends = [h for h in strip_of(end_ref) if h in hp and h not in occupied and h not in starts]
+    starts = [h for h in sa if h in hp and h not in occupied]
+    ends = [h for h in sb if h in hp and h not in occupied and h not in starts]
     if not starts or not ends:
         raise SystemExit("✗ 参考孔那条铜片上没有空闲孔（起 %d 个 / 止 %d 个）"
                          % (len(starts), len(ends)))
 
-    xs, ys = build_grid(off)
     xi = {x: i for i, x in enumerate(xs)}
     yi = {y: j for j, y in enumerate(ys)}
 
@@ -196,16 +272,22 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
         e = edge_cache.get(key)
         if e is None:
             hard = any(BC.seg_hits_box(a, b, box) for _, box in boxes)
+            elen = abs(b[0] - a[0]) + abs(b[1] - a[1])   # 这一小段多长（HUG 按长度罚 ✓）
             c = 0.0
             for _, p, q in others:
                 if cross_here(a, b, p, q) or BC.seg_overlap(a, b, p, q):
                     c += CROSS
                 elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
-                    c += HUG
+                    c += HUG * elen
+            for p, q, w in extra:                         # 模型先布好的线：交叉 = 重罚 ✓
+                if cross_here(a, b, p, q) or BC.seg_overlap(a, b, p, q):
+                    c += w
+                elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+                    c += HUG * elen
             for _, box in boxes:
                 if box[0] - HUG_D < max(a[0], b[0]) and min(a[0], b[0]) < box[2] + HUG_D and \
                    box[1] - HUG_D < max(a[1], b[1]) and min(a[1], b[1]) < box[3] + HUG_D:
-                    c += HUG
+                    c += HUG * elen
             hits = []
             for h, p in cover(a, b):
                 f = BC.obscures(a, b, p)
@@ -286,20 +368,35 @@ def solve(fzz, start_ref, end_ref, top_k=5, max_pairs=40):
         segs = list(zip(pts[:-1], pts[1:]))
         ln = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in segs)
         ncross = sum(1 for a, b in segs for _, p, q in others if seg_crosses(a, b, p, q))
+        ncross += sum(1 for a, b in segs for p, q, _w in extra if seg_crosses(a, b, p, q))
         res.append((round(cost, 1), ln, len(pts) - 2, ncross, sh, eh, pts))
     res.sort()
     return res[:top_k], len(starts), len(ends)
 
 
-def evaluate(fzz, pts, start_ref, end_ref):
-    """给一条**折线**打分（口径与 `solve` 的代价**完全同一套** ✓）—— 用来公平对比"现在这根 vs 算出来的那根"
+def _split(a, b, xs, ys):
+    """把一段正交线按**栅格线**切开（切出来的一小段 = A\\* 里的"一条边" ✓）；斜线原样返回 ✓"""
+    if abs(a[0] - b[0]) < 1e-9:
+        cuts = [y for y in ys if min(a[1], b[1]) + 1e-9 < y < max(a[1], b[1]) - 1e-9]
+        chain = sorted(set([a[1], b[1]] + cuts), reverse=a[1] > b[1])
+        return [((a[0], chain[i]), (a[0], chain[i + 1])) for i in range(len(chain) - 1)]
+    if abs(a[1] - b[1]) < 1e-9:
+        cuts = [x for x in xs if min(a[0], b[0]) + 1e-9 < x < max(a[0], b[0]) - 1e-9]
+        chain = sorted(set([a[0], b[0]] + cuts), reverse=a[0] > b[0])
+        return [((chain[i], a[1]), (chain[i + 1], a[1])) for i in range(len(chain) - 1)]
+    return [(a, b)]
 
+
+def evaluate(fzz, pts, start_ref, end_ref):
+    r"""给一条**折线**打分（口径与 `solve` 的代价**完全同一套** ✓）—— 用来公平对比"现在这根 vs 算出来的那根"
+
+    ★ 2026-12-19 修：**先按栅格边切开再打分**（以前是"一整段只罚一次 HUG" ✗，而 A\* 是**每条边**罚一次
+      ⇒ 贴边长线的"现在"被低估十几分 ⇒ `--check` 的「现在 − 最优」失真 ✗✗ —— 用户那条 `DATA_B`
+      （贴着 `R10k` 走）差 8.8 分却一声不响 ✓ 就是这个原因）。
     ⇒ (代价, 长度, 拐弯, 交叉, 穿本体?, 压到的已占孔列表, 压到的空孔数)
     """
-    links, plugged = BC.load(fzz)
-    off = BC.board_off(fzz, quiet=True)
-    boxes = BC.part_boxes(fzz)
-    holes, _buses = board_buses(fzz)
+    ctx = _ctx(fzz)
+    links = ctx["links"]
     drop = {id(lk) for lk in links
             if start_ref in [x[0] for x in lk.holes] and end_ref in [x[0] for x in lk.holes]}
     others, wire_ends = [], set()
@@ -309,43 +406,134 @@ def evaluate(fzz, pts, start_ref, end_ref):
         for a, b in lk.segs:
             others.append((lk.wids[0], a, b))
         wire_ends |= {x[0] for x in lk.holes}
-    occupied = set(plugged) | wire_ends
-    hp = {h: BC.hole_xy(h, off) for h in holes}
-    hp = {h: p for h, p in hp.items() if p}
-    mine = {start_ref, end_ref}
+    occupied = set(ctx["plugged"]) | wire_ends
+    return _eval_path(ctx, pts, {start_ref, end_ref}, others, [], occupied)
+
+
+def _eval_path(ctx, pts, mine, others, extra, occupied):
+    """在**给定上下文**里给一条折线打分（= 跟 A\\* 完全同一套边代价 ✓）
+
+    `others` = 固定不动的线（`[(wid, a, b)]`）、`extra` = 模型先布好的线（`[(a, b, 罚分)]`）、
+    `occupied` = 已占孔集 ✓。
+    ⇒ (代价, 长度, 拐弯, 交叉, 穿本体?, 压到的已占孔列表, 压到的空孔数)
+    """
+    boxes, hp, xs, ys = ctx["boxes"], ctx["hp"], ctx["xs"], ctx["ys"]
     segs = list(zip(pts[:-1], pts[1:]))
     ln = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs)
-    ncross, hits, occl, freehits, hug = 0, False, [], 0, 0
-    for a, b in segs:
-        for _, box in boxes:
-            if BC.seg_hits_box(a, b, box):
-                hits = True
-            if box[0] - HUG_D < max(a[0], b[0]) and min(a[0], b[0]) < box[2] + HUG_D and \
-               box[1] - HUG_D < max(a[1], b[1]) and min(a[1], b[1]) < box[3] + HUG_D:
-                hug += 1
-        for _, p, q in others:
-            if seg_crosses(a, b, p, q):
-                ncross += 1
-            elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
-                hug += 1
-        for h, p in hp.items():
-            if h in mine:
-                continue
-            if BC.obscures(a, b, p) >= BC.OBSCURE_LIMIT:
-                if h in occupied:
-                    occl.append(h)
-                else:
-                    freehits += 1
-    cost = ln + TURN * (len(segs) - 1) + CROSS * ncross + HUG * hug + HOLE_PEN * freehits
+    ncross, hits, occl, freehits, cost = 0, False, [], 0, 0.0
+    for seg_a, seg_b in segs:
+        for a, b in _split(seg_a, seg_b, xs, ys):
+            elen = abs(b[0] - a[0]) + abs(b[1] - a[1])
+            for _, box in boxes:
+                if BC.seg_hits_box(a, b, box):
+                    hits = True
+                if box[0] - HUG_D < max(a[0], b[0]) and min(a[0], b[0]) < box[2] + HUG_D and \
+                   box[1] - HUG_D < max(a[1], b[1]) and min(a[1], b[1]) < box[3] + HUG_D:
+                    cost += HUG * elen
+            for _, p, q in others:
+                if seg_crosses(a, b, p, q):
+                    ncross += 1
+                    cost += CROSS
+                elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+                    cost += HUG * elen
+            for p, q, w in extra:                         # 模型先布好的线（交叉 = 重罚 ✓）
+                if seg_crosses(a, b, p, q):
+                    ncross += 1
+                    cost += w
+                elif BC.point_seg_dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), p, q) < HUG_D:
+                    cost += HUG * elen
+            for h, p in hp.items():
+                if h in mine:
+                    continue
+                if BC.obscures(a, b, p) >= BC.OBSCURE_LIMIT:
+                    if h in occupied:
+                        occl.append(h)
+                    else:
+                        freehits += 1
+    cost += ln + TURN * (len(segs) - 1) + HOLE_PEN * freehits
     return round(cost, 1), ln, len(segs) - 1, ncross, hits, sorted(set(occl)), freehits
 
 
+def plan_board(fzz, max_pairs=60):
+    r"""**整张图的顺序计划**：短的先布 → 长的后布（`check` 的"最优"就是它 ✓）
+
+    ★★ 2026-12-19（用户：「应该先布线 11B-19H，然后 6A-43H 自然会换个走法」✓）：
+      不是每根**各自独立**去算（那样长线永远占着最好的走廊、短线只能绕 ✗），而是**顺序**来：
+      ① 按"两端曼哈顿距离"从短到长排队；② 逐根 A\*，把前面几根模型算出来的走法当障碍
+      （交叉 = `CROSS_PRIOR` 400 ＋ 它们占的孔算已占 ✓）⇒ 先布的（通常最短、最没得选）说了算 ✓。
+    返回 [(lk, hs, 现在这条的 pts, best 或 None, 现在这条在**同一套上下文**里的代价)]，
+    `best = (代价, 长, 拐, 交叉, 起孔, 止孔, pts)` ✓。
+    """
+    ctx = _ctx(fzz)
+    links, hp = ctx["links"], ctx["hp"]
+    rails = (9.0, 18.0, 171.0, 180.0)                    # X/W 下轨、Y/Z 上轨
+    wires = []
+    for lk in links:
+        if lk.legend:
+            continue
+        hs = [h[0] for h in lk.holes]
+        if len(hs) != 2 or hs[0] not in hp or hs[1] not in hp:
+            continue
+        if all(hp[h][1] in rails for h in hs):
+            continue      # ★ 电源轨上的竖跳线（X↔Z 之类）：**不参与重布**（当障碍、留在原地 ✓）
+            #   —— 不然它会被"平局交换"到别的列（`60X→60Z` 被换成 `13X→13Z` ✗），那条竖线
+            #      会压过别的线要走的 row B 走廊 ⇒ 后面的 DATA_B 被逼着绕到板子底下 ✗✗（实测踩过）
+        pts = [lk.segs[0][0]] + [b for a, b in lk.segs]
+        d = abs(hp[hs[0]][0] - hp[hs[1]][0]) + abs(hp[hs[0]][1] - hp[hs[1]][1])
+        wires.append((d, lk, hs, pts))
+    wires.sort(key=lambda w: w[0])                       # ★ 短的先布 ✓
+    queue = {id(lk) for _d, lk, _hs, _pts in wires}
+    # ★ 别人的"接线孔"（每根线现在用的那两头）**先全部预留着** ✓ —— 计划出来的线**不许从它们上面压过去**
+    #   （骑在某一行孔上走 = 把那一整行孔都"压住"了 ✗ 例：`relay` 的 `DATA_C` 计划骑 row J 走过去，
+    #     把 `40J`/`45J` 这几根电源跳线的孔全压住 ⇒ 后面的线全乱搬家 ✗✗ 实测踩过）
+    ports = {h for _d, _lk, hs, _pts in wires for h in hs}
+    # 不动的线（= 不参与重布的那些，例：电源轨竖跳线）—— 打分时它们照旧算"别人" ✓
+    fixed_others, fixed_ends = [], set()
+    for lk in links:
+        if lk.legend or id(lk) in queue:
+            continue
+        for a, b in lk.segs:
+            fixed_others.append((lk.wids[0], a, b))
+        fixed_ends |= {x[0] for x in lk.holes}
+    plan, cur_ctx, failed = {}, {}, []
+    for _attempt in range(4):
+        plan, cur_ctx, failed = {}, {}, []
+        extra, extra_occ = [], set()
+        for _d, lk, hs, _pts in wires:
+            occ = set(ctx["plugged"]) | fixed_ends | extra_occ | (ports - set(hs))
+            # "现在这样"在这个**同一套上下文**里值多少分 ✓（不是跟"图上所有别线都当真"的口径比 ✗）
+            cur_ctx[id(lk)] = _eval_path(ctx, _pts, set(hs), fixed_others, extra, occ)[0]
+            res, _ns, _ne = _solve_ctx(ctx, hs[0], hs[1], 1, max_pairs,
+                                       skip_ids=queue, extra=extra, extra_occ=occ)
+            if not res:
+                failed.append((_d, lk, hs, _pts))
+                continue
+            best = res[0]
+            plan[id(lk)] = best
+            _cost, _ln, _nb, _nc, sh, eh, bpts = best
+            extra_occ |= {h for h in (sh, eh) if h in hp}
+            for a, b in zip(bpts[:-1], bpts[1:]):
+                extra.append((a, b, CROSS_PRIOR))
+                for h, p in hp.items():
+                    if h not in extra_occ and BC.obscures(a, b, p) >= BC.OBSCURE_LIMIT:
+                        extra_occ.add(h)
+        if not failed:
+            break
+        # ★ 走不通的那几根 = **真的没得选**（它那条铜片的空孔被前面先布的压住了 ✗）⇒ 提到最前面再来一遍
+        #   例：`relay` 的 `DATA_C`（起点 `26B` 是 col 26 那条唯一空孔）—— 排在 `LED_DIN`
+        #   （row B 一路过去就把 `26B` 压住了）后面 ⇒ 计划"走不通" ✗ ⇒ 反过来：DATA_C 先布 ✓
+        bad_ids = {id(w[1]) for w in failed}
+        wires = failed + [w for w in wires if id(w[1]) not in bad_ids]
+    return [(lk, hs, pts, plan.get(id(lk)), cur_ctx.get(id(lk), 0.0))
+            for _d, lk, hs, pts in wires]
+
+
 def check(fzz, tol=8.0, max_pairs=60):
-    """**闸门模式**：把图上每根「两头都是孔」的导线跟模型的最优解比 —— 超差就报出来 ✗
+    r"""**闸门模式**：按 `plan_board()` 的顺序计划重布一遍，再逐根跟图上现有的比 —— 超差就点名 ✗
 
     用户 2026-12-19：「这类问题反复出现，真的无解吗？」
     ⇒ 解 = 把"手写的那根是不是已经最优"变成**机器能查的一句话**：
-      每根线都拿 `evaluate()`（同一套代价）跟 `solve()` 的最优解比，`现在 − 最优 > tol` 就点名。
+      「现在这样」（`evaluate()`，跟 A\* 完全同一套代价 ✓）减「顺序计划」（`plan_board()`）> tol ⇒ 点名。
     返回 (被点名的列表, 扫过的根数)。
     """
     try:
@@ -356,25 +544,15 @@ def check(fzz, tol=8.0, max_pairs=60):
     if len(holes) < 800:
         print("⚠ 这块板只有 %d 颗孔（不是 830 那块）⇒ 栅格/行距不适用，跳过 ✓" % len(holes))
         return [], 0
-    links, _plugged = BC.load(fzz)
-    bad, n = [], 0
-    for lk in links:
-        if lk.legend:
+    rows = plan_board(fzz, max_pairs)
+    bad = []
+    for lk, hs, pts, best, cur in rows:
+        if not best:
             continue
-        hs = [h[0] for h in lk.holes]
-        if len(hs) != 2:
-            continue
-        n += 1
-        pts = [lk.segs[0][0]] + [b for a, b in lk.segs]
-        cur = evaluate(fzz, pts, hs[0], hs[1])[0]
-        res, _ns, _ne = solve(fzz, hs[0], hs[1], 1, max_pairs)
-        if not res:
-            continue
-        best = res[0][0]
-        if cur - best > tol:
-            bad.append((cur - best, ",".join(lk.wids), hs, cur, res[0]))
+        if cur - best[0] > tol:
+            bad.append((cur - best[0], ",".join(lk.wids), hs, cur, best))
     bad.sort(reverse=True)
-    return bad, n
+    return bad, len(rows)
 
 
 def main(argv):
@@ -388,8 +566,45 @@ def main(argv):
                     help="最多试多少对 (起,止) 孔 —— 按曼哈顿距离取最近的 ✓")
     ap.add_argument("--check", action="store_true",
                     help="闸门模式：扫全图，「现在这根」比模型最优差 tol 以上就点名 ✗")
+    ap.add_argument("--seq", default="",
+                    help="顺序布线：`起-止[,起-止…]`（按优先级从高到低 ✓；可带名字 `名:起-止`）")
+    ap.add_argument("--plan", action="store_true",
+                    help="整张图的**顺序计划**（短的先布 ✓）—— 跟图上现有的逐根对照（不管超没超差）")
     ap.add_argument("--tol", type=float, default=8.0)
     a = ap.parse_args(argv)
+    if a.plan:
+        rows = plan_board(a.fzz, max(60, a.pairs))
+        print("%s ｜ 顺序计划 %d 根（短的先布 ✓）" % (a.fzz, len(rows)))
+        for k, (lk, hs, pts, best, cur) in enumerate(rows, 1):
+            if not best:
+                print("  %2d. %-22s ✗ 计划失败" % (k, ",".join(lk.wids)))
+                continue
+            cost, ln, nb, nc, sh, eh, bpts = best
+            flag = "  ← 差 %.0f ✗" % (cur - cost) if cur - cost > a.tol else ""
+            print("  %2d. %-22s 现在 %.0f  计划 %.0f%s" % (k, ",".join(lk.wids), cur, cost, flag))
+            print("      现在: %s → %s" % (hs[0], hs[1]))
+            print("      计划: %s → %s  长 %.0f 拐 %d 交叉 %d  bends = [%s]"
+                  % (sh, eh, ln, nb, nc, ", ".join("(%.1f, %.1f)" % p for p in bpts[1:-1])))
+        return 0
+    if a.seq:
+        specs = []
+        for part in a.seq.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            name, _, pair = part.rpartition(":")
+            s, _, e = pair.partition("-")
+            specs.append((s.strip(), e.strip(), name.strip()))
+        res = solve_seq(a.fzz, specs, a.top, a.pairs)
+        print("%s ｜ 顺序布线 %d 根（先布的说了算 ✓）" % (a.fzz, len(res)))
+        for k, (name, sh, eh, pts, cost, ln, nb, nc) in enumerate(res, 1):
+            if pts is None:
+                print("  %2d. %-10s %s → %s  ✗ 走不通" % (k, name, sh, eh))
+                continue
+            print("  %2d. %-10s %-8s → %-8s 代价 %.1f 长 %.0f 拐 %d 交叉 %d"
+                  % (k, name, sh, eh, cost, ln, nb, nc))
+            print("      bends = [%s]" % ", ".join("(%.1f, %.1f)" % p for p in pts[1:-1]))
+        return 0
     if a.check:
         bad, n = check(a.fzz, a.tol, max(60, a.pairs))
         print("%s ｜ 查了 %d 根（两头都是孔的）｜ 超差 (>%.0f) 的 **%d** 根"
