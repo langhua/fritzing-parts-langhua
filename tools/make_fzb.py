@@ -115,7 +115,7 @@ SECTIONS = {
     "conn": [
         ("插座 / 连接器", ["TypeC16Pin", "USB-B01", "FPC-05F-12P-H15", "RJ45-8P8C",
                           "RJ45-8P8C rev.1", "SMA-PJ1.7-L9.5", "MX-1.25-3P-V", "PH-2.0-3P-V",
-                          "SH-1.0-3P-V", "MX-1.25-2P-H",
+                          "SH-1.0-3P-V", "SH1.0-3P-cable", "MX-1.25-2P-H",
                           "PinHeader-1x2", "PinHeader-1x3", "PinHeader-1x4", "PinHeader-1x5",
                           "PinHeader-1x6", "PinHeader-1x7", "PinHeader-1x8", "PinHeader-1x9",
                           "PinHeader-1x10"]),

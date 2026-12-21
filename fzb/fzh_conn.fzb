@@ -37,6 +37,9 @@
         <instance moduleIdRef="SH-1.0-3P-V" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH-1.0-3P-V.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="SH1.0-3P-cable" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="MX-1.25-2P-H" path="C:/Users/huaru/Documents/Fritzing/parts/user/MX-1.25-2P-H.fzp">
             <views/>
         </instance>
