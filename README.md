@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（165 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（166 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -126,6 +126,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | MX-1.25-2P-H | 1.25mm **2P 卧贴母座**（板端卧式 SMD 插座；icon = 厂商图纸俯视图 1:1 抄图后手工修，7.52×5.17mm；面包板 = 绿色转接板，2 个 2.54mm 排针） | `fzpz/MX-1.25-2P-H.fzpz` |
 | PH-2.0-3P-V | 2.0mm **3P 立贴母座**（板端 SMD 插座；icon = 厂商图纸俯视图 1:1 抄图后手工修，9.96×7.45mm；面包板 = 绿色转接板，3 个 2.54mm 排针） | `fzpz/PH-2.0-3P-V.fzpz` |
 | SH-1.0-3P-V | 1.0mm **3P 立贴母座**（板端 SMD 插座；icon = 厂商图纸俯视图 1:1 抄图后手工修，5.43×4.00mm；面包板 = 绿色转接板，3 个 2.54mm 排针） | `fzpz/SH-1.0-3P-V.fzpz` |
+| SH1.0-3P-cable | **SH1.0-3P 双头线缆**（草图级：只有 `icon` + `breadboard` 两个视图，没有 schematic/pcb；两头各一个 3P 插头（19×9.5，正好塞进 `SH-1.0-3P-V` 的卡座）＋红/黑/黄三根线（线径 2.2）；fzp 里 3 条 `bus` 把 `1A↔1B`、`2A↔2B`、`3A↔3B` 连通 ⇒ 同一根线的两头；无 `svg/` 源目录，生成器在项目仓 `AuroraTessellation-NFC/hardware/pixel/add_sh_cable.py`（画面参数 = 顶部 `PARAMS`） | `fzpz/SH1.0-3P-cable.fzpz` |
 | SOT23-Adapter-7510 | **SOT-23 → 2.54mm 转接小板**（7.5×10mm 绿板；一端 SOT-23 三焊盘、一端 3 个过孔；**面包板上三脚同一行、丝印左→右 `1 3 2`** ⇒ 不是 1-2-3 ✗；脚名 = 丝印编号 1/2/3） | `fzpz/SOT23-Adapter-7510.fzpz` |
 | SOT23-10-Adapter | **SOT23-10 / MSOP-10 → 2.54mm 转接小板**（**10.16×12.7mm** 绿板；中间两列 **0.95mm** SMD 焊盘、两侧各 5 个 2.54mm 过孔；**两列过孔相距 7.62mm = 3×2.54** ⇒ 面包板上正好插进相隔 3 格的孔 ✓；丝印 **左列上→下 `1 2 3 4 5`、右列上→下 `10 9 8 7 6`**；台架拿它当 `C4` 载体） | `fzpz/SOT23-10-Adapter.fzpz` |
 | Cap-Adapter-SOT23-10 | **254 pF 谐振电容板**（= `SOT23-10-Adapter` ＋ 板上已焊**三只** `0603`：`160+47+47`；**整体件**，面包板视图里是一块插得进面包板的板子 ✓；两端连接器 = 最下一排那两个过孔，相距 7.62mm；`VALUE` 常量在 `svg/Cap-Adapter-SOT23-10/gen_part.py`） | `fzpz/Cap-Adapter-SOT23-10.fzpz` |
