@@ -4035,9 +4035,9 @@
       <circle id="p9_connector0pin" cx="30" cy="40" r="1" fill="none" stroke="none"/>
       <circle id="p9_connector1pin" cx="39" cy="40" r="1" fill="none" stroke="none"/>
       <circle id="p9_connector2pin" cx="48" cy="40" r="1" fill="none" stroke="none"/>
-      <circle id="p9_connector3pin" cx="30" cy="442" r="1" fill="none" stroke="none"/>
-      <circle id="p9_connector4pin" cx="39" cy="442" r="1" fill="none" stroke="none"/>
-      <circle id="p9_connector5pin" cx="48" cy="442" r="1" fill="none" stroke="none"/>
+      <circle id="p9_connector3pin" cx="104" cy="442" r="1" fill="none" stroke="none"/>
+      <circle id="p9_connector4pin" cx="113" cy="442" r="1" fill="none" stroke="none"/>
+      <circle id="p9_connector5pin" cx="122" cy="442" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>

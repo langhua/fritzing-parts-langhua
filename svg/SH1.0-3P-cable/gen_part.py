@@ -16,15 +16,13 @@ r"""SH1.0-3P-cable —— **SH1.0 3P 双头端子线**（1.0 mm 间距，两头�
     （`hardware/pixel/add_sh_cable.py` 是项目侧的摆放脚本，只改 `.fzz`）
   · 面包板/icon 视图**不依赖**任何外部图：就是这两个插头 ＋ 三根贝塞尔线
 
-四个视图：
+三个视图（★ **没有 pcb** —— 2026-12-21 用户定：「PCB 应该没有」：线不会焊到板上 ✓）：
   · icon       = 同一张图（面包板那张，`<g id="icon">`）—— 元件箱里认得出是根线
   · breadboard = 两个插头（白塑壳＋金触点）＋ 三根贝塞尔线（红/黑/黄）
   · schematic  = **两个 3 脚连接器符号**（口袋式轮廓 ＋ 灰引线）中间三根线 —— 沿用 `SH-1.0-3P-V`
                  那颗插座原理图的口径（同为"连接器类"符号，不是矩形符号 ⇒ `schem_check` 判「不适用」rc=2 ✓）
-  · pcb        = 两头各一片 **3 个焊盘**（0.50 × 1.20 mm、1.0 mm 间距 —— 与 `SH-1.0-3P-V` 的信号焊盘同尺寸）
-                 ＋ 白丝印框
 
-跑法：`py -3.13 svg\SH1.0-3P-cable\gen_part.py`（会写 5 个源文件 ＋ 重打 `fzpz\SH1.0-3P-cable.fzpz`；
+跑法：`py -3.13 svg\SH1.0-3P-cable\gen_part.py`（会写 4 个源文件 ＋ 重打 `fzpz\SH1.0-3P-cable.fzpz`；
      之后按库规再跑一次 `py -3.13 tools\repack_fzpz.py` 把 zip 载荷归一化成入库那份）
 """
 import os
@@ -64,12 +62,6 @@ S_GAP = 6.00                    # 两个本体之间那段（三根"线"）
 S_X1 = S_BODY_X0 + S_BODY_W + S_GAP                 # 右本体的左缘 = 10.34
 S_SVG_W = S_X1 + S_BODY_W + S_PIN_LEN               # 14.68
 S_SVG_H = 10.28
-
-# ── PCB 口径（焊盘 = SH-1.0-3P-V 的信号焊盘：0.50 × 1.20 mm、1.0 mm 间距）──────────
-P_PAD_W, P_PAD_H = 0.50, 1.20
-P_PITCH = 1.00
-P_ROW_A, P_ROW_B = -1.00, 3.00   # 两排焊盘的 y 中心（相隔 4.00 mm）
-P_VBX, P_VBY, P_VBW, P_VBH = -2.30, -2.60, 4.60, 7.20
 
 
 def _plug(cx, cy, p):
@@ -111,9 +103,13 @@ def svg_body(p, layer):
                   % (ax + dx, y0, ax + dx, p["curve_hi"], bx + dx, p["curve_lo"], bx + dx, y1,
                      col, p["wire_w"]))
     plugs = _plug(ax, ay, p) + _plug(bx, by, p)
+    # ★ 电连接点 = 两头各 3 个（2.54 mm = 9 单位间距，对着 `J3` / `N_J1` 那三个排针脚位）：
+    #   A 在 (30,40)(39,40)(48,40) ｜ B 在 (104,442)(113,442)(122,442)
+    #   ⚠ 2026-12-21 用户看图：「下面那三个点位置偏了」—— 原来 B 也用了 `30 + 9*(i%3)` ⇒ 落在
+    #   插头 B 左边 74 单位处 ✗（插头 B 在 x≈104…123）⇒ 现在按插头 B 的 x 写 ✓
     anchors = "".join(
         '  <circle id="connector%dpin" cx="%g" cy="%g" r="1" fill="none" stroke="none"/>\n'
-        % (i, 30 + 9 * (i % 3), 40 if i < 3 else 442) for i in range(6))
+        % (i, (30 if i < 3 else 104) + 9 * (i % 3), 40 if i < 3 else 442) for i in range(6))
     return SVG_BB % {"w": W * MMU, "h": H * MMU, "W": W, "H": H, "layer": layer,
                      "wires": wires, "plugs": plugs, "anchors": anchors}
 
@@ -176,33 +172,6 @@ def schematic_svg(p):
     return "".join(L)
 
 
-# ----------------------------------------------------------------------- pcb
-def pcb_svg():
-    """两头各一片 3 焊盘（0.50 × 1.20 mm、1.0 mm 间距）＋ 白丝印框（**不画 1 脚圆点**）。"""
-    L = ['<?xml version="1.0" encoding="UTF-8"?>\n',
-         '<svg xmlns="http://www.w3.org/2000/svg" width="%.2fmm" height="%.2fmm" '
-         'viewBox="%.2f %.2f %.2f %.2f">\n'
-         % (P_VBW, P_VBH, P_VBX, P_VBY, P_VBW, P_VBH),
-         ' <g id="copper1">\n']
-    for row, y, cn0 in ((0, P_ROW_A, 0), (1, P_ROW_B, 3)):
-        for k, cx in enumerate((-P_PITCH, 0.0, P_PITCH)):
-            L.append('  <rect id="connector%dpad" connectorname="%d%s" x="%.3f" y="%.3f" '
-                     'width="%.3f" height="%.3f" fill="#f7bf13" stroke="none"/>\n'
-                     % (cn0 + k, k + 1, "A" if row == 0 else "B",
-                        cx - P_PAD_W / 2.0, y - P_PAD_H / 2.0, P_PAD_W, P_PAD_H))
-    L.append(' </g>\n')
-    L.append(' <g id="silkscreen">\n')
-    for y in (P_ROW_A, P_ROW_B):
-        x0, x1 = -P_PITCH - P_PAD_W / 2.0 - 0.30, P_PITCH + P_PAD_W / 2.0 + 0.30
-        y0, y1 = y - P_PAD_H / 2.0 - 0.30, y + P_PAD_H / 2.0 + 0.30
-        L.append('  <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="#f0f0f0" '
-                 'stroke-width="0.12" stroke-linecap="round"/>\n' % (x0, y0, x1, y0))
-        L.append('  <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="#f0f0f0" '
-                 'stroke-width="0.12" stroke-linecap="round"/>\n' % (x0, y1, x1, y1))
-    L.append(' </g>\n</svg>\n')
-    return "".join(L)
-
-
 # ----------------------------------------------------------------------- fzp
 FZP = """<?xml version="1.0" encoding="UTF-8"?>
 <module fritzingVersion="1.0.3" moduleId="%(id)s">
@@ -225,7 +194,6 @@ FZP = """<?xml version="1.0" encoding="UTF-8"?>
   <iconView><layers image="icon/%(id)s_icon.svg"><layer layerId="icon"/></layers></iconView>
   <breadboardView><layers image="breadboard/%(id)s_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
   <schematicView><layers image="schematic/%(id)s_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
-  <pcbView><layers image="pcb/%(id)s_pcb.svg"><layer layerId="copper1"/><layer layerId="silkscreen"/></layers></pcbView>
  </views>
  <connectors>
 %(conn)s
@@ -241,7 +209,6 @@ CONN = """  <connector id="connector%(i)d" name="%(nm)s" type="male">
    <views>
     <breadboardView><p layer="breadboard" svgId="connector%(i)dpin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector%(i)dpin" terminalId="connector%(i)dterminal"/></schematicView>
-    <pcbView><p layer="copper1" svgId="connector%(i)dpad"/></pcbView>
    </views>
   </connector>"""
 
@@ -271,7 +238,6 @@ def main():
         "svg.icon.%s_icon.svg" % PART_ID: svg_body(PARAMS, "icon"),
         "svg.breadboard.%s_breadboard.svg" % PART_ID: svg_body(PARAMS, "breadboard"),
         "svg.schematic.%s_schematic.svg" % PART_ID: schematic_svg(PARAMS),
-        "svg.pcb.%s_pcb.svg" % PART_ID: pcb_svg(),
         "part.%s.fzp" % PART_ID: fzp_text(PARAMS),
     }
     for fn, text in files.items():
