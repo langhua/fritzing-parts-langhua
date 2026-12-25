@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="13.600mm" height="11.700mm" viewBox="0 0 535.4331 460.6299">
+ <g id="breadboard">
+  <rect x="0" y="0" width="535.4331" height="460.6299" fill="#00aa44" stroke="#00772f" stroke-width="6"/>
+  <text x="117.7" y="32" font-family="OCRA" font-size="30" fill="#ffffff" text-anchor="middle" stroke="none">VCC</text>
+  <text x="217.7" y="32" font-family="OCRA" font-size="30" fill="#ffffff" text-anchor="middle" stroke="none">D-</text>
+  <text x="317.7" y="32" font-family="OCRA" font-size="30" fill="#ffffff" text-anchor="middle" stroke="none">D+</text>
+  <text x="417.7" y="32" font-family="OCRA" font-size="30" fill="#ffffff" text-anchor="middle" stroke="none">GND</text>
+  <rect x="45" y="165" width="445" height="270" rx="30" fill="#c8ccd0" stroke="#9aa0a6" stroke-width="6"/>
+  <rect x="175" y="330" width="185" height="76" rx="38" fill="#6f7479" stroke="#5a5e62" stroke-width="5"/>
+  <text x="267.7" y="255" font-family="OCRA" font-size="40" fill="#5f6468" text-anchor="middle" stroke="none">Type-C</text>
+  <circle cx="117.7" cy="80.0" r="42.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle id="connector0pin" connectorname="VCC" cx="117.7" cy="80.0" r="21.0" fill="#1a1a1a" stroke="none"/>
+  <circle cx="217.7" cy="80.0" r="42.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle id="connector1pin" connectorname="D-" cx="217.7" cy="80.0" r="21.0" fill="#1a1a1a" stroke="none"/>
+  <circle cx="317.7" cy="80.0" r="42.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle id="connector2pin" connectorname="D+" cx="317.7" cy="80.0" r="21.0" fill="#1a1a1a" stroke="none"/>
+  <circle cx="417.7" cy="80.0" r="42.0" fill="#f7bf13" stroke="#b98900" stroke-width="4"/>
+  <circle id="connector3pin" connectorname="GND" cx="417.7" cy="80.0" r="21.0" fill="#1a1a1a" stroke="none"/>
+ </g>
+</svg>

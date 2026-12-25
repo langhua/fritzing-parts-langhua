@@ -16,6 +16,9 @@
         <instance moduleIdRef="USB-B01" path="C:/Users/huaru/Documents/Fritzing/parts/user/USB-B01.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="TypeC-4P-Adapter" path="C:/Users/huaru/Documents/Fritzing/parts/user/TypeC-4P-Adapter.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="FPC-05F-12P-H15" path="C:/Users/huaru/Documents/Fritzing/parts/user/FPC-05F-12P-H15.fzp">
             <views/>
         </instance>

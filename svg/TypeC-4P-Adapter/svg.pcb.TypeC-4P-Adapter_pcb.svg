@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="13.60mm" height="11.70mm" viewBox="0 0 13.6 11.7">
+ <g id="copper1">
+  <g id="copper0">
+   <circle id="connector0pad" connectorname="VCC" cx="2.99" cy="2.00" r="0.74" fill="none" stroke="#f7bf13" stroke-width="0.51"/>
+   <circle id="connector1pad" connectorname="D-" cx="5.53" cy="2.00" r="0.74" fill="none" stroke="#f7bf13" stroke-width="0.51"/>
+   <circle id="connector2pad" connectorname="D+" cx="8.07" cy="2.00" r="0.74" fill="none" stroke="#f7bf13" stroke-width="0.51"/>
+   <circle id="connector3pad" connectorname="GND" cx="10.61" cy="2.00" r="0.74" fill="none" stroke="#f7bf13" stroke-width="0.51"/>
+  </g>
+ </g>
+ <g id="silkscreen">
+  <rect x="0.06" y="0.06" width="13.48" height="11.58" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+  <rect x="1.15" y="4.19" width="11.30" height="6.86" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+ </g>
+</svg>

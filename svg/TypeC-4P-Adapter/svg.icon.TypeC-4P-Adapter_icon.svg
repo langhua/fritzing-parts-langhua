@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+ <g id="breadboard">
+  <rect x="2" y="3" width="28" height="24" rx="1.2" fill="#00aa44" stroke="#00772f" stroke-width="0.7"/>
+  <rect x="4.4" y="11.60" width="23.2" height="14.07" rx="1.4" fill="#c8ccd0" stroke="#9aa0a6" stroke-width="0.4"/>
+  <rect x="11.15" y="20.19" width="9.67" height="3.96" rx="1.8" fill="#6f7479" stroke="none"/>
+  <circle cx="8.16" cy="7.17" r="1.6" fill="#f7bf13" stroke="none"/>
+  <circle cx="13.39" cy="7.17" r="1.6" fill="#f7bf13" stroke="none"/>
+  <circle cx="18.61" cy="7.17" r="1.6" fill="#f7bf13" stroke="none"/>
+  <circle cx="23.84" cy="7.17" r="1.6" fill="#f7bf13" stroke="none"/>
+ </g>
+</svg>

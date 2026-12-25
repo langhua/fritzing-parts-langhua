@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 162 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 163 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（166 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（167 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -190,6 +190,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | DSIC01LS-P | 直插拨码开关（SPST、2 脚；本体 4.06×6.20mm） | `fzpz/DSIC01LS-P.fzpz` |
 | DPDT7x7-6P | 7.0×7.0 自锁按键开关（DPDT 双刀，6 脚：左右各 3 排针 2.0mm 针距，1 脚左下） | `fzpz/DPDT7x7-6P.fzpz` |
 | TypeC16Pin | USB Type-C 连接器（16 脚） | `fzpz/TypeC16Pin.fzpz` |
+| TypeC-4P-Adapter | **USB Type-C 母座 4P 转 2.54 排针 转接板**（板 **13.6 × 11.7 mm**、已焊 Type-C 母座、另一条长边 4 个 **2.54 mm 过孔**（Ø1.0 mm，**不配排针**，自己焊 1×4）；丝印左→右 `VCC D- D+ GND` ⇒ `connector0=VCC`／`1=D-`／`2=D+`／`3=GND`；**只当 5 V 电源口用**，D-/D+ 只是引出（不跑数据）；面包板图里 4 个金环离上沿 2 mm ⇒ 插上后板身朝孔排下方伸、上面剩空孔可插线；出处 = 用户 2026-12-25 YVZD 商品页图；4 视图齐） | `fzpz/TypeC-4P-Adapter.fzpz` |
 | UART1.9inIPS | 1.9 寸 IPS TFT LCD（4 脚） | `fzpz/UART1.9inIPS.fzpz` |
 | USB-B01 | USB-B 母座（直角直插） | `fzpz/USB-B01.fzpz` |
 | ATECC608B | Microchip CryptoAuthentication 安全元件（I2C，SOIC-8；4 个功能脚 GND/SDA/SCL/VCC + 4 个 NC；面包板=绿色转接板，排针行距 7.62mm，pin1 左下） | `fzpz/ATECC608B.fzpz` |

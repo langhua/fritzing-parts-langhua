@@ -108,6 +108,9 @@ SHEETS = {
     ]),
     "conn": ("连接器 / 开关 / 按键", 5, [
         ("TypeC16Pin", "TypeC16Pin"), ("USB-B01", "USB-B01"),
+        # ★ 2026-12-25 加：**Type-C 4P 转接板**（母座已焊 ＋ 4 个 2.54 mm 过孔，丝印 VCC D- D+ GND）
+        #   1010 灯珠电流测试台架的 USB 供电口（用户 2026-12-25 商品页图；见 pixel README §9j）✓
+        ("TypeC-4P-Adapter", "TypeC-4P-Adapter"),
         # FPC05-2H10PX 没收录：它的 iconView 直接复用 breadboard svg（`image=` 指 breadboard/
         # 且 `<layer layerId="icon"/>`），本脚本只认独立 icon 文件，不替它拆组。
         ("FPC-05F-12P-H15", "FPC-05F-12P-H15"),
