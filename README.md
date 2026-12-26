@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 163 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 164 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -39,7 +39,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 **分立器件** —— 肖特基 / TVS / **理想二极管**（含 BAT54 转接板）、**ESD 阵列 `TPD4E05U06`**、LED、MOS（含 P-MOS 转接板）、排阻
 
-[![分立器件：SOD-123/323/523/123FL、BAT54S、SS34、BAS70BRW/DW-04、CH213、MAX40200、BAT54S/54/54C-Ada7510、TVS-Ada2P、TPD4E05U06、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
+[![分立器件：SOD-123/323/523/123FL、BZT52C5V6、BAT54S、SS34、BAS70BRW/DW-04、CH213、MAX40200、BAT54S/54/54C-Ada7510、TVS-Ada2P、TPD4E05U06、LED-0603、8205HA/8205S、PMOS-Ada7510、YC164](docs/preview/discrete.svg)](docs/preview/discrete.svg)
 
 > 尺寸口径：图上的数字是 icon 文件里 `width`/`height` **写明的**值（本库新做的元件按实物 1:1 画）；
 > 早年从 `fritzing-parts` 导入的旧件若只写无单位数字（那是视觉比例、不是实物尺寸），图上就**不标数字**。
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（167 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（168 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -85,6 +85,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | BAT54 | SOT-23 **单**肖特基二极管（30 V / 200 mA；**1=A、3=K、2=n.c.**；丝印 **KL1**）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54.fzpz` |
 | BAT54S | SOT-23 **双**肖特基二极管（串联对：1=A1、3=中节点、2=K2；丝印 KL4）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54S.fzpz` |
 | BQ25570 | TI **bq25570** 能量采集 PMIC（VQFN-20 RGR 3.5×3.5mm、0.5mm 脚距：纳功耗 boost 充电器 + MPPT + 纳功耗 buck；裸露 **PowerPAD** 与两只 VSS、NC 9/17 同网并带 3×3 ⌀0.20 热过孔；**面包板 = CJMCU-2557 模块** 30×28.5mm，左缘 GND/V_EN/EN/V_OK、右缘三对端子 **TB1(INPUT±) / J1(BAT±) / TB2(OUTPUT±)** —— 端子孔按 **MX3.0 `2*1P` 插座**画，**孔距 3.00mm**、孔 **⌀1.02mm**） | `fzpz/BQ25570.fzpz` |
+| BZT52C5V6 | **5.6V 稳压二极管（SOD-123，500 mW，±5%，丝印 W9）**；脚 `connector0`=**K（阴极/色环端）**、`connector1`=**A（阳极）**；**面包板 = 可弯脚**（`legId`，像库里 `Resistor-0603` 那样把腿掰到需要的两个孔；SOD-123 焊在两根针/线上跨接） | `fzpz/BZT52C5V6.fzpz` |
 | CH32V002D4U6 | CH32V002 主控（QingKe RISC-V MCU，QFN12，12 脚 + EPAD 散热焊盘） | `fzpz/CH32V002D4U6.fzpz` |
 | CH32V002F4U6 | CH32V002 主控（QFN20，20 脚 + EPAD） | `fzpz/CH32V002F4U6.fzpz` |
 | CH32V002J4M6 | CH32V002 主控（SOP8，8 脚） | `fzpz/CH32V002J4M6.fzpz` |
