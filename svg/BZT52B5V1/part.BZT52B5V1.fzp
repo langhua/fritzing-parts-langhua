@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.3" moduleId="BZT52B5V1">
+ <version>1</version>
+ <date>2026-12-26</date>
+ <label>D</label>
+ <author>Shi Jinghai</author>
+ <title>BZT52B5V1 Zener on 2-pin 2.54mm header</title>
+ <tags>
+  <tag>diode</tag>
+  <tag>zener</tag>
+  <tag>voltage regulator</tag>
+  <tag>BZT52B5V1</tag>
+  <tag>SOD-123</tag>
+  <tag>5.1V</tag>
+  <tag>SMD</tag>
+  <tag>header</tag>
+  <tag>pin header</tag>
+  <tag>2.54mm</tag>
+  <tag>carrier</tag>
+ </tags>
+ <properties>
+  <property name="family">diode</property>
+  <property name="type">Zener</property>
+  <property name="part number">BZT52B5V1</property>
+  <property name="package">Zener on 2.54 mm 2-pad carrier</property>
+  <property name="zener voltage">5.1V</property>
+  <property name="tolerance">±2%</property>
+  <property name="power">350mW</property>
+  <property name="marking">2W8</property>
+  <property name="silk">5V1</property>
+ </properties>
+ <description>BZT52B5V1 5.1 V Zener diode (SOD-123, 350 mW, ±2%, marking 2W8) on a 2-pin 2.54 mm pin header (the SOD-123 is soldered across the top of the two pins - the real-world build). The two pins are exactly 100 mil apart, so it plugs straight between two adjacent breadboard holes. Cathode = connector0 (K, banded end), anode = connector1 (A). Lower Vz than BZT52C5V6 (5.1 V vs 5.6 V) candidate clamp for BR+ / GND clamping. PCB view is the bare SOD-123 footprint (0.8 x 1.0 mm pads, 3.24 mm pitch); the pin header is only the breadboard carrier.</description>
+ <views>
+  <iconView>
+   <layers image="icon/BZT52B5V1_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/BZT52B5V1_breadboard.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/BZT52B5V1_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/BZT52B5V1_pcb.svg">
+    <layer layerId="silkscreen"/>
+    <layer layerId="copper1"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="K" type="male">
+   <description>Carrier pin 0 (K, cathode / banded end) at 50.0, 50.0</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="A" type="male">
+   <description>Carrier pin 1 (A, anode) at 150.0, 50.0</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>
