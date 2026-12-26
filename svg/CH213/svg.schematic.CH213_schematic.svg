@@ -10,32 +10,13 @@
    width="0.62600154in"
    x="0in"
    y="0in"
-   sodipodi:docname="svg.schematic.CH213_schematic.svg"
-   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+  
+  
+  
+  
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview37"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="in"
-     showgrid="false"
-     inkscape:zoom="14.876237"
-     inkscape:cx="50.14709"
-     inkscape:cy="19.964726"
-     inkscape:window-width="3840"
-     inkscape:window-height="2036"
-     inkscape:window-x="-12"
-     inkscape:window-y="-12"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="schematic" />
+  
   <defs
      id="defs56" />
   <desc
@@ -259,22 +240,22 @@
        rx="0.0063842353"
        ry="0.30187026" />
     <path
-       sodipodi:type="star"
+      
        style="opacity:1;fill:#000000;fill-rule:evenodd;stroke-width:0.176;stroke-linejoin:round;stroke-miterlimit:3.9"
        id="path601"
-       inkscape:flatsided="true"
-       sodipodi:sides="3"
-       sodipodi:cx="14.032869"
-       sodipodi:cy="4.0729113"
-       sodipodi:r1="1.9565012"
-       sodipodi:r2="0.97825062"
-       sodipodi:arg1="3.132502"
-       sodipodi:arg2="4.1796995"
-       inkscape:rounded="0"
-       inkscape:randomized="0"
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
        d="m 12.076449,4.0906969 2.919228,-1.7209882 0.0308,3.3886195 z"
-       inkscape:transform-center-x="0.29845773"
-       inkscape:transform-center-y="-0.0055133585"
+      
+      
        transform="matrix(0.61997344,0,0,0.61997344,-0.088213,0.77082447)" />
     <rect
        style="opacity:1;fill:#000000;fill-rule:evenodd;stroke-width:0.0858514;stroke-linejoin:round;stroke-miterlimit:3.9"
