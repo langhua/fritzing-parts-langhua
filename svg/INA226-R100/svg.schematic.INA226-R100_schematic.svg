@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="33.02mm" height="15.24mm" viewBox="0 0 33.02 15.24">
+ <g id="schematic">
+  <rect x="5.08" y="0.50" width="22.86" height="14.24" fill="#ffffff" stroke="#000000" stroke-width="0.30"/>
+  <text x="16.51" y="5.40" font-size="2.00" fill="#000000" text-anchor="middle" font-family="DroidSans">INA226</text>
+  <text x="16.51" y="8.10" font-size="1.15" fill="#555555" text-anchor="middle" font-family="DroidSans">R100 0.1Ω / I2C 0x40</text>
+  <line class="pin" id="connector0pin" connectorname="IN+" x1="0" y1="2.54" x2="5.08" y2="2.54" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector0terminal" x="0" y="2.54" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="2.54" y="2.260" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">1</text>
+  <text x="5.70" y="2.335" font-size="1.30" fill="#000000" font-family="DroidSans">IN+</text>
+  <line class="pin" id="connector1pin" connectorname="IN-" x1="0" y1="5.08" x2="5.08" y2="5.08" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector1terminal" x="0" y="5.08" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="2.54" y="4.800" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">2</text>
+  <text x="5.70" y="4.875" font-size="1.30" fill="#000000" font-family="DroidSans">IN-</text>
+  <line class="pin" id="connector2pin" connectorname="VBS" x1="0" y1="7.62" x2="5.08" y2="7.62" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector2terminal" x="0" y="7.62" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="2.54" y="7.340" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">3</text>
+  <text x="5.70" y="7.415" font-size="1.30" fill="#000000" font-family="DroidSans">VBS</text>
+  <line class="pin" id="connector3pin" connectorname="ALE" x1="0" y1="10.16" x2="5.08" y2="10.16" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector3terminal" x="0" y="10.16" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="2.54" y="9.880" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">4</text>
+  <text x="5.70" y="9.955" font-size="1.30" fill="#000000" font-family="DroidSans">ALE</text>
+  <line class="pin" id="connector7pin" connectorname="VCC" x1="33.02" y1="2.54" x2="27.94" y2="2.54" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector7terminal" x="33.02" y="2.54" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="30.48" y="2.260" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">8</text>
+  <text x="27.32" y="2.335" font-size="1.30" fill="#000000" text-anchor="end" font-family="DroidSans">VCC</text>
+  <line class="pin" id="connector6pin" connectorname="GND" x1="33.02" y1="5.08" x2="27.94" y2="5.08" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector6terminal" x="33.02" y="5.08" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="30.48" y="4.800" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">7</text>
+  <text x="27.32" y="4.875" font-size="1.30" fill="#000000" text-anchor="end" font-family="DroidSans">GND</text>
+  <line class="pin" id="connector5pin" connectorname="SCL" x1="33.02" y1="7.62" x2="27.94" y2="7.62" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector5terminal" x="33.02" y="7.62" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="30.48" y="7.340" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">6</text>
+  <text x="27.32" y="7.415" font-size="1.30" fill="#000000" text-anchor="end" font-family="DroidSans">SCL</text>
+  <line class="pin" id="connector4pin" connectorname="SDA" x1="33.02" y1="10.16" x2="27.94" y2="10.16" stroke="#787878" stroke-width="0.25" stroke-linecap="round"/>
+  <rect id="connector4terminal" x="33.02" y="10.16" width="0.0001" height="0.0001" fill="none" stroke="none"/>
+  <text x="30.48" y="9.880" font-size="1.30" fill="#8C8C8C" text-anchor="middle" font-family="DroidSans">5</text>
+  <text x="27.32" y="9.955" font-size="1.30" fill="#000000" text-anchor="end" font-family="DroidSans">SDA</text>
+ </g>
+</svg>
