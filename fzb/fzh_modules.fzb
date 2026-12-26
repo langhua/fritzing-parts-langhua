@@ -115,6 +115,9 @@
         <instance moduleIdRef="INA226-R100" path="C:/Users/huaru/Documents/Fritzing/parts/user/INA226-R100.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="INA226-R050" path="C:/Users/huaru/Documents/Fritzing/parts/user/INA226-R050.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="INA226-R010" path="C:/Users/huaru/Documents/Fritzing/parts/user/INA226-R010.fzp">
             <views/>
         </instance>

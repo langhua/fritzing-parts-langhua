@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.3" moduleId="INA226-R050">
+ <version>1</version>
+ <date>2026-12-27</date>
+ <label>U</label>
+ <author>Shi Jinghai</author>
+ <title>INA226 Current/Voltage Monitor (R050, 0.05Ω)</title>
+ <tags>
+  <tag>INA226</tag><tag>current sensor</tag><tag>voltage monitor</tag><tag>power monitor</tag>
+  <tag>I2C</tag><tag>module</tag><tag>breakout</tag><tag>36V</tag>
+  <tag>R050</tag><tag>R050</tag><tag>blue module</tag><tag>2.54mm</tag>
+ </tags>
+ <properties>
+  <property name="family">current sensor</property>
+  <property name="package">21.20 x 19.08 mm blue module, 8-pin 2.54 mm header</property>
+  <property name="part number">INA226-R050</property>
+  <property name="variant">R050</property>
+  <property name="shunt">0.05Ω (R050)</property>
+  <property name="current LSB">50µA</property>
+  <property name="shunt full scale">±1.64 A</property>
+  <property name="bus voltage">0-36 V</property>
+  <property name="interface">I2C, address 0x40</property>
+  <property name="supply">3.3-5 V</property>
+  <property name="Pins">8</property>
+  <property name="Pin Spacing">2.54mm (0.1in)</property>
+ </properties>
+ <description>Blue INA226 current/voltage monitor module, R050 version (shunt 0.05Ω, 50µA, ±1.64 A full-scale). Real board: 21.20 x 19.08 mm; 8-pin 2.54 mm header along bottom edge in order IN+ IN- VBS ALE SDA SCL GND VCC (VCC square pad); four top holes: two outer Ø3.25 mm mounting holes and two middle Ø2.77 mm IN+/IN- holes; 2512 shunt marked R050; INA226 VSSOP-10 and small passives. VCC 3.3-5 V, I2C address 0x40 (back-side A0/A1/VCC pads are not brought out as connectors). PCB view is an 8-pin through-hole footprint with board outline and hole hints. Dimensions from Fritzing forum INA226 blue-version thread.</description>
+ <views>
+  <iconView>
+   <layers image="icon/INA226-R050_icon.svg">
+    <layer layerId="icon"/>
+   </layers>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/INA226-R050_breadboard.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/INA226-R050_schematic.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/INA226-R050_pcb.svg">
+    <layer layerId="silkscreen"/>
+    <layer layerId="copper1"/>
+    <layer layerId="copper0"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="IN+" type="male">
+   <description>IN+ (header pin 1 / leftmost)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pad"/><p layer="copper1" svgId="connector0pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="IN-" type="male">
+   <description>IN- (header pin 2)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector1pad"/><p layer="copper1" svgId="connector1pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="VBS" type="male">
+   <description>VBS (header pin 3, bus-voltage sense)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector2pad"/><p layer="copper1" svgId="connector2pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="ALE" type="male">
+   <description>ALE (header pin 4, alert output)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector3pad"/><p layer="copper1" svgId="connector3pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="SDA" type="male">
+   <description>SDA (header pin 5, I2C data)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector4pad"/><p layer="copper1" svgId="connector4pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="SCL" type="male">
+   <description>SCL (header pin 6, I2C clock)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector5pad"/><p layer="copper1" svgId="connector5pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="GND" type="male">
+   <description>GND (header pin 7)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector6pad"/><p layer="copper1" svgId="connector6pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="VCC" type="male">
+   <description>VCC (header pin 8 / rightmost, square pad, 3.3-5 V)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector7pad"/><p layer="copper1" svgId="connector7pad"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

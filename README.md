@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 167 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 168 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -27,7 +27,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 **模块 / 开发板 / 显示 / 指示** —— WiFi、HaLow、NFC、WS2812B、TFT、霍尔、INA226 电流/电压模块
 
-[![模块与开发板：ESP-12F、ESP32-S3-WROOM-1、ESP32-S3-DevKitC-1、TX-AH-R900PNR、TXW8301、NFC Coil、**INA226-R100/R010 电流/电压模块**、WS2812B、TFTSPI1.9in、**WCH-LinkE 调试器** 等](docs/preview/modules.svg)](docs/preview/modules.svg)
+[![模块与开发板：ESP-12F、ESP32-S3-WROOM-1、ESP32-S3-DevKitC-1、TX-AH-R900PNR、TXW8301、NFC Coil、**INA226-R100/R050/R010 电流/电压模块**、WS2812B、TFTSPI1.9in、**WCH-LinkE 调试器** 等](docs/preview/modules.svg)](docs/preview/modules.svg)
 
 **连接器 / 开关 / 按键** —— Type-C、USB、FPC、RJ45、SMA、拨动开关、PB86-A0 六色
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（171 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（172 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -115,6 +115,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | FPC-05F-12P-H15 | FFC/FPC 连接器 0.5mm/12P，翻盖式/前翻、下接，H1.5 | `fzpz/FPC-05F-12P-H15.fzpz` |
 | H1102NLT | Pulse 网络隔离变压器（16 脚 SOIC；4/5/12/13 = NC） | `fzpz/H1102NLT.fzpz` |
 | INA226-R100 | **INA226 电流/电压监控模块（蓝色，R100 = 0.1Ω 分流，21.20 × 19.08 mm）**；8 针 2.54 mm 排针，左→右丝印 **`IN+ IN- VBS ALE SDA SCL GND VCC`**（VCC 方盘）；上方两安装孔 Ø3.25 mm + 中间 IN+/IN- 大孔 Ø2.77 mm；2512 分流丝印 **R100**；LSB≈25µA（满量程约 ±819mA）；I2C 0x40，VCC 3.3–5V；面包板/原理图/PCB/icon 四视图 | `fzpz/INA226-R100.fzpz` |
+| INA226-R050 | **INA226 电流/电压监控模块（同板，R050 = 0.05Ω 分流）**；几何/脚序与 `INA226-R100` 完全一致，仅分流丝印/属性不同；LSB≈50µA（满量程约 ±1.64A），介于 R100 与 R010 之间 | `fzpz/INA226-R050.fzpz` |
 | INA226-R010 | **INA226 电流/电压监控模块（同板，R010 = 0.01Ω 分流）**；几何/脚序与 `INA226-R100` 完全一致，仅分流丝印/属性不同；LSB≈250µA（满量程约 ±8.19A），适合大电流、但 mA 级分辨率较粗 | `fzpz/INA226-R010.fzpz` |
 | KF301-5.08-2P | **5.08mm 2P 螺钉接线端子**（通孔；本体 10.16×7.6×11mm、脚距 5.08 = 2 格面包板网格；焊盘 孔 1.5 / 环 2.6）。配电板 5V 输入端子 | `fzpz/KF301-5.08-2P.fzpz` |
 | LD1117 | 三端 LDO 稳压器（SOT-223，可调/固定） | `fzpz/LD1117.fzpz` |

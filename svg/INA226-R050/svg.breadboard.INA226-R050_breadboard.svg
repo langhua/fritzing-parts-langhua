@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="21.200mm" height="19.080mm" viewBox="0 0 21.200 19.080">
+ <g id="breadboard">
+  <rect x="0" y="0" width="21.200" height="19.080" rx="0.55" fill="#1b5fa8" stroke="#11437a" stroke-width="0.14"/>
+  <rect x="5.660" y="0.480" width="9.880" height="4.570" fill="none" stroke="#f2f2f2" stroke-width="0.16"/>
+  <circle cx="2.980" cy="2.550" r="1.625" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle cx="8.060" cy="2.550" r="1.850" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle cx="8.060" cy="2.550" r="1.385" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle cx="13.140" cy="2.550" r="1.850" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle cx="13.140" cy="2.550" r="1.385" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle cx="18.220" cy="2.550" r="1.625" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.12"/>
+  <rect x="7.200" y="6.120" width="0.680" height="3.000" rx="0.10" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.08"/>
+  <rect x="13.320" y="6.120" width="0.680" height="3.000" rx="0.10" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.08"/>
+  <rect x="7.880" y="6.170" width="5.440" height="2.900" rx="0.08" fill="#222222" stroke="#090909" stroke-width="0.08"/>
+  <text x="10.600" y="8.170" font-family="OCRA" font-size="1.55" fill="#f0f0f0" text-anchor="middle" stroke="none">R050</text>
+  <rect x="3.425" y="8.350" width="0.363" height="0.900" fill="#c7cbd0" stroke="none"/>
+  <rect x="4.712" y="8.350" width="0.363" height="0.900" fill="#c7cbd0" stroke="none"/>
+  <rect x="3.788" y="8.390" width="0.924" height="0.820" rx="0.06" fill="#7a4b2a" stroke="none"/>
+  <rect x="2.300" y="10.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="5.850" y="10.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="2.300" y="10.850" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="5.850" y="10.850" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="2.300" y="11.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="5.850" y="11.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="2.300" y="11.850" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="5.850" y="11.850" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="2.300" y="12.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="5.850" y="12.350" width="0.55" height="0.20" rx="0.04" fill="#c7cbd0" stroke="none"/>
+  <rect x="2.850" y="9.950" width="3.000" height="3.000" rx="0.12" fill="#181818" stroke="#060606" stroke-width="0.08"/>
+  <text x="4.350" y="11.620" font-family="OCRA" font-size="0.48" fill="#d8d8d8" text-anchor="middle" stroke="none" transform="rotate(-90 4.350 11.450)">BB TI 226</text>
+  <rect x="8.890" y="10.575" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="8.890" y="11.784" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="8.930" y="10.916" width="0.640" height="0.868" rx="0.06" fill="#1f1f1f" stroke="none"/>
+  <text x="9.250" y="11.350" font-family="OCRA" font-size="0.34" fill="#e8e8e8" text-anchor="middle" stroke="none" transform="rotate(90 9.250 11.350)">01C</text>
+  <rect x="10.840" y="10.575" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="10.840" y="11.784" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="10.880" y="10.916" width="0.640" height="0.868" rx="0.06" fill="#1f1f1f" stroke="none"/>
+  <text x="11.200" y="11.350" font-family="OCRA" font-size="0.34" fill="#e8e8e8" text-anchor="middle" stroke="none" transform="rotate(90 11.200 11.350)">10C</text>
+  <rect x="12.790" y="10.575" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="12.790" y="11.784" width="0.720" height="0.341" fill="#c7cbd0" stroke="none"/>
+  <rect x="12.830" y="10.916" width="0.640" height="0.868" rx="0.06" fill="#1f1f1f" stroke="none"/>
+  <text x="13.150" y="11.350" font-family="OCRA" font-size="0.34" fill="#e8e8e8" text-anchor="middle" stroke="none" transform="rotate(90 13.150 11.350)">01C</text>
+  <rect x="15.575" y="9.890" width="0.341" height="0.720" fill="#c7cbd0" stroke="none"/>
+  <rect x="16.784" y="9.890" width="0.341" height="0.720" fill="#c7cbd0" stroke="none"/>
+  <rect x="15.916" y="9.930" width="0.868" height="0.640" rx="0.06" fill="#1f1f1f" stroke="none"/>
+  <text x="16.350" y="10.369" font-family="OCRA" font-size="0.34" fill="#e8e8e8" text-anchor="middle" stroke="none">01C</text>
+  <rect x="15.575" y="11.290" width="0.341" height="0.720" fill="#c7cbd0" stroke="none"/>
+  <rect x="16.784" y="11.290" width="0.341" height="0.720" fill="#c7cbd0" stroke="none"/>
+  <rect x="15.916" y="11.330" width="0.868" height="0.640" rx="0.06" fill="#1f1f1f" stroke="none"/>
+  <text x="16.350" y="11.769" font-family="OCRA" font-size="0.34" fill="#e8e8e8" text-anchor="middle" stroke="none">10C</text>
+  <circle cx="17.35" cy="5.95" r="0.52" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="17.35" cy="5.95" r="0.24" fill="#f2f2f2" stroke="none"/>
+  <text x="1.710" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 1.710 14.320)">IN+</text>
+  <text x="4.250" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 4.250 14.320)">IN-</text>
+  <text x="6.790" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 6.790 14.320)">VBS</text>
+  <text x="9.330" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 9.330 14.320)">ALE</text>
+  <text x="11.870" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 11.870 14.320)">SDA</text>
+  <text x="14.410" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 14.410 14.320)">SCL</text>
+  <text x="16.950" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 16.950 14.320)">GND</text>
+  <text x="19.490" y="14.320" font-family="OCRA" font-size="1.35" fill="#f2f2f2" text-anchor="middle" stroke="none" transform="rotate(90 19.490 14.320)">VCC</text>
+  <circle cx="1.710" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector0pin" connectorname="IN+" cx="1.710" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="4.250" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector1pin" connectorname="IN-" cx="4.250" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="6.790" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector2pin" connectorname="VBS" cx="6.790" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="9.330" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector3pin" connectorname="ALE" cx="9.330" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="11.870" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector4pin" connectorname="SDA" cx="11.870" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="14.410" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector5pin" connectorname="SCL" cx="14.410" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <circle cx="16.950" cy="16.700" r="0.95" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <circle id="connector6pin" connectorname="GND" cx="16.950" cy="16.700" r="0.50" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+  <rect x="18.540" y="15.750" width="1.90" height="1.90" rx="0.06" fill="#c7cbd0" stroke="#8a8f94" stroke-width="0.12"/>
+  <rect id="connector7pin" connectorname="VCC" x="18.990" y="16.200" width="1.00" height="1.00" fill="#e9e9e9" stroke="#8a8f94" stroke-width="0.10"/>
+ </g>
+</svg>
