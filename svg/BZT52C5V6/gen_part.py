@@ -15,8 +15,7 @@ gen_part.py — 生成 Fritzing 自定义元件 BZT52C5V6（5.6V 稳压二极管
   PCB 视图仍是裸 SOD-123 的贴片焊盘；排针只是面包板载体 ✓。
 
 四个视图（AGENTS.md §2）：icon → breadboard → schematic → pcb。
-· 面包板：本体 + 阴极色环 + 丝印"W9" + 两个焊盘点；腿用 `connector0leg/1leg`（Fritzing 会
-  按 sketch 的 `<leg>` 重画）；
+· 面包板：2 针 2.54 mm 排针载体 + 针顶横焊 SOD-123（阴极色环在左、丝印"W9"、底部 5V6）；
 · 原理图：稳压管符号（三角形朝左指向 Z 形阴极条）；脚名 `K`（cathode）/ `A`（anode）；
 · PCB：SOD-123 贴片焊盘（0.8×1.0 mm，中心距 3.24 mm；数值与库里 `SOD-123` 那颗一致）。
 
