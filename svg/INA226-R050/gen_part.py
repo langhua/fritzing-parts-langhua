@@ -8,15 +8,16 @@ r"""INA226-R100 / INA226-R010 —— 蓝色 INA226 电流/电压监控模块（2
   上方两个安装孔 **Ø3.25 mm**（不接线）；中间两个 IN+/IN- 大孔 **Ø2.77 mm**；
   背面另有 A1/VCC/A0 地址焊盘（本元件只做正面 8 针排针，背面焊盘未引出）。
 - 用户 2026-12-27 实物照片：正面 8 针从左侧起为
-  `IN+ IN- VBS ALE SDA SCL GND VCC`（VCC 为方形焊盘）；上方四孔；中间 2512 分流电阻
+  `IN+ IN- VBS ALE SCL SDA GND VCC`（8 个都是圆形焊盘；实物确认：**SCL 在上、SDA 在下**，
+  旧版按论坛图画成了 SDA/SCL）；上方四孔；中间 2512 分流电阻
   **R100**（0.1 Ω）或 **R010**（0.01 Ω）；INA226 芯片（VSSOP-10，丝印 `BB TI 226`）、
   棕色电容、若干 0402/0603 小阻容。
 - 两个规格同板同尺寸，只换分流电阻与属性/丝印：`INA226-R100` / `INA226-R010`。
 
 视图：
-- 面包板：写实蓝色 PCB 正视图（板 21.20 × 19.08 mm，四孔，分流电阻、芯片、小阻容、8 针孔）；
-- 原理图：8 脚方框符号（左 IN+/IN-/VBS/ALE，右 SDA/SCL/GND/VCC）；
-- PCB：8 个 2.54 mm 通孔焊盘 + 板框/四孔丝印；
+- 面包板：写实蓝色 PCB 正视图（板 21.20 × 19.08 mm，四孔 evenodd 挖空透明，分流电阻、芯片、小阻容、8 针孔；中间两大孔是 connector8/9 焊盘，分别与 IN+/IN- 排针同 bus）；
+- 原理图：8 脚方框符号（左自上而下 IN+/IN-/VBS/ALE，右自下而上 SCL/SDA/GND/VCC）；
+- PCB：8 个 2.54 mm 通孔焊盘 + 中间 2 个 IN+/IN- 大焊盘（铜环）+ 两侧 2 个 nonconn 安装孔 + 板框/丝印框；
 - icon：面包板图的缩小版（保留板形、四孔、分流电阻丝印）。
 
 用法：py -3.13 svg\INA226-R100\gen_part.py
@@ -56,14 +57,43 @@ PINS = [
     ("connector1", "IN-"),
     ("connector2", "VBS"),
     ("connector3", "ALE"),
-    ("connector4", "SDA"),
-    ("connector5", "SCL"),
+    ("connector4", "SCL"),        # 实物 header pin 5 = SCL
+    ("connector5", "SDA"),        # 实物 header pin 6 = SDA
     ("connector6", "GND"),
     ("connector7", "VCC"),
 ]
 PIN_PITCH = 2.54
 PIN_X0 = (BOARD_W - 7 * PIN_PITCH) / 2.0       # 1.71 mm
 PIN_Y = 16.70
+
+TOP_Y = 2.55
+# 顶边四孔：(cx, 孔径半径, 焊盘外半径 / None = 安装孔, 连接器 id, 名称)
+TOP_HOLES = (
+    (2.98, 1.625, None, None, None),
+    (8.06, 1.385, 1.85, "connector8", "IN+"),
+    (13.14, 1.385, 1.85, "connector9", "IN-"),
+    (18.22, 1.625, None, None, None),
+)
+
+
+def board_path():
+    r = BOARD_RX
+    d = (
+        "M %.3f 0 H %.3f A %.3f %.3f 0 0 1 %.3f %.3f V %.3f A %.3f %.3f 0 0 1 %.3f %.3f "
+        "H %.3f A %.3f %.3f 0 0 1 0 %.3f V %.3f A %.3f %.3f 0 0 1 %.3f 0 Z"
+        % (r, BOARD_W - r,
+           r, r, BOARD_W, r,
+           BOARD_H - r,
+           r, r, BOARD_W - r, BOARD_H,
+           r,
+           r, r, BOARD_H - r,
+           r,
+           r, r, r)
+    )
+    for hx, rh, _rp, _cid, _nm in TOP_HOLES:
+        d += (" M %.3f %.3f A %.3f %.3f 0 1 0 %.3f %.3f A %.3f %.3f 0 1 0 %.3f %.3f Z"
+              % (hx - rh, TOP_Y, rh, rh, hx + rh, TOP_Y, rh, rh, hx - rh, TOP_Y))
+    return d
 
 
 def pin_x(i):
@@ -110,11 +140,13 @@ def smd_2term(cx, cy, length, width, orient, body_fill, label=None,
 
 
 def board_art(include_connectors):
-    """正视图艺术（mm 坐标）；include_connectors=True 时给 8 个孔加 connector id。"""
+    """正视图艺术（mm 坐标）；include_connectors=True 时给 8 个排针孔 + 2 个 IN+/IN- 大焊盘加 connector id。"""
     L = []
-    L.append('  <rect x="0" y="0" width="%.3f" height="%.3f" rx="%.2f" fill="%s" '
+    L.append('  <path d="%s" fill="%s" fill-rule="evenodd" stroke="none"/>\n'
+             % (board_path(), BLUE))
+    L.append('  <rect x="0" y="0" width="%.3f" height="%.3f" rx="%.2f" fill="none" '
              'stroke="%s" stroke-width="0.14"/>\n'
-             % (BOARD_W, BOARD_H, BOARD_RX, BLUE, BLUE_DARK))
+             % (BOARD_W, BOARD_H, BOARD_RX, BLUE_DARK))
     # 中间两个大孔的外框（白色丝印）
     box_x0, box_x1 = 5.66, 15.54
     box_y0, box_y1 = 0.48, 5.05
@@ -122,18 +154,22 @@ def board_art(include_connectors):
              'stroke="%s" stroke-width="0.16"/>\n'
              % (box_x0, box_y0, box_x1 - box_x0, box_y1 - box_y0, SILK))
     # 顶部四孔：两侧安装孔 Ø3.25；中间 IN+/IN- 大孔 Ø2.77（银色焊环）
-    top_y = 2.55
-    for hx, r_hole, r_pad, is_pad in (
-        (2.98, 1.625, 1.625, False),
-        (8.06, 1.385, 1.85, True),
-        (13.14, 1.385, 1.85, True),
-        (18.22, 1.625, 1.625, False),
-    ):
-        if is_pad:
-            L.append('  <circle cx="%.3f" cy="%.3f" r="%.3f" fill="%s" stroke="%s" stroke-width="0.12"/>\n'
-                     % (hx, top_y, r_pad, PAD, PAD_DARK))
-        L.append('  <circle cx="%.3f" cy="%.3f" r="%.3f" fill="%s" stroke="%s" stroke-width="0.12"/>\n'
-                 % (hx, top_y, r_hole, HOLE_BG, PAD_DARK))
+    for hx, r_hole, r_pad, cid, cname in TOP_HOLES:
+        if r_pad is not None:
+            mid = (r_hole + r_pad) / 2.0
+            sid = ' id="%spin" connectorname="%s"' % (cid, cname) if include_connectors else ''
+            L.append('  <circle%s cx="%.3f" cy="%.3f" r="%.3f" fill="none" stroke="%s" stroke-width="%.3f"/>\n'
+                     % (sid, hx, TOP_Y, mid, PAD, r_pad - r_hole))
+            L.append('  <circle cx="%.3f" cy="%.3f" r="%.3f" fill="none" stroke="%s" stroke-width="0.10"/>\n'
+                     % (hx, TOP_Y, r_pad, PAD_DARK))
+        else:
+            L.append('  <circle cx="%.3f" cy="%.3f" r="%.3f" fill="none" stroke="%s" stroke-width="0.10"/>\n'
+                     % (hx, TOP_Y, r_hole, PAD_DARK))
+    # 中间两个大孔可焊 IN+/IN-（实物丝印在背面，这里补到正面）
+    for tx, lbl in ((8.06, "IN+"), (13.14, "IN-")):
+        L.append('  <text x="%.3f" y="%.3f" font-family="OCRA" font-size="0.80" fill="%s" '
+                 'text-anchor="middle" stroke="none">%s</text>\n'
+                 % (tx, 5.82, SILK, esc(lbl)))
     # 2512 分流电阻（R100 / R010）
     scx, scy = BOARD_W / 2.0, 7.62
     sl, sw = 6.80, 3.00
@@ -173,29 +209,21 @@ def board_art(include_connectors):
     L.append('  <circle cx="17.35" cy="5.95" r="0.52" fill="%s" stroke="%s" stroke-width="0.10"/>\n'
              % (PAD, PAD_DARK))
     L.append('  <circle cx="17.35" cy="5.95" r="0.24" fill="%s" stroke="none"/>\n' % SILK)
-    # 底部 8 针丝印（竖排，像实物）
+    # 底部 8 针丝印（竖排，像实物；文字朝上，基线右移半字高以对准焊盘中心）
     for i, (_cid, name) in enumerate(PINS):
         x = pin_x(i)
         L.append('  <text x="%.3f" y="%.3f" font-family="OCRA" font-size="1.35" fill="%s" '
-                 'text-anchor="middle" stroke="none" transform="rotate(90 %.3f %.3f)">%s</text>\n'
-                 % (x, 14.32, SILK, x, 14.32, esc(name)))
-    # 底部 8 针孔：常规为圆环+圆孔；VCC（最右）为方盘
+                 'text-anchor="middle" stroke="none" '
+                 'transform="rotate(-90 %.3f %.3f)">%s</text>\n'
+                 % (x, 14.82, SILK, x, 14.32, esc(name)))
+    # 底部 8 针孔：实物 8 个都是圆环+圆孔
     for i, (cid, name) in enumerate(PINS):
         x = pin_x(i)
-        if i == 7:
-            L.append('  <rect x="%.3f" y="%.3f" width="1.90" height="1.90" rx="0.06" fill="%s" '
-                     'stroke="%s" stroke-width="0.12"/>\n'
-                     % (x - 0.95, PIN_Y - 0.95, PAD, PAD_DARK))
-            sid = ' id="%spin" connectorname="%s"' % (cid, name) if include_connectors else ''
-            L.append('  <rect%s x="%.3f" y="%.3f" width="1.00" height="1.00" fill="%s" '
-                     'stroke="%s" stroke-width="0.10"/>\n'
-                     % (sid, x - 0.50, PIN_Y - 0.50, HOLE_BG, PAD_DARK))
-        else:
-            L.append('  <circle cx="%.3f" cy="%.3f" r="0.95" fill="%s" stroke="%s" stroke-width="0.12"/>\n'
-                     % (x, PIN_Y, PAD, PAD_DARK))
-            sid = ' id="%spin" connectorname="%s"' % (cid, name) if include_connectors else ''
-            L.append('  <circle%s cx="%.3f" cy="%.3f" r="0.50" fill="%s" stroke="%s" stroke-width="0.10"/>\n'
-                     % (sid, x, PIN_Y, HOLE_BG, PAD_DARK))
+        L.append('  <circle cx="%.3f" cy="%.3f" r="0.95" fill="%s" stroke="%s" stroke-width="0.12"/>\n'
+                 % (x, PIN_Y, PAD, PAD_DARK))
+        sid = ' id="%spin" connectorname="%s"' % (cid, name) if include_connectors else ''
+        L.append('  <circle%s cx="%.3f" cy="%.3f" r="0.50" fill="%s" stroke="%s" stroke-width="0.10"/>\n'
+                 % (sid, x, PIN_Y, HOLE_BG, PAD_DARK))
     return "".join(L)
 
 
@@ -221,7 +249,7 @@ def gen_icon_svg():
 
 def gen_schematic_svg():
     left = PINS[:4]                       # IN+ IN- VBS ALE
-    right = list(reversed(PINS[4:]))      # CCW: bottom->top SDA SCL GND VCC -> top->bottom VCC GND SCL SDA
+    right = list(reversed(PINS[4:]))      # CCW: bottom->top SCL SDA GND VCC -> top->bottom VCC GND SDA SCL
     ys = [2.54, 5.08, 7.62, 10.16]
     L = [SVG_HDR,
          '<svg xmlns="http://www.w3.org/2000/svg" width="33.02mm" height="15.24mm" '
@@ -266,24 +294,26 @@ def gen_pcb_svg():
          ' <g id="silkscreen">\n',
          '  <rect x="0.06" y="0.06" width="%.2f" height="%.2f" rx="0.55" fill="none" '
          'stroke="#f0f0f0" stroke-width="0.12"/>\n' % (BOARD_W - 0.12, BOARD_H - 0.12),
-         '  <circle cx="2.98" cy="2.55" r="1.625" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>\n',
-         '  <circle cx="18.22" cy="2.55" r="1.625" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>\n',
-         '  <circle cx="8.06" cy="2.55" r="1.385" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>\n',
-         '  <circle cx="13.14" cy="2.55" r="1.385" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>\n',
          '  <rect x="5.66" y="0.48" width="9.88" height="4.57" fill="none" '
          'stroke="#f0f0f0" stroke-width="0.12"/>\n',
          ' </g>\n',
          ' <g id="copper1">\n  <g id="copper0">\n']
     for i, (cid, _name) in enumerate(PINS):
         x = pin_x(i)
-        if i == 7:
-            L.append('   <rect id="%spad" connectorname="%s" x="%.3f" y="%.3f" width="1.70" '
-                     'height="1.70" fill="none" stroke="#f7bf13" stroke-width="0.50"/>\n'
-                     % (cid, _name, x - 0.85, PIN_Y - 0.85))
+        L.append('   <circle id="%spad" connectorname="%s" cx="%.3f" cy="%.3f" r="0.86" '
+                 'fill="none" stroke="#f7bf13" stroke-width="0.50"/>\n'
+                 % (cid, _name, x, PIN_Y))
+    nonconn = 0
+    for hx, r_hole, r_pad, cid, cname in TOP_HOLES:
+        if r_pad is not None:
+            L.append('   <circle id="%spad" connectorname="%s" cx="%.3f" cy="%.3f" r="%.3f" '
+                     'fill="none" stroke="#f7bf13" stroke-width="%.3f"/>\n'
+                     % (cid, cname, hx, TOP_Y, (r_hole + r_pad) / 2.0, r_pad - r_hole))
         else:
-            L.append('   <circle id="%spad" connectorname="%s" cx="%.3f" cy="%.3f" r="0.86" '
-                     'fill="none" stroke="#f7bf13" stroke-width="0.50"/>\n'
-                     % (cid, _name, x, PIN_Y))
+            L.append('   <circle id="nonconn%d" cx="%.3f" cy="%.3f" r="%.3f" '
+                     'fill="#000000" stroke="#000000" stroke-width="0"/>\n'
+                     % (nonconn, hx, TOP_Y, r_hole))
+            nonconn += 1
     L += ['  </g>\n </g>\n</svg>\n']
     return "".join(L)
 
@@ -295,10 +325,10 @@ def gen_fzp():
         "connector1": "IN- (header pin 2)",
         "connector2": "VBS (header pin 3, bus-voltage sense)",
         "connector3": "ALE (header pin 4, alert output)",
-        "connector4": "SDA (header pin 5, I2C data)",
-        "connector5": "SCL (header pin 6, I2C clock)",
+        "connector4": "SCL (header pin 5, I2C clock)",
+        "connector5": "SDA (header pin 6, I2C data)",
         "connector6": "GND (header pin 7)",
-        "connector7": "VCC (header pin 8 / rightmost, square pad, 3.3-5 V)",
+        "connector7": "VCC (header pin 8 / rightmost, 3.3-5 V)",
     }
     for i, (cid, name) in enumerate(PINS):
         conns.append(
@@ -311,14 +341,28 @@ def gen_fzp():
             '   </views>\n'
             '  </connector>\n'
             % (cid, name, descs[cid], cid, cid, cid, cid, cid))
+    for cid, name, desc in (
+        ("connector8", "IN+", "IN+ big solder pad (middle Ø2.77 mm hole) - same bus as header IN+"),
+        ("connector9", "IN-", "IN- big solder pad (middle Ø2.77 mm hole) - same bus as header IN-"),
+    ):
+        conns.append(
+            '  <connector id="%s" name="%s" type="male">\n'
+            '   <description>%s</description>\n'
+            '   <views>\n'
+            '    <breadboardView><p layer="breadboard" svgId="%spin"/></breadboardView>\n'
+            '    <pcbView><p layer="copper0" svgId="%spad"/><p layer="copper1" svgId="%spad"/></pcbView>\n'
+            '   </views>\n'
+            '  </connector>\n'
+            % (cid, name, desc, cid, cid, cid))
     description = (
         "Blue INA226 current/voltage monitor module, %s version (shunt %s, %s, %s full-scale). "
         "Real board: 21.20 x 19.08 mm; 8-pin 2.54 mm header along bottom edge in order "
-        "IN+ IN- VBS ALE SDA SCL GND VCC (VCC square pad); four top holes: two outer Ø3.25 mm "
-        "mounting holes and two middle Ø2.77 mm IN+/IN- holes; 2512 shunt marked %s; INA226 "
-        "VSSOP-10 and small passives. VCC 3.3-5 V, I2C address 0x40 (back-side A0/A1/VCC pads "
-        "are not brought out as connectors). PCB view is an 8-pin through-hole footprint with "
-        "board outline and hole hints. Dimensions from Fritzing forum INA226 blue-version thread."
+        "IN+ IN- VBS ALE SCL SDA GND VCC; four top holes: two outer Ø3.25 mm "
+        "mounting holes and two middle Ø2.77 mm IN+/IN- solder pads (bused to header IN+/IN-); "
+        "2512 shunt marked %s; INA226 VSSOP-10 and small passives. VCC 3.3-5 V, I2C address 0x40 "
+        "(back-side A0/A1/VCC pads are not brought out as connectors). PCB view has the 8-pin "
+        "through-hole header plus two large plated IN+/IN- pads and two non-plated mounting holes. "
+        "Dimensions from Fritzing forum INA226 blue-version thread."
         % (VARIANT, SHUNT_OHM, SHUNT_LSB, SHUNT_RANGE, SHUNT_TEXT)
     )
     return (
@@ -374,6 +418,16 @@ def gen_fzp():
         '   </layers>\n'
         '  </pcbView>\n'
         ' </views>\n'
+        ' <buses>\n'
+        '  <bus id="IN+">\n'
+        '   <nodeMember connectorId="connector0"/>\n'
+        '   <nodeMember connectorId="connector8"/>\n'
+        '  </bus>\n'
+        '  <bus id="IN-">\n'
+        '   <nodeMember connectorId="connector1"/>\n'
+        '   <nodeMember connectorId="connector9"/>\n'
+        '  </bus>\n'
+        ' </buses>\n'
         ' <connectors>\n'
         '%s'
         ' </connectors>\n'

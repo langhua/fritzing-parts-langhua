@@ -24,7 +24,7 @@
   <property name="Pins">8</property>
   <property name="Pin Spacing">2.54mm (0.1in)</property>
  </properties>
- <description>Blue INA226 current/voltage monitor module, R050 version (shunt 0.05Ω, 50µA, ±1.64 A full-scale). Real board: 21.20 x 19.08 mm; 8-pin 2.54 mm header along bottom edge in order IN+ IN- VBS ALE SDA SCL GND VCC (VCC square pad); four top holes: two outer Ø3.25 mm mounting holes and two middle Ø2.77 mm IN+/IN- holes; 2512 shunt marked R050; INA226 VSSOP-10 and small passives. VCC 3.3-5 V, I2C address 0x40 (back-side A0/A1/VCC pads are not brought out as connectors). PCB view is an 8-pin through-hole footprint with board outline and hole hints. Dimensions from Fritzing forum INA226 blue-version thread.</description>
+ <description>Blue INA226 current/voltage monitor module, R050 version (shunt 0.05Ω, 50µA, ±1.64 A full-scale). Real board: 21.20 x 19.08 mm; 8-pin 2.54 mm header along bottom edge in order IN+ IN- VBS ALE SCL SDA GND VCC; four top holes: two outer Ø3.25 mm mounting holes and two middle Ø2.77 mm IN+/IN- solder pads (bused to header IN+/IN-); 2512 shunt marked R050; INA226 VSSOP-10 and small passives. VCC 3.3-5 V, I2C address 0x40 (back-side A0/A1/VCC pads are not brought out as connectors). PCB view has the 8-pin through-hole header plus two large plated IN+/IN- pads and two non-plated mounting holes. Dimensions from Fritzing forum INA226 blue-version thread.</description>
  <views>
   <iconView>
    <layers image="icon/INA226-R050_icon.svg">
@@ -49,6 +49,16 @@
    </layers>
   </pcbView>
  </views>
+ <buses>
+  <bus id="IN+">
+   <nodeMember connectorId="connector0"/>
+   <nodeMember connectorId="connector8"/>
+  </bus>
+  <bus id="IN-">
+   <nodeMember connectorId="connector1"/>
+   <nodeMember connectorId="connector9"/>
+  </bus>
+ </buses>
  <connectors>
   <connector id="connector0" name="IN+" type="male">
    <description>IN+ (header pin 1 / leftmost)</description>
@@ -82,16 +92,16 @@
     <pcbView><p layer="copper0" svgId="connector3pad"/><p layer="copper1" svgId="connector3pad"/></pcbView>
    </views>
   </connector>
-  <connector id="connector4" name="SDA" type="male">
-   <description>SDA (header pin 5, I2C data)</description>
+  <connector id="connector4" name="SCL" type="male">
+   <description>SCL (header pin 5, I2C clock)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
     <pcbView><p layer="copper0" svgId="connector4pad"/><p layer="copper1" svgId="connector4pad"/></pcbView>
    </views>
   </connector>
-  <connector id="connector5" name="SCL" type="male">
-   <description>SCL (header pin 6, I2C clock)</description>
+  <connector id="connector5" name="SDA" type="male">
+   <description>SDA (header pin 6, I2C data)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
@@ -107,11 +117,25 @@
    </views>
   </connector>
   <connector id="connector7" name="VCC" type="male">
-   <description>VCC (header pin 8 / rightmost, square pad, 3.3-5 V)</description>
+   <description>VCC (header pin 8 / rightmost, 3.3-5 V)</description>
    <views>
     <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
     <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
     <pcbView><p layer="copper0" svgId="connector7pad"/><p layer="copper1" svgId="connector7pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="IN+" type="male">
+   <description>IN+ big solder pad (middle Ø2.77 mm hole) - same bus as header IN+</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <pcbView><p layer="copper0" svgId="connector8pad"/><p layer="copper1" svgId="connector8pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="IN-" type="male">
+   <description>IN- big solder pad (middle Ø2.77 mm hole) - same bus as header IN-</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <pcbView><p layer="copper0" svgId="connector9pad"/><p layer="copper1" svgId="connector9pad"/></pcbView>
    </views>
   </connector>
  </connectors>

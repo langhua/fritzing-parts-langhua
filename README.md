@@ -114,7 +114,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | FPC05-2H10PX | SMD FPC 连接器（10 脚 0.5mm） | `fzpz/FPC05-2H10PX.fzpz` |
 | FPC-05F-12P-H15 | FFC/FPC 连接器 0.5mm/12P，翻盖式/前翻、下接，H1.5 | `fzpz/FPC-05F-12P-H15.fzpz` |
 | H1102NLT | Pulse 网络隔离变压器（16 脚 SOIC；4/5/12/13 = NC） | `fzpz/H1102NLT.fzpz` |
-| INA226-R100 | **INA226 电流/电压监控模块（蓝色，R100 = 0.1Ω 分流，21.20 × 19.08 mm）**；8 针 2.54 mm 排针，左→右丝印 **`IN+ IN- VBS ALE SDA SCL GND VCC`**（VCC 方盘）；上方两安装孔 Ø3.25 mm + 中间 IN+/IN- 大孔 Ø2.77 mm；2512 分流丝印 **R100**；LSB≈25µA（满量程约 ±819mA）；I2C 0x40，VCC 3.3–5V；面包板/原理图/PCB/icon 四视图 | `fzpz/INA226-R100.fzpz` |
+| INA226-R100 | **INA226 电流/电压监控模块（蓝色，R100 = 0.1Ω 分流，21.20 × 19.08 mm）**；8 针 2.54 mm 排针，左→右丝印 **`IN+ IN- VBS ALE SCL SDA GND VCC`**（8 个圆形焊盘；实物 SCL 在 SDA 上方）；上方两安装孔 Ø3.25 mm + 中间可焊 IN+/IN- 大孔 Ø2.77 mm（正面丝印 IN+/IN-；面包板四孔透明挖空，中间两大孔为 connector8/9 与 IN+/IN- 排针同 bus；PCB 两侧为 nonconn 安装孔、中间为大铜环焊盘）；2512 分流丝印 **R100**；LSB≈25µA（满量程约 ±819mA）；I2C 0x40，VCC 3.3–5V；面包板/原理图/PCB/icon 四视图 | `fzpz/INA226-R100.fzpz` |
 | INA226-R050 | **INA226 电流/电压监控模块（同板，R050 = 0.05Ω 分流）**；几何/脚序与 `INA226-R100` 完全一致，仅分流丝印/属性不同；LSB≈50µA（满量程约 ±1.64A），介于 R100 与 R010 之间 | `fzpz/INA226-R050.fzpz` |
 | INA226-R010 | **INA226 电流/电压监控模块（同板，R010 = 0.01Ω 分流）**；几何/脚序与 `INA226-R100` 完全一致，仅分流丝印/属性不同；LSB≈250µA（满量程约 ±8.19A），适合大电流、但 mA 级分辨率较粗 | `fzpz/INA226-R010.fzpz` |
 | KF301-5.08-2P | **5.08mm 2P 螺钉接线端子**（通孔；本体 10.16×7.6×11mm、脚距 5.08 = 2 格面包板网格；焊盘 孔 1.5 / 环 2.6）。配电板 5V 输入端子 | `fzpz/KF301-5.08-2P.fzpz` |
