@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- MSK12C02 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="12.00mm" height="6.00mm" viewBox="-6.00 -3.00 12.00 6.00">
+  <g id="icon">
+    <rect x="-4.000" y="-1.425" width="8.00" height="2.85" fill="#2b2b2b" stroke="none"/>
+    <rect x="-1.3" y="-0.7" width="2.6" height="1.4" fill="none" stroke="#7a7a7a" stroke-width="0.12"/>
+    <rect x="-0.65" y="-0.55" width="1.3" height="1.1" fill="#e8e8e8" stroke="none"/>
+    <text x="0" y="-1.55" font-size="0.85" fill="#d0d0d0" text-anchor="middle" font-family="DroidSans">ON</text>
+  </g>
+</svg>

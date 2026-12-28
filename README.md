@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（172 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（173 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -158,6 +158,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | SAM8108 | 开关机 IC（SOT23-6） | `fzpz/SAM8108.fzpz` |
 | SHC0420~SHC1265 | 模压功率电感（0420/0520/0630/1040/1250/1265） | `fzpz/SHC*.fzpz` |
 | SK-12D02VG3 | 滑动开关（SPDT，5 脚 = 3+2；本体 8.6×4.4×4.7mm） | `fzpz/SK-12D02VG3.fzpz` |
+| MSK12C02 | **超薄贴片滑动开关（SPDT，7 焊盘 = 3 信号 + 4 壳脚；本体 8.0×2.85×1.4mm）**；引脚 1/2(公共)/3 间距 2.25+1.5+3.0mm，壳脚 4 共地；2 个 Ø0.85 定位柱需板级 Ø0.9 孔；立创 C431540/C431541；面包板视图 = 4 针 2.54mm 转接板 | `fzpz/MSK12C02.fzpz` |
 | SM5206 | 锂电充电驱动（esop8） | `fzpz/SM5206.fzpz` |
 | SM5701 | DC-DC（0.9–6.5V 输入，3.3V 输出，SOT23-3） | `fzpz/SM5701.fzpz` |
 | SMA-PJ1.7-L9.5 | SMA 天线母座连接器（直插，L9.5，SIG+GND×4；面包板=绿色转接板） | `fzpz/SMA-PJ1.7-L9.5.fzpz` |

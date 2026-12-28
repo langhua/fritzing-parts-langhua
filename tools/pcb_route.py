@@ -371,32 +371,16 @@ def obstacles(model, part_copper=True, owners=None):
                 ("both", (c[0] - rr, c[1] - rr, c[0] + rr, c[1] + rr), U(HOLE_CLEAR_MM), dia))
     n_cu = 0
     if part_copper:
-        import xml.etree.ElementTree as ET
         for p in model.get("parts", []):
             if p.get("svg_text") is None or "loc" not in p:
                 continue
             mid = p.get("moduleId") or ""
             if PP.is_board(mid) or mid.startswith(("Breadboard", "Via", "Wire")):
                 continue
-            try:
-                root = ET.fromstring(p["svg_text"])
-                k, (ox, oy) = PB.svg_k(root)
-                shapes, _bad = PP.copper_shapes(root)
-            except Exception:                                      # noqa: BLE001
-                continue
-            flip = ((p.get("pv") or {}).get("bottom") or "").lower() == "true"
-            to_lay = (lambda L: ("copper0" if L == "copper1" else "copper1")) if flip else (lambda L: L)
-            for s in shapes:
-                lay = to_lay(s["layer"])
-                if lay not in LAYERS or s["id"]:
+            for lay, bb, sid in PP.part_shapes(p):
+                if lay not in LAYERS or sid:
                     continue                                       # 带 id 的 = 焊盘 ✓ 已算过 ✓
-                b = s["box"]
-                pts = [PB.apply(p["M"], (u - ox) * k, (v - oy) * k) for u, v in
-                       ((b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3]))]
                 n_cu += 1
-                xs = [p["loc"][0] + q[0] for q in pts]
-                ys = [p["loc"][1] + q[1] for q in pts]
-                bb = (min(xs), min(ys), max(xs), max(ys))
                 # ★★ 2026-10-03 修 ✓：件铜箔框**不许压住同一只件的焊盘** ✗。
                 #   病（**实测** ✓，`_work/probe_start.py` ✓）：4 张网**每一只脚**都被
                 #   `tag=None` 的件铜框盖住 ✗ ⇒ 布线器报 **“起点格空”** ✗、那张网永远布不通 ✗

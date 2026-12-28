@@ -106,7 +106,4 @@ No breadboard view: USON-10 is a 0.5 mm-pitch leadless package and cannot be plu
    </views>
   </connector>
  </connectors>
- <buses>
-  <bus id="GND"><nodeMember connectorId="connector2"/><nodeMember connectorId="connector7"/></bus>
- </buses>
 </module>

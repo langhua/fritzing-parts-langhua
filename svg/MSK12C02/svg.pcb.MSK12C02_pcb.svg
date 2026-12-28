@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- MSK12C02 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="12.0mm" height="12.0mm" viewBox="0 0 12.0 12.0">
+  <g id="copper1">
+    <g id="copper0"/>
+    <rect id="connector3pin" connectorname="4" x="1.803" y="4.582" width="1.05" height="0.70" fill="#F7BD13" stroke="none"/>
+    <rect id="connector2pin" connectorname="3" x="3.450" y="7.239" width="0.60" height="1.30" fill="#F7BD13" stroke="none"/>
+    <rect id="connector1pin" connectorname="2" x="4.950" y="7.239" width="0.60" height="1.30" fill="#F7BD13" stroke="none"/>
+    <rect id="connector0pin" connectorname="1" x="7.950" y="7.239" width="0.60" height="1.30" fill="#F7BD13" stroke="none"/>
+    <rect x="1.803" y="6.718" width="1.05" height="0.70" fill="#F7BD13" stroke="none"/>
+    <rect x="9.147" y="4.582" width="1.05" height="0.70" fill="#F7BD13" stroke="none"/>
+    <rect x="9.147" y="6.718" width="1.05" height="0.70" fill="#F7BD13" stroke="none"/>
+  </g>
+  <g id="silkscreen">
+    <rect x="2.000" y="4.575" width="8.00" height="2.85" fill="none" stroke="#f0f0f0" stroke-width="0.1524"/>
+    <rect x="4.700" y="5.300" width="2.60" height="1.40" fill="none" stroke="#f0f0f0" stroke-width="0.1524"/>
+    <rect x="5.350" y="5.450" width="1.30" height="1.10" fill="none" stroke="#f0f0f0" stroke-width="0.1524"/>
+    <circle cx="4.500" cy="6.000" r="0.425" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+    <circle cx="7.500" cy="6.000" r="0.425" fill="none" stroke="#f0f0f0" stroke-width="0.12"/>
+  </g>
+</svg>

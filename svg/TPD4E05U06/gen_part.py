@@ -24,6 +24,11 @@ r"""Generate **`TPD4E05U06`** —— TI 4 路 ESD / TVS 阵列（**USON-10 / DQA
 ★ 原理图脚序（`schem_check` ④ 要求沿框逆时针**递增**）：
     左(上→下) = 1(D1+) 2(D1-) 3(GND) 4(D2+)　→　右(下→上) = 5(D2-) 8(GND)
   即"脚号沿封装逆时针排"，与实物一致 ✓（左列 4 个、右列 2 个，5 与 4 同一行 ⇒ D2 对左右相对 ✓）。
+
+★ **2026-12-28：不再声明 `<bus id="GND">connector2+connector7</bus>`**（原来那两个 GND 脚并成同一 bus）——
+  布线器 `contract_same_bus` 把同一 bus 的脚**折成一个节点** ⇒ 只布一只、另一只的盘还当障碍，
+  0.5 mm 脚距上把出口封成口袋（节点板 v200 实测）。两块 GND 焊盘现在都要**物理铜连通** ✓
+  （原理图/网表不变：两脚仍是同一张 `GND` 网）。
 """
 import os
 import zipfile
@@ -50,7 +55,6 @@ PINS = [
     (8, "9", "NC", "pin 9 - NC (no internal connection; PCB pad only - leave open or tie to GND)"),
     (9, "10", "NC", "pin 10 - NC (no internal connection; PCB pad only - leave open or tie to GND)"),
 ]
-GND_CONNECTORS = ["connector2", "connector7"]
 
 # ── PCB land pattern（mm，中心对称）────────────────────────────────────────
 #   (connector 号, x 中心, 行: +1 = 下排(脚 1..5), -1 = 上排(脚 10..6), 焊盘宽)
@@ -186,10 +190,9 @@ def fzp_xml():
                      '   <description>%s</description>\n'
                      '   <views>\n%s   </views>\n'
                      '  </connector>\n' % (c, name, desc, "".join(v)))
-    bus = (' <buses>\n'
-           '  <bus id="GND">%s</bus>\n'
-           ' </buses>\n'
-           % "".join('<nodeMember connectorId="%s"/>' % c for c in GND_CONNECTORS))
+    # ★ 两个 GND 脚**不写 `<bus>`**（2026-12-28 ✓）：一写就按"同 bus 同节点"折叠 ⇒
+    #   布线器只布其中一只、另一只的盘变障碍（脚距 0.5 mm ⇒ 出口被封死）⇒ 见头注。
+    bus = ''
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
