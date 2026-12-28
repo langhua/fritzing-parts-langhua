@@ -138,7 +138,19 @@ NECK_ZONE_MM = 1.5
 #   ★ 挡法 = **方框**（`孔外接框 + HOLE_CLEAR_MM` ✓）—— 比方孔多挡四个角 ✓（更严 ✓，代价小 ✓）；
 #     校验器 `pcb_check` 第 ⑨ 条用**圆**的精确判据 ✓（两边各自实现 ✓，互不背书 ✓）。
 #   ★ 与 `pcb_check.HOLE_CLEAR_MM` **同值** ✓（改一处必须同步 ✓）。
-HOLE_CLEAR_MM = 0.25
+#   ★★ 2026-12-28（用户定 ✓）：「走线/过孔与安装孔要留安全距离」—— 0.25 → **1.0 mm**
+#     ⚠ 但**只对真安装孔**（Ø ≥ `HOLE_BIG_MM`）✓ —— 实测把 SW1 的 **Ø0.9 定位柱**也按 1.0 mm 挡，
+#     会把 TSSOP 那排底边脚（`U1.connector13/14/15` @ x 28.8…30.1）的出线口袋**封死**
+#     （`--why` 实测：起点可达区只剩 **63 格**，边界是 `安装孔(Ø0.9)` ＋ 两侧焊盘）✗。
+#     小孔（定位柱）仍在**开关本体那一坨里**，按旧值 0.25 mm ✓。
+HOLE_CLEAR_MM = 1.0
+HOLE_CLEAR_SMALL_MM = 0.25
+HOLE_BIG_MM = 1.5
+
+
+def hole_clear_mm(dia):
+    """孔的净距规则：真安装孔（Ø ≥ 1.5 mm）用 `HOLE_CLEAR_MM`，小孔（定位柱）用旧值"""
+    return HOLE_CLEAR_MM if dia >= HOLE_BIG_MM else HOLE_CLEAR_SMALL_MM
 # ★★ 过孔**递增代价** ✓（2026-09-30 用户定："改代价结构" ✓）——
 #   同一张网里**每多用一颗过孔**，下一颗就更贵 `VIA_ESCALATE` 倍 ✓：
 #     第 1 颗 = 1.0× ✓、第 2 颗 = 1.6× ✓、第 3 颗 = 2.2× ✓ …
@@ -362,13 +374,14 @@ def obstacles(model, part_copper=True, owners=None):
     #   所以必须**单独**按它的**外接框**挡 ✓（否则走线会直接穿过去 ✗，实测 4 根 ✓）。
     for (c, dia, _cup) in (model.get("holes") or ()):
         rr = U(dia / 2.0)                              # 孔半径 ⇒ sketch 单位 ✓
+        gr = U(hole_clear_mm(dia))
         items.append(("both", (c[0] - rr, c[1] - rr, c[0] + rr, c[1] + rr),
-                      U(HOLE_CLEAR_MM), None))
+                      gr, None))
         print_lab.append("安装孔(Ø%.1f mm)" % dia)
         n_hole += 1
         if owners is not None:
             owners.setdefault("hole", []).append(
-                ("both", (c[0] - rr, c[1] - rr, c[0] + rr, c[1] + rr), U(HOLE_CLEAR_MM), dia))
+                ("both", (c[0] - rr, c[1] - rr, c[0] + rr, c[1] + rr), gr, dia))
     n_cu = 0
     if part_copper:
         for p in model.get("parts", []):
@@ -2119,7 +2132,11 @@ def _route_once(items, rect, net_pads, pads, cell, via_cost, order, pre=None, wi
                     bx = (min(p2[0], q2[0]) - hw, min(p2[1], q2[1]) - hw,
                           max(p2[0], q2[0]) + hw, max(p2[1], q2[1]) + hw)
                     for k2, q in pads.items():
-                        if k2 in mykeys:
+                        # ★★ 2026-12-28：同 `<bus>` 被 `contract_same_bus` 折掉的**本网脚**（`_own_raw`）
+                        #   也要跳过 —— 否则 `GND` 的 `U1.VSS→EPAD` 一进 EPAD 就撞上同网的
+                        #   `EPAD_VIA` 盘框被判「压盘」（节点板 v201 实测 ✓，9 根热过孔全在同一条 bus 上）。
+                        #   同网 ⇒ 不是短路；它们本来就是一块铜。
+                        if k2 in mykeys or k2 in _own_raw:
                             continue
                         # ★★ 2026-10-01 修 ✗：**盘不在这一层就不算压** ✓！
                         #   ✗ 旧版不看层 ✗ ⇒ 一条 **copper1** 的段会被判成"压了 **copper0** 的盘" ✗。

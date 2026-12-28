@@ -189,7 +189,17 @@ NECK_TRIGGER_MM = 0.6048
 #     其中 −1.100 = 正**穿孔心** ✓）。
 #   ★ 与布线器的口径关系 ✓：那边把孔按**方框**挡（`pcb_route.HOLE_CLEAR_MM` ✓，多挡四个角 ✓ = 更严 ✓）；
 #     这里是**圆**的精确判据 ✓ —— 两边**各自实现** ✓（互不背书 ✓）。
-HOLE_CLEAR_MM = 0.25
+HOLE_CLEAR_MM = 1.0              # 2026-12-28 用户定：0.25 → 1.0 mm（与 pcb_route 同值 ✓）
+#   ★ 只对**真安装孔**（Ø ≥ 1.5 mm）✓ —— SW1 的 Ø0.9 定位柱按旧值 0.25 mm
+#     （实测：按 1.0 mm 挡会把 TSSOP 底边那排脚（`U1.connector13/14/15`）的出线口袋封死 ✗，
+#      `--why` 报起点可达区只剩 63 格）。与 `pcb_route.hole_clear_mm` 同口径。
+HOLE_CLEAR_SMALL_MM = 0.25
+HOLE_BIG_MM = 1.5
+
+
+def hole_clear_mm(dia):
+    """孔的净距规则：真安装孔（Ø ≥ 1.5 mm）用 `HOLE_CLEAR_MM`，小孔（定位柱）用旧值"""
+    return HOLE_CLEAR_MM if dia >= HOLE_BIG_MM else HOLE_CLEAR_SMALL_MM
 
 
 def rect_gap_mm(a, b):
@@ -1229,20 +1239,21 @@ def check(model, expect=None, allow=None):
     #     （其中一根距内壁 **−1.100 mm** = 正穿孔心 ✓）。
     for hi, (c, dia, _cup) in enumerate(model.get("holes") or ()):
         r = (dia / 2.0) / PW.SK                        # 孔半径 ⇒ sketch 单位 ✓
+        clr = hole_clear_mm(dia)
         for i, t in enumerate(traces):
             # ★ 2026-10-08 改 ✓：弦 → **真几何** ✓（孔旁边弯过去的弧也要算 ✓）
             d = (d_pt_trace(c, t) - r) * PW.SK
-            if d < HOLE_CLEAR_MM - 1e-9:
+            if d < clr - 1e-9:
                 probs.append("⑨ 安装孔：走线 #%d 距孔 #%d 内壁只有 %+.3f mm ✗"
                              "（需要 ≥ %.2f mm ✓；孔 Ø%.2f ✓%s）"
-                             % (i, hi, d, HOLE_CLEAR_MM, dia,
+                             % (i, hi, d, clr, dia,
                                 "，**穿体** ✗" if d < 0 else ""))
         for i, v in enumerate(vias):
             d = (math.hypot(v["p"][0] - c[0], v["p"][1] - c[1]) - r) * PW.SK
-            if d < HOLE_CLEAR_MM - 1e-9:
+            if d < clr - 1e-9:
                 probs.append("⑨ 安装孔：过孔 #%d 距孔 #%d 内壁只有 %+.3f mm ✗"
                              "（需要 ≥ %.2f mm ✓；孔 Ø%.2f ✓%s）"
-                             % (i, hi, d, HOLE_CLEAR_MM, dia,
+                             % (i, hi, d, clr, dia,
                                 "，**落在孔里** ✗" if d < 0 else ""))
 
     # ② 板外 ✓
