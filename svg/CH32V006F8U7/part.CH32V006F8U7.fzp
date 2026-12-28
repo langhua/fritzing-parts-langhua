@@ -22,7 +22,6 @@
  </views>
  <buses>
   <bus id="GND">
-   <nodeMember connectorId="connector3"/>
    <nodeMember connectorId="connector20"/>
    <nodeMember connectorId="connector21"/>
    <nodeMember connectorId="connector22"/>

@@ -75,6 +75,11 @@ def main():
                           lambda m: m.group(1) + "<description>%s</description>" % DESC,
                           text, count=1, flags=re.S)
             text = re.sub(r"<tags>.*?</tags>", "<tags>%s</tags>" % TAGS, text, flags=re.S)
+            # ★ 2026-12-28（节点板 v201 踩到）：GND 总线里**去掉 `connector3`（VSS）** —— 只留
+            #   `EPAD` + 它的 9 根热过孔（那 10 只确实是**同一块铜** ✓）。
+            #   病：走线器对同 `<bus>` 的脚 `contract_same_bus` 折成一个节点 ⇒ VSS 与 EPAD
+            #   只会有**一只**接到铜 ✗（另一只还被当"别人的盘"重新挡住）⇒ 两块焊盘都要各自的 GND 铜 ✓。
+            text = text.replace('   <nodeMember connectorId="connector3"/>\n', '', 1)
         out[fn] = text
     for fn, text in out.items():
         with open(os.path.join(HERE, fn), "w", encoding="utf-8", newline="\n") as f:

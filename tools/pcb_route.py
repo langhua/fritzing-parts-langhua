@@ -1797,6 +1797,13 @@ def _route_once(items, rect, net_pads, pads, cell, via_cost, order, pre=None, wi
         #   · **本网自己** ⇒ 用 `halo_own` ✓（同样是 0.55 ✓，**除了** EPAD/细间距 ⇒ 空集 ✓）。
         #   ✗ 2026-10-01 第三次修 ✓：原来本网只写“不设禁落区”✗ ⇒ 3 处真违规全是本网盘被压 ✓。
         mykeys = set(mem)
+        # ★★ 2026-12-28 加 ✓：**本网的全部脚**（含同 `<bus>` 被 `contract_same_bus` 折掉的 ✓）——
+        #   下面「挖完自己的盘再把别人的盘挡回去」那段要跳过它们 ✗。
+        #   病（节点板 v201 实测 ✓）：`CH32V006F8U7` 的 `EPAD` 与它 9 根热过孔同一条 `<bus>` ✓
+        #   ⇒ `mem` 只剩 `EPAD` 一只 ✓ ⇒ 9 只热过孔被当成"别人的盘"重新挡住 ✓
+        #   ⇒ 正中间那只过孔（`EPAD_VIA5`，就在 `EPAD` 盘心）把**起点格**堵死 ✗（起点格空 ✗）。
+        #   ✓ 它们本来就是同一块铜（网表里都列着 ✓、`obstacles()` 里也按本网豁免 ✓）⇒ 不重挡 ✓。
+        _own_raw = set(net_pads.get(net) or ())
         no_via = set(novia)
         for k2, st2 in halo.items():
             no_via |= (halo_own[k2] if k2 in mykeys else st2)
@@ -1898,7 +1905,7 @@ def _route_once(items, rect, net_pads, pads, cell, via_cost, order, pre=None, wi
                         g2 = max(g2, U(PITCH_MIN_MM))
                     for l2 in (LAYERS if lay == "both" else (lay,)):
                         grid.block_box(l2, box, g2, owner=lab2)
-            carve_pads(grid, pads, mem, grow, neck_grow)
+            carve_pads(grid, pads, _own_raw, grow, neck_grow)
             # ★★ 挖完自己的盘之后，把**别人的盘框本身**重新挡住 ✗✓（2026-10-01 ✓）
             #   为什么需要 ✗（实测 ✓）：`carve_pads` 为让线进自己的盘会挖 0.277 mm ✓，
             #   而 QFN 脚距只有 0.400 mm ✓ ⇒ 挖开区**盖住隔壁盘框的一角** ✗
@@ -1908,7 +1915,7 @@ def _route_once(items, rect, net_pads, pads, cell, via_cost, order, pre=None, wi
             #   ★ 只挡**盘框本身**（`grow=0` ✓、不加肥 ✓）：线仍可从盘**外侧的净空**里绕 ✓
             #     ⇒ 不会把细间距件的出口堵死 ✓（对比：按净空挡会 ⇒ 实测 0/9 ✗）。
             for k2, q2 in pads.items():
-                if k2 in mykeys:
+                if k2 in mykeys or k2 in _own_raw:
                     continue
                 bb = q2.get("box")
                 if not bb:
