@@ -89,6 +89,30 @@
         <instance moduleIdRef="SH1.0-3P-cable-OUT" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-OUT.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-IN" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-IN.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-OUT" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-OUT.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-IN" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-IN.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR-OUT" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR-OUT.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR-IN" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR-IN.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-OUT" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-OUT.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-IN" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-IN.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="开关（拨动 / 滑动 / 轻触）">
         <views>
             <iconView layer="icon">

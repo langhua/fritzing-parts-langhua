@@ -129,6 +129,15 @@ SHEETS = {
         #   接触点都在上下外侧（A 的接触点在插头上方）
         ("SH1.0-3P-cable-S", "SH1.0-3P-cable-S"), ("SH1.0-3P-cable-BLTR", "SH1.0-3P-cable-BLTR"),
         ("SH1.0-3P-cable-OUT", "SH1.0-3P-cable-OUT"),
+        # ★ 2027-01-01 补齐 2 长度 × 2 方向 × 3 接触方向 = 12 颗（母版 + 上面 3 颗 + 下面 8 颗）
+        ("SH1.0-3P-cable-IN", "SH1.0-3P-cable-IN"),
+        ("SH1.0-3P-cable-S-OUT", "SH1.0-3P-cable-S-OUT"),
+        ("SH1.0-3P-cable-S-IN", "SH1.0-3P-cable-S-IN"),
+        ("SH1.0-3P-cable-BLTR-OUT", "SH1.0-3P-cable-BLTR-OUT"),
+        ("SH1.0-3P-cable-BLTR-IN", "SH1.0-3P-cable-BLTR-IN"),
+        ("SH1.0-3P-cable-S-BLTR", "SH1.0-3P-cable-S-BLTR"),
+        ("SH1.0-3P-cable-S-BLTR-OUT", "SH1.0-3P-cable-S-BLTR-OUT"),
+        ("SH1.0-3P-cable-S-BLTR-IN", "SH1.0-3P-cable-S-BLTR-IN"),
         # ★ 2026-10-13 新增 1×N 公排针 ✓（2.54mm ✓，**1x2…1x10 九档** ✓）—— 载板
         #   `orpah-client-demo` 的 J1(4)/J2(6)/J4(7) 要用 ✓
         #   几何出处 = Fritzing 核心库的 3 脚 0.1in 公排针（`svg/core/pcb/Dagu_DGServo_9g_header_male_pcb.svg` ✓）

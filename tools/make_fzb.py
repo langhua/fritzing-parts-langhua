@@ -123,7 +123,11 @@ SECTIONS = {
                           "PinHeader-1x10"]),
         # ★ 2026-12-21 用户定：「把线单独做一个子分类」✓ —— 线（端子线 / 跳线）不算插座
         ("线（端子线）", ["SH1.0-3P-cable", "SH1.0-3P-cable-S", "SH1.0-3P-cable-BLTR",
-                        "SH1.0-3P-cable-OUT"]),
+                        "SH1.0-3P-cable-OUT", "SH1.0-3P-cable-IN",
+                        "SH1.0-3P-cable-S-OUT", "SH1.0-3P-cable-S-IN",
+                        "SH1.0-3P-cable-BLTR-OUT", "SH1.0-3P-cable-BLTR-IN",
+                        "SH1.0-3P-cable-S-BLTR", "SH1.0-3P-cable-S-BLTR-OUT",
+                        "SH1.0-3P-cable-S-BLTR-IN"]),
         ("开关（拨动 / 滑动 / 轻触）", ["DPDT7x7-6P", "SK-12D02VG3", "DSIC01LS-P", "TS-D014",
                                      "SMT-SW-PTS-820"]),
         ("按键", ["PB86-A0-BLACK", "PB86-A0-BLUE", "PB86-A0-GRAY", "PB86-A0-GREEN",
