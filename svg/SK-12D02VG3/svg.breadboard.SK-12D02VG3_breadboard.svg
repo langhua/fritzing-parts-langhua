@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="9.60mm" height="7.90mm" viewBox="0 0 9.60 7.90">
  <g id="breadboard">
-  <path d="M 4.800 4.900 L 6.800 4.900 L 6.800 7.400 L 6.300 7.400 L 5.800 6.800 L 5.300 7.400 L 4.800 7.400 Z" fill="#e8e8e8" stroke="none"/>
+  <path d="M 4.800 4.900 L 6.800 4.900 L 6.800 7.400 L 6.300 7.400 L 5.800 6.800 L 5.300 7.400 L 4.800 7.400 Z" fill="#8a8a8a" stroke="#4a4a4a" stroke-width="0.08"/>
   <rect x="0.500" y="0.500" width="8.60" height="4.40" fill="#2b2b2b" stroke="none"/>
   <circle cx="1.250" cy="1.250" r="0.30" fill="#c0c0c0" stroke="none"/>
   <text x="4.80" y="1.55" font-size="0.75" fill="#d0d0d0" text-anchor="middle" font-family="DroidSans">SK-12D02</text>

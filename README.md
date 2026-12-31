@@ -13,7 +13,7 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 179 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 191 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（184 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（196 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -142,12 +142,27 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | SH1.0-3P-cable-S-BLTR | **短 · 左下右上 · 同向**（母版的接触方向；锚点 A (9,234)(18,234)(27,234) ｜ B (45,36)(54,36)(63,36)，Δ=(36,−198)；画布 67×237（2027-01-01 裁到最小））| `fzpz/SH1.0-3P-cable-S-BLTR.fzpz` |
 | SH1.0-3P-cable-S-BLTR-OUT | **短 · 左下右上 · 都朝外**（Δ=(36,−198)，插头 B 中心 (72.5,62.7)；画布 67×210（2027-01-01 裁到最小））| `fzpz/SH1.0-3P-cable-S-BLTR-OUT.fzpz` |
 | SH1.0-3P-cable-S-BLTR-IN | **短 · 左下右上 · 都朝内**（Δ=(36,−198)，插头 A 中心 (36.5,260.7)；画布 67×268（2027-01-01 裁到最小））| `fzpz/SH1.0-3P-cable-S-BLTR-IN.fzpz` |
+| SH1.0-3P-cable-NC | **长 · 左上右下 · 同向**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×420（带接触点版 103×444，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-NC.fzpz` |
+| SH1.0-3P-cable-S-NC | **短 · 左上右下 · 同向**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×213（带接触点版 67×237，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-NC.fzpz` |
+| SH1.0-3P-cable-BLTR-NC | **长 · 左下右上 · 同向**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-BLTR` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×420（带接触点版 103×444，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-BLTR-NC.fzpz` |
+| SH1.0-3P-cable-OUT-NC | **长 · 左上右下 · 都外**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-OUT` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×367（带接触点版 103×417，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-OUT-NC.fzpz` |
+| SH1.0-3P-cable-IN-NC | **长 · 左上右下 · 都内**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-IN` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×473（带接触点版 103×475，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-IN-NC.fzpz` |
+| SH1.0-3P-cable-S-OUT-NC | **短 · 左上右下 · 都外**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S-OUT` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×160（带接触点版 67×210，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-OUT-NC.fzpz` |
+| SH1.0-3P-cable-S-IN-NC | **短 · 左上右下 · 都内**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S-IN` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×266（带接触点版 67×268，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-IN-NC.fzpz` |
+| SH1.0-3P-cable-BLTR-OUT-NC | **长 · 左下右上 · 都外**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-BLTR-OUT` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×367（带接触点版 103×417，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-BLTR-OUT-NC.fzpz` |
+| SH1.0-3P-cable-BLTR-IN-NC | **长 · 左下右上 · 都内**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-BLTR-IN` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 96×473（带接触点版 103×475，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-BLTR-IN-NC.fzpz` |
+| SH1.0-3P-cable-S-BLTR-NC | **短 · 左下右上 · 同向**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S-BLTR` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×213（带接触点版 67×237，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-BLTR-NC.fzpz` |
+| SH1.0-3P-cable-S-BLTR-OUT-NC | **短 · 左下右上 · 都外**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S-BLTR-OUT` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×160（带接触点版 67×210，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-BLTR-OUT-NC.fzpz` |
+| SH1.0-3P-cable-S-BLTR-IN-NC | **短 · 左下右上 · 都内**·**示意版（无接触点）**（2027-01-01 加；图形 = `SH1.0-3P-cable-S-BLTR-IN` 一模一样，但 `.fzp` 里 `<connectors></connectors>` 空着 ＋ 没有 `<bus>`、svg 里没有 `connectorNpin` ⇒ Fritzing 不给它吸附／不占孔／不接网，`bb_precheck`·`audit_layout` 也不把它当"插了脚的件"；画布 60×266（带接触点版 67×268，锚点那两段空档也裁了）⚠ 原点与带接触点版**不同**，不能原地换件）| `fzpz/SH1.0-3P-cable-S-BLTR-IN-NC.fzpz` |
 
 > **线缆矩阵补齐（2027-01-01）**：`SH1.0-3P-cable*` 共 **12 颗 = 2 长度（长 8 格×45 格 / 短 4 格×22 格）× 2 方向（左上右下 / 左下右上）× 3 接触方向（同向＝两头锚点都在插头下方；都内＝对着彼此；都外＝背对彼此）**。
 > 命名＝母版 `SH1.0-3P-cable` 上叠后缀：`-S`（短）`-BLTR`（左下右上）`-IN` / `-OUT`（都内／都外）；后缀顺序 `-S-BlTR-IN`。
 > 12 颗的 6 个锚点全部 ≡0 mod 9、两头 Δ 都是整格（`AGENTS §5c`）；同一 (长度, 方向) 的三种接触方向**锚点坐标完全相同**（换件不用重摆孔位）。
 >
 > **画布裁到最小（2027-01-01 用户定）**：用户报「线的 svg 范围太大，不好拖小板子接线」⇒ 12 颗的**面包板/icon 画布**全部改成「插头 ＋ 线 ＋ 6 个锚点」的**紧包围盒 ＋ 每边 2 单位余量**（设计坐标一行不改，只加一个 `OX, OY` 平移；★ `OX/OY` 必须 ≡0 mod 9 ⇒ 锚点仍全在 2.54 mm 格点、Δ 也不变）：长·同向/`-S`… = **103×444**（原 150×470）、长·`-OUT` = **103×417**（原 150×470）、长·`-IN` = **103×475**（原 150×524）、短 = **67×237**（原 114×263）/ 短·`-OUT` **67×210** / 短·`-IN` **67×268**（原 114×317）。⚠ 元件原点 = svg 左上角 ⇒ 草图里**已经摆过**这族件的，实例 `geometry` 要跟着 **+(18,0)**（`-IN`/`-OUT` 那几颗 **+(18,27)**）才原地不动；仓库里用到的两处（`pixel-main1node-breadboard.fzz`、`pixel-breadboard121_byHand.fzz`）已同步。
+> **示意版 `-NC`（no contacts，2027-01-01 用户定）**：需要一根「画上去但不占孔、不接网」的线（台架图里虚挂着的那种）⇒ 把 12 颗的图形原样复制一份，去掉全部电连接点：`.fzp` 的 `<connectors>` 留空 ＋ 无 `<bus>`、三个视图的 svg 里都没有 `connectorNpin`／`connectorNterminal`；画布进一步裁成「插头 ＋ 线」的紧包围盒 ＋ 2 单位（长 **96×420 / 96×367 / 96×473**、短 **60×213 / 60×160 / 60×266**）。⚠ 元件原点 = svg 左上角 ⇒ **与带接触点版不同**（不能"原地换件"；也没有 2.54 mm 格点约束 —— 没有锚点要落格）。
+>
+> ⚠ 没有连接点 ⇒ Fritzing 不让接线，`bb_probe` / `audit_layout` 的网表检查也不看它（**纯示意**）。
 | SOT23-Adapter-7510 | **SOT-23 → 2.54mm 转接小板**（7.5×10mm 绿板；一端 SOT-23 三焊盘、一端 3 个过孔；**面包板上三脚同一行、丝印左→右 `1 3 2`** ⇒ 不是 1-2-3 ✗；脚名 = 丝印编号 1/2/3） | `fzpz/SOT23-Adapter-7510.fzpz` |
 | SOT23-10-Adapter | **SOT23-10 / MSOP-10 → 2.54mm 转接小板**（**10.16×12.7mm** 绿板；中间两列 **0.95mm** SMD 焊盘、两侧各 5 个 2.54mm 过孔；**两列过孔相距 7.62mm = 3×2.54** ⇒ 面包板上正好插进相隔 3 格的孔 ✓；丝印 **左列上→下 `1 2 3 4 5`、右列上→下 `10 9 8 7 6`**；台架拿它当 `C4` 载体） | `fzpz/SOT23-10-Adapter.fzpz` |
 | Cap-Adapter-SOT23-10 | **254 pF 谐振电容板**（= `SOT23-10-Adapter` ＋ 板上已焊**三只** `0603`：`160+47+47`；**整体件**，面包板视图里是一块插得进面包板的板子 ✓；两端连接器 = 最下一排那两个过孔，相距 7.62mm；`VALUE` 常量在 `svg/Cap-Adapter-SOT23-10/gen_part.py`） | `fzpz/Cap-Adapter-SOT23-10.fzpz` |
@@ -174,7 +189,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | Supercap-1.5F | 法拉电容（超容）**1.5F 5.5V** —— 凯美 C 型 **Φ20.5×7mm**、引线距离 **6mm**（型号 `SE-5R5-D155VYC3G`；★ 6mm **不是** 2.54 的整数倍 ⇒ 插面包板需微掰引线） | `fzpz/Supercap-1.5F.fzpz` |
 | SAM8108 | 开关机 IC（SOT23-6） | `fzpz/SAM8108.fzpz` |
 | SHC0420~SHC1265 | 模压功率电感（0420/0520/0630/1040/1250/1265） | `fzpz/SHC*.fzpz` |
-| SK-12D02VG3 | 滑动开关（SPDT，5 脚 = 3+2；本体 8.6×4.4×4.7mm） | `fzpz/SK-12D02VG3.fzpz` |
+| SK-12D02VG3 | 滑动开关（SPDT，5 脚 = 3+2；本体 8.6×4.4×4.7mm；脚位从左到右 = **5 1 2 3 4**，2 = 公共端；**拨柄中深灰 `#8a8a8a` ＋ 深灰描边**（2027-01-01 用户定：原来 `#e8e8e8` 近白，在面包板白底上看不出拨杆）；拨柄画在本体**右半**（= 接 pin3 那一档）） | `fzpz/SK-12D02VG3.fzpz` |
 | MSK12C02 | **超薄贴片滑动开关（SPDT，7 焊盘 = 3 信号 + 4 壳脚；本体 8.0×2.85×1.4mm）**；引脚 1/2(公共)/3 间距 2.25+1.5+3.0mm，壳脚 4 共地；2 个 Ø0.85 定位柱需板级 Ø0.9 孔；立创 C431540/C431541；面包板视图 = 4 针 2.54mm 转接板 | `fzpz/MSK12C02.fzpz` |
 | SM5206 | 锂电充电驱动（esop8） | `fzpz/SM5206.fzpz` |
 | SM5701 | DC-DC（0.9–6.5V 输入，3.3V 输出，SOT23-3） | `fzpz/SM5701.fzpz` |

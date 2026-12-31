@@ -138,6 +138,19 @@ SHEETS = {
         ("SH1.0-3P-cable-S-BLTR", "SH1.0-3P-cable-S-BLTR"),
         ("SH1.0-3P-cable-S-BLTR-OUT", "SH1.0-3P-cable-S-BLTR-OUT"),
         ("SH1.0-3P-cable-S-BLTR-IN", "SH1.0-3P-cable-S-BLTR-IN"),
+        # ★ 2027-01-01 加：同样 12 颗的**示意版**（`-NC` = no contacts，没有电连接点 ⇒ 不占孔 / 不接网）
+        ("SH1.0-3P-cable-NC", "SH1.0-3P-cable-NC"),
+        ("SH1.0-3P-cable-S-NC", "SH1.0-3P-cable-S-NC"),
+        ("SH1.0-3P-cable-BLTR-NC", "SH1.0-3P-cable-BLTR-NC"),
+        ("SH1.0-3P-cable-OUT-NC", "SH1.0-3P-cable-OUT-NC"),
+        ("SH1.0-3P-cable-IN-NC", "SH1.0-3P-cable-IN-NC"),
+        ("SH1.0-3P-cable-S-OUT-NC", "SH1.0-3P-cable-S-OUT-NC"),
+        ("SH1.0-3P-cable-S-IN-NC", "SH1.0-3P-cable-S-IN-NC"),
+        ("SH1.0-3P-cable-BLTR-OUT-NC", "SH1.0-3P-cable-BLTR-OUT-NC"),
+        ("SH1.0-3P-cable-BLTR-IN-NC", "SH1.0-3P-cable-BLTR-IN-NC"),
+        ("SH1.0-3P-cable-S-BLTR-NC", "SH1.0-3P-cable-S-BLTR-NC"),
+        ("SH1.0-3P-cable-S-BLTR-OUT-NC", "SH1.0-3P-cable-S-BLTR-OUT-NC"),
+        ("SH1.0-3P-cable-S-BLTR-IN-NC", "SH1.0-3P-cable-S-BLTR-IN-NC"),
         # ★ 2026-10-13 新增 1×N 公排针 ✓（2.54mm ✓，**1x2…1x10 九档** ✓）—— 载板
         #   `orpah-client-demo` 的 J1(4)/J2(6)/J4(7) 要用 ✓
         #   几何出处 = Fritzing 核心库的 3 脚 0.1in 公排针（`svg/core/pcb/Dagu_DGServo_9g_header_male_pcb.svg` ✓）

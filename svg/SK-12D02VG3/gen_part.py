@@ -65,6 +65,9 @@ MP_PAD_W, MP_PAD_H = 1.20, 2.00            # 固定脚焊盘（pin4/5）
 DRILL = 0.70                               # 孔径
 SILK_ARM = 1.10                            # 丝印短竖线长（让开焊盘）
 ACT_W, ACT_L = 2.00, 2.50                  # 拨柄（宽 × 伸出长度）；宽 2 与行程 2 TRAVEL 同为图纸标注
+# ★ 拨柄配色（2027-01-01 用户定）：原来是 `#e8e8e8`（近白）⇒ 在面包板的白底上几乎看不出拨杆 ✗
+#   ⇒ 改成中深灰 `#8a8a8a` ＋ 深灰描边（本体的 `#2b2b2b` 仍然更深 ⇒ 分辨得出"本体 / 拨柄"两块）
+KNOB_FILL, KNOB_STROKE, KNOB_SW = "#8a8a8a", "#4a4a4a", 0.08
 
 SVG_HDR = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!-- SK-12D02VG3 -->\n'
 
@@ -110,7 +113,7 @@ def gen_icon_svg():
          f'viewBox="{x0:.2f} {y0:.2f} {W:.2f} {H:.2f}">\n',
          '  <g id="icon">\n']
     L.append(f'    <path d="{knob_path(0, 0, 1.0, BODY_H, ACT_W, ACT_L, ACT_W / 2.0)}" '
-             f'fill="#e8e8e8" stroke="none"/>\n')                          # 拨柄（左缘对齐本体中线）
+             f'fill="{KNOB_FILL}" stroke="{KNOB_STROKE}" stroke-width="{KNOB_SW}"/>\n')   # 拨柄（左缘对齐本体中线）
     L.append(f'    <rect x="{-hw:.3f}" y="{-hh:.3f}" width="{BODY_W:.2f}" height="{BODY_H:.2f}" '
              f'fill="#2b2b2b" stroke="none"/>\n')                              # 本体
     L.append(f'    <circle cx="{-hw + 0.75:.3f}" cy="{-hh + 0.75:.3f}" r="0.30" fill="#c0c0c0" '
@@ -147,7 +150,7 @@ def gen_breadboard_svg():
          ' <g id="breadboard">\n']
     # 与 icon 同一套形状：拨柄（左缘对齐本体中线）→ 本体 → pin1 标记
     L.append(f'  <path d="{knob_path(OX, OY, 1.0, BODY_H, ACT_W, ACT_L, ACT_W / 2.0)}" '
-             f'fill="#e8e8e8" stroke="none"/>\n')
+             f'fill="{KNOB_FILL}" stroke="{KNOB_STROKE}" stroke-width="{KNOB_SW}"/>\n')
     L.append(f'  <rect x="{OX - hw:.3f}" y="{OY - hh:.3f}" width="{BODY_W:.2f}" '
              f'height="{BODY_H:.2f}" fill="#2b2b2b" stroke="none"/>\n')
     L.append(f'  <circle cx="{OX - hw + 0.75:.3f}" cy="{OY - hh + 0.75:.3f}" r="0.30" '

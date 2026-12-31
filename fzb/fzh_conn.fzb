@@ -113,6 +113,42 @@
         <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-IN" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-IN.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-OUT-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-OUT-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-IN-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-IN-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-OUT-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-OUT-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-IN-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-IN-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR-OUT-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR-OUT-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR-IN-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR-IN-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-OUT-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-OUT-NC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S-BLTR-IN-NC" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S-BLTR-IN-NC.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="开关（拨动 / 滑动 / 轻触）">
         <views>
             <iconView layer="icon">

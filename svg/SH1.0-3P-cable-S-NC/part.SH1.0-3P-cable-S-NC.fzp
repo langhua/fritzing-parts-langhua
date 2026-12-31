@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.3" moduleId="SH1.0-3P-cable-S-NC">
+ <version>1</version>
+ <author>langhua</author>
+ <title>1.0mm 3P double-ended cable (SH1.0-3P) short, illustration (no contacts)</title>
+ <label>W</label>
+ <date>2027-01-01</date>
+ <tags><tag>cable</tag><tag>SH1.0</tag><tag>3P</tag><tag>jumper</tag></tags>
+ <properties>
+  <property name="family">cable</property>
+  <property name="series">SH1.0</property>
+  <property name="part number">SH1.0-3P-cable-S-NC</property>
+  <property name="pitch">1mm</property>
+  <property name="pins">0</property>
+  <property name="plug size">19 x 9.5</property>
+  <property name="wire width">2.2</property>
+  <property name="wire colors">red / black / yellow</property>
+  <property name="variant">short (delta 4x22 grid, about 56 mm), no contacts (illustration only)</property>
+ </properties>
+ <description>SH1.0 1mm 3P double-ended cable harness (short (delta 4x22 grid, about 56 mm), no contacts (illustration only)): no electrical connectors - illustration only (do not wire).</description>
+ <views>
+  <iconView><layers image="icon/SH1.0-3P-cable-S-NC_icon.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/SH1.0-3P-cable-S-NC_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView><layers image="schematic/SH1.0-3P-cable-S-NC_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+ </views>
+ <connectors>
+
+ </connectors>
+ <buses>
+
+ </buses>
+</module>
