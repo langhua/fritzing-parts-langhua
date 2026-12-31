@@ -125,6 +125,10 @@ SHEETS = {
         # ★ 2026-12-21 加：**SH1.0 3P 双头端子线**（台架 `J3` ↔ 节点 `N_J1` 那三根线做成一个「线」零件 ✓；
         #   与 `SH-1.0-3P-V` 配套：插头 19×9.5 正好塞进它的卡座；4 视图齐 ✓）
         ("SH1.0-3P-cable", "SH1.0-3P-cable"),
+        # ★ 2027-01-01 加：同一条线的三个变体 —— 短（Δ 4 格×22 格）／左下→右上（母版上下镜像）／
+        #   接触点都在上下外侧（A 的接触点在插头上方）
+        ("SH1.0-3P-cable-S", "SH1.0-3P-cable-S"), ("SH1.0-3P-cable-BLTR", "SH1.0-3P-cable-BLTR"),
+        ("SH1.0-3P-cable-OUT", "SH1.0-3P-cable-OUT"),
         # ★ 2026-10-13 新增 1×N 公排针 ✓（2.54mm ✓，**1x2…1x10 九档** ✓）—— 载板
         #   `orpah-client-demo` 的 J1(4)/J2(6)/J4(7) 要用 ✓
         #   几何出处 = Fritzing 核心库的 3 脚 0.1in 公排针（`svg/core/pcb/Dagu_DGServo_9g_header_male_pcb.svg` ✓）

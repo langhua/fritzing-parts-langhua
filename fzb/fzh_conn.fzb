@@ -80,6 +80,15 @@
         <instance moduleIdRef="SH1.0-3P-cable" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-S" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-S.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-BLTR" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-BLTR.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SH1.0-3P-cable-OUT" path="C:/Users/huaru/Documents/Fritzing/parts/user/SH1.0-3P-cable-OUT.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="开关（拨动 / 滑动 / 轻触）">
         <views>
             <iconView layer="icon">
