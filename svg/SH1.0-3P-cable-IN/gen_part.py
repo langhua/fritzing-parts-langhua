@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 r"""SH1.0-3P-cable-IN —— **SH1.0 3P 双头端子线**（long, top-left to bottom-right, contacts inward (both plugs contact points face each other)）（2027-01-01 加）。
 
+★ 2027-01-01 用户定：**画布裁到最小**（原来看不见的留白太大，选框比线粗一大截、不好拖小板子绕线）：
+  设计坐标一行不改，只加一个 `OX, OY` 平移 + 把 `W, H` 换成紧包围盒（插头 + 线 + 6 个锚点，各边 +2 余量）；
+  本颗 `OX, OY = (18, 0)`、画布 **103×475**（原 150×524）。
+  锚点（**svg 坐标**，都仍 ≡0 mod 9）：A [(9, 36), (18, 36), (27, 36)] ｜ B [(81, 441), (90, 441), (99, 441)]
+  ⚠ 草图里已经摆了这颗件 ⇒ 实例 `geometry` 要跟着 **+(18, 0)** 才原地不动（元件原点 = svg 左上角）。
+
 **全 12 颗矩阵**（2 长度 × 2 方向 × 3 接触方向，母版是「长 · 左上右下 · 同向」）：
   · 长度：长 Δ=(72,405)=8 格×45 格（≈114 mm）／短 Δ=(36,198)=4 格×22 格（≈56 mm）；
   · 方向：左上右下（A 左上、B 右下）／左下右上（A 左下、B 右上 = 上下镜像）；
@@ -43,8 +49,12 @@ PARAMS = {
     "wire_gap": 5.0,
     "colors": ("#e03030", "#1a1a1a", "#f0d000"),   # 红 / 黑 / 黄
 }
-W, H = 150, 524
+W, H = 103, 475                 # ★ 紧包围盒（2027-01-01 裁掉四周留白；原 150×524）
 ANCHOR_DY = 26.7
+# ★ 2027-01-01：画布裁到「插头 + 线 + 6 个锚点」的紧包围盒（用户：原来选框比线粗一大截，不好拖小板子）
+#   设计坐标一律不动，只整体平移 (OX, OY) 再取景；★ OX/OY 必须 ≡0 mod 9 ⇒ 锚点仍在 2.54 mm 格点、Δ 不变
+#   ⚠ 草图里已经摆了这颗件的话，实例的 geometry 要跟着 +(OX, OY) 才**原地不动**
+OX, OY = 18, 0
 ANCHOR_ROW_A, ANCHOR_ROW_B = 36, 441
 ANCHOR_X_A, ANCHOR_X_B = 27, 99
 SIGN_A, SIGN_B = 1, -1      # 锚点相对插头中心：+1 = 在下方，-1 = 在上方
@@ -89,8 +99,8 @@ SVG_BB = """<?xml version="1.0" encoding="utf-8"?>
 
 def svg_body(p, layer):
     """面包板视图 / icon 视图（同一张图，只换 `<g id=…>` 的名字 ✓）"""
-    ax, ay = SOCKET_A
-    bx, by = SOCKET_B
+    ax, ay = SOCKET_A[0] - OX, SOCKET_A[1] - OY     # ★ 设计坐标 → 画布坐标（整体平移，见 OX/OY）
+    bx, by = SOCKET_B[0] - OX, SOCKET_B[1] - OY
     gap = p["wire_gap"]
     if WIRE_DOWN:
         y0 = ay + p["plug_h"] / 2.0          # A 的下沿
@@ -109,8 +119,8 @@ def svg_body(p, layer):
     plugs = _plug(ax, ay, p) + _plug(bx, by, p)
     anchors = "".join(
         '  <circle id="connector%dpin" cx="%g" cy="%g" r="1" fill="none" stroke="none"/>\n'
-        % (i, (ANCHOR_X_A if i < 3 else ANCHOR_X_B) + 9 * (i % 3),
-           ANCHOR_ROW_A if i < 3 else ANCHOR_ROW_B)
+        % (i, (ANCHOR_X_A if i < 3 else ANCHOR_X_B) + 9 * (i % 3) - OX,
+           (ANCHOR_ROW_A if i < 3 else ANCHOR_ROW_B) - OY)
         for i in range(6))
     return SVG_BB % {"w": W * MMU, "h": H * MMU, "W": W, "H": H, "layer": layer,
                      "wires": wires, "plugs": plugs, "anchors": anchors}

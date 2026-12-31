@@ -4027,342 +4027,342 @@
   </svg>
   <text x="161.00" y="87.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH-1.0-3P-V</text>
   <text x="161.00" y="90.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">5.43×4mm</text>
-  <svg id="p10" x="10.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 150 470" preserveAspectRatio="xMidYMid meet">
+  <svg id="p10" x="10.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 103 444" preserveAspectRatio="xMidYMid meet">
     <g id="p10_icon">
-      <path d="M31.5,14.1 C31.5,190 103.5,250 103.5,409.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,14.1 C36.5,190 108.5,250 108.5,409.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,14.1 C41.5,190 113.5,250 113.5,409.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,14.1 C13.5,190 85.5,250 85.5,409.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,14.1 C18.5,190 90.5,250 90.5,409.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,14.1 C23.5,190 95.5,250 95.5,409.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="414.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p10_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p10_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p10_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p10_connector3pin" cx="99" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p10_connector4pin" cx="108" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p10_connector5pin" cx="117" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector0pin" cx="9" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector1pin" cx="18" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector2pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector3pin" cx="81" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector4pin" cx="90" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p10_connector5pin" cx="99" cy="441" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="25.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable</text>
-  <text x="25.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×132.64mm</text>
-  <svg id="p11" x="44.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 114 263" preserveAspectRatio="xMidYMid meet">
+  <text x="25.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×125.31mm</text>
+  <svg id="p11" x="44.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 67 237" preserveAspectRatio="xMidYMid meet">
     <g id="p11_icon">
-      <path d="M31.5,14.1 C31.5,98 67.5,126.5 67.5,202.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,14.1 C36.5,98 72.5,126.5 72.5,202.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,14.1 C41.5,98 77.5,126.5 77.5,202.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,14.1 C13.5,98 49.5,126.5 49.5,202.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,14.1 C18.5,98 54.5,126.5 54.5,202.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,14.1 C23.5,98 59.5,126.5 59.5,202.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="207.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p11_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p11_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p11_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p11_connector3pin" cx="63" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p11_connector4pin" cx="72" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p11_connector5pin" cx="81" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector0pin" cx="9" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector1pin" cx="18" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector2pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector3pin" cx="45" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector4pin" cx="54" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p11_connector5pin" cx="63" cy="234" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="59.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S</text>
-  <text x="59.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×74.22mm</text>
-  <svg id="p12" x="78.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 150 470" preserveAspectRatio="xMidYMid meet">
+  <text x="59.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×66.89mm</text>
+  <svg id="p12" x="78.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 103 444" preserveAspectRatio="xMidYMid meet">
     <g id="p12_icon">
-      <path d="M31.5,409.6 C31.5,233.6 103.5,173.6 103.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,409.6 C36.5,233.6 108.5,173.6 108.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,409.6 C41.5,233.6 113.5,173.6 113.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,409.6 C13.5,233.6 85.5,173.6 85.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,409.6 C18.5,233.6 90.5,173.6 90.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,409.6 C23.5,233.6 95.5,173.6 95.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="9.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p12_connector0pin" cx="27" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p12_connector1pin" cx="36" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p12_connector2pin" cx="45" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p12_connector3pin" cx="99" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p12_connector4pin" cx="108" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p12_connector5pin" cx="117" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector0pin" cx="9" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector1pin" cx="18" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector2pin" cx="27" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector3pin" cx="81" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector4pin" cx="90" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p12_connector5pin" cx="99" cy="36" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="93.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-BLTR</text>
-  <text x="93.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×132.64mm</text>
-  <svg id="p13" x="112.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 150 470" preserveAspectRatio="xMidYMid meet">
+  <text x="93.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×125.31mm</text>
+  <svg id="p13" x="112.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 103 417" preserveAspectRatio="xMidYMid meet">
     <g id="p13_icon">
-      <path d="M31.5,67.5 C31.5,219.6 103.5,271.6 103.5,409.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,67.5 C36.5,219.6 108.5,271.6 108.5,409.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,67.5 C41.5,219.6 113.5,271.6 113.5,409.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,40.5 C13.5,219.6 85.5,271.6 85.5,382.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,40.5 C18.5,219.6 90.5,271.6 90.5,382.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,40.5 C23.5,219.6 95.5,271.6 95.5,382.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="58.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="60.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="414.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="31.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="33.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="382.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="384.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="387.3" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="387.3" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="387.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p13_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p13_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p13_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p13_connector3pin" cx="99" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p13_connector4pin" cx="108" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p13_connector5pin" cx="117" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector0pin" cx="9" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector1pin" cx="18" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector2pin" cx="27" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector3pin" cx="81" cy="414" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector4pin" cx="90" cy="414" r="1" fill="none" stroke="none"/>
+      <circle id="p13_connector5pin" cx="99" cy="414" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="127.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-OUT</text>
-  <text x="127.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×132.64mm</text>
-  <svg id="p14" x="146.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 150 524" preserveAspectRatio="xMidYMid meet">
+  <text x="127.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×117.69mm</text>
+  <svg id="p14" x="146.00" y="94.50" width="30.00" height="22.00" viewBox="0 0 103 475" preserveAspectRatio="xMidYMid meet">
     <g id="p14_icon">
-      <path d="M31.5,14.1 C31.5,213.8 103.5,281.9 103.5,462.9" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,14.1 C36.5,213.8 108.5,281.9 108.5,462.9" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,14.1 C41.5,213.8 113.5,281.9 113.5,462.9" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,14.1 C13.5,213.8 85.5,281.9 85.5,462.9" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,14.1 C18.5,213.8 90.5,281.9 90.5,462.9" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,14.1 C23.5,213.8 95.5,281.9 95.5,462.9" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="462.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="465.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="467.7" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="467.7" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="462.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="465.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="467.7" r="1.3" fill="#c9a227"/>
     
-      <circle id="p14_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p14_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p14_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p14_connector3pin" cx="99" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p14_connector4pin" cx="108" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p14_connector5pin" cx="117" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector0pin" cx="9" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector1pin" cx="18" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector2pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector3pin" cx="81" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector4pin" cx="90" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p14_connector5pin" cx="99" cy="441" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="161.00" y="121.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-IN</text>
-  <text x="161.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×147.88mm</text>
-  <svg id="p15" x="10.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 114 263" preserveAspectRatio="xMidYMid meet">
+  <text x="161.00" y="124.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×134.06mm</text>
+  <svg id="p15" x="10.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 67 210" preserveAspectRatio="xMidYMid meet">
     <g id="p15_icon">
-      <path d="M31.5,67.5 C31.5,127.6 67.5,148.0 67.5,202.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,67.5 C36.5,127.6 72.5,148.0 72.5,202.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,67.5 C41.5,127.6 77.5,148.0 77.5,202.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,40.5 C13.5,100.6 49.5,121.0 49.5,175.6" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,40.5 C18.5,100.6 54.5,121.0 54.5,175.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,40.5 C23.5,100.6 59.5,121.0 59.5,175.6" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="58.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="60.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="31.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="33.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="175.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="177.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="180.3" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="180.3" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="180.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p15_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p15_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p15_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p15_connector3pin" cx="63" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p15_connector4pin" cx="72" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p15_connector5pin" cx="81" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector0pin" cx="9" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector1pin" cx="18" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector2pin" cx="27" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector3pin" cx="45" cy="207" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector4pin" cx="54" cy="207" r="1" fill="none" stroke="none"/>
+      <circle id="p15_connector5pin" cx="63" cy="207" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="25.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S-OUT</text>
-  <text x="25.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×74.22mm</text>
-  <svg id="p16" x="44.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 114 317" preserveAspectRatio="xMidYMid meet">
+  <text x="25.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×59.27mm</text>
+  <svg id="p16" x="44.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 67 268" preserveAspectRatio="xMidYMid meet">
     <g id="p16_icon">
-      <path d="M31.5,14.1 C31.5,121.7 67.5,158.4 67.5,255.9" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,14.1 C36.5,121.7 72.5,158.4 72.5,255.9" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,14.1 C41.5,121.7 77.5,158.4 77.5,255.9" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,14.1 C13.5,121.7 49.5,158.4 49.5,255.9" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,14.1 C18.5,121.7 54.5,158.4 54.5,255.9" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,14.1 C23.5,121.7 59.5,158.4 59.5,255.9" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="255.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="258.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="260.7" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="260.7" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="255.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="258.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="260.7" r="1.3" fill="#c9a227"/>
     
-      <circle id="p16_connector0pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p16_connector1pin" cx="36" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p16_connector2pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p16_connector3pin" cx="63" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p16_connector4pin" cx="72" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p16_connector5pin" cx="81" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector0pin" cx="9" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector1pin" cx="18" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector2pin" cx="27" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector3pin" cx="45" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector4pin" cx="54" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p16_connector5pin" cx="63" cy="234" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="59.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S-IN</text>
-  <text x="59.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×89.46mm</text>
-  <svg id="p17" x="78.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 150 470" preserveAspectRatio="xMidYMid meet">
+  <text x="59.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×75.64mm</text>
+  <svg id="p17" x="78.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 103 417" preserveAspectRatio="xMidYMid meet">
     <g id="p17_icon">
-      <path d="M31.5,409.6 C31.5,257.4 103.5,205.5 103.5,67.5" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,409.6 C36.5,257.4 108.5,205.5 108.5,67.5" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,409.6 C41.5,257.4 113.5,205.5 113.5,67.5" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,382.6 C13.5,230.4 85.5,178.5 85.5,40.5" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,382.6 C18.5,230.4 90.5,178.5 90.5,40.5" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,382.6 C23.5,230.4 95.5,178.5 95.5,40.5" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="409.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="411.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="414.3" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="58.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="60.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="62.7" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="382.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="384.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="387.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="387.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="387.3" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="31.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="33.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="35.7" r="1.3" fill="#c9a227"/>
     
-      <circle id="p17_connector0pin" cx="27" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p17_connector1pin" cx="36" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p17_connector2pin" cx="45" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p17_connector3pin" cx="99" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p17_connector4pin" cx="108" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p17_connector5pin" cx="117" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector0pin" cx="9" cy="414" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector1pin" cx="18" cy="414" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector2pin" cx="27" cy="414" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector3pin" cx="81" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector4pin" cx="90" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p17_connector5pin" cx="99" cy="9" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="93.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-BLTR-OUT</text>
-  <text x="93.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×132.64mm</text>
-  <svg id="p18" x="112.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 150 524" preserveAspectRatio="xMidYMid meet">
+  <text x="93.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×117.69mm</text>
+  <svg id="p18" x="112.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 103 475" preserveAspectRatio="xMidYMid meet">
     <g id="p18_icon">
-      <path d="M31.5,462.9 C31.5,263.2 103.5,195.1 103.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,462.9 C36.5,263.2 108.5,195.1 108.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,462.9 C41.5,263.2 113.5,195.1 113.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,462.9 C13.5,263.2 85.5,195.1 85.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,462.9 C18.5,263.2 90.5,195.1 90.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,462.9 C23.5,263.2 95.5,195.1 95.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="462.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="465.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="467.7" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="467.7" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="467.7" r="1.3" fill="#c9a227"/>
-      <rect x="99" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="101.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="103.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="108.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="113.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="462.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="465.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="467.7" r="1.3" fill="#c9a227"/>
+      <rect x="81" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="83.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="85.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="90.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="95.5" cy="9.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p18_connector0pin" cx="27" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p18_connector1pin" cx="36" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p18_connector2pin" cx="45" cy="441" r="1" fill="none" stroke="none"/>
-      <circle id="p18_connector3pin" cx="99" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p18_connector4pin" cx="108" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p18_connector5pin" cx="117" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector0pin" cx="9" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector1pin" cx="18" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector2pin" cx="27" cy="441" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector3pin" cx="81" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector4pin" cx="90" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p18_connector5pin" cx="99" cy="36" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="127.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-BLTR-IN</text>
-  <text x="127.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">42.33×147.88mm</text>
-  <svg id="p19" x="146.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 114 263" preserveAspectRatio="xMidYMid meet">
+  <text x="127.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">29.07×134.06mm</text>
+  <svg id="p19" x="146.00" y="128.50" width="30.00" height="22.00" viewBox="0 0 67 237" preserveAspectRatio="xMidYMid meet">
     <g id="p19_icon">
-      <path d="M31.5,202.6 C31.5,118.7 67.5,90.1 67.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,202.6 C36.5,118.7 72.5,90.1 72.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,202.6 C41.5,118.7 77.5,90.1 77.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,202.6 C13.5,118.7 49.5,90.1 49.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,202.6 C18.5,118.7 54.5,90.1 54.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,202.6 C23.5,118.7 59.5,90.1 59.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="207.3" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="9.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p19_connector0pin" cx="27" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p19_connector1pin" cx="36" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p19_connector2pin" cx="45" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p19_connector3pin" cx="63" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p19_connector4pin" cx="72" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p19_connector5pin" cx="81" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector0pin" cx="9" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector1pin" cx="18" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector2pin" cx="27" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector3pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector4pin" cx="54" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p19_connector5pin" cx="63" cy="36" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="161.00" y="155.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S-BLTR</text>
-  <text x="161.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×74.22mm</text>
-  <svg id="p20" x="10.00" y="162.50" width="30.00" height="22.00" viewBox="0 0 114 263" preserveAspectRatio="xMidYMid meet">
+  <text x="161.00" y="158.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×66.89mm</text>
+  <svg id="p20" x="10.00" y="162.50" width="30.00" height="22.00" viewBox="0 0 67 210" preserveAspectRatio="xMidYMid meet">
     <g id="p20_icon">
-      <path d="M31.5,202.6 C31.5,142.4 67.5,122.0 67.5,67.5" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,202.6 C36.5,142.4 72.5,122.0 72.5,67.5" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,202.6 C41.5,142.4 77.5,122.0 77.5,67.5" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,175.6 C13.5,115.4 49.5,95.0 49.5,40.5" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,175.6 C18.5,115.4 54.5,95.0 54.5,40.5" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,175.6 C23.5,115.4 59.5,95.0 59.5,40.5" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="202.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="204.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="207.3" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="58.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="60.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="62.7" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="62.7" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="175.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="177.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="180.3" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="180.3" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="180.3" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="31.0" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="33.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="35.7" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="35.7" r="1.3" fill="#c9a227"/>
     
-      <circle id="p20_connector0pin" cx="27" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p20_connector1pin" cx="36" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p20_connector2pin" cx="45" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p20_connector3pin" cx="63" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p20_connector4pin" cx="72" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p20_connector5pin" cx="81" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector0pin" cx="9" cy="207" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector1pin" cx="18" cy="207" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector2pin" cx="27" cy="207" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector3pin" cx="45" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector4pin" cx="54" cy="9" r="1" fill="none" stroke="none"/>
+      <circle id="p20_connector5pin" cx="63" cy="9" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="25.00" y="189.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S-BLTR-OUT</text>
-  <text x="25.00" y="192.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×74.22mm</text>
-  <svg id="p21" x="44.00" y="162.50" width="30.00" height="22.00" viewBox="0 0 114 317" preserveAspectRatio="xMidYMid meet">
+  <text x="25.00" y="192.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×59.27mm</text>
+  <svg id="p21" x="44.00" y="162.50" width="30.00" height="22.00" viewBox="0 0 67 268" preserveAspectRatio="xMidYMid meet">
     <g id="p21_icon">
-      <path d="M31.5,255.9 C31.5,148.3 67.5,111.6 67.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M36.5,255.9 C36.5,148.3 72.5,111.6 72.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M41.5,255.9 C41.5,148.3 77.5,111.6 77.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M13.5,255.9 C13.5,148.3 49.5,111.6 49.5,14.1" fill="none" stroke="#e03030" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18.5,255.9 C18.5,148.3 54.5,111.6 54.5,14.1" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23.5,255.9 C23.5,148.3 59.5,111.6 59.5,14.1" fill="none" stroke="#f0d000" stroke-width="2.2" stroke-linecap="round"/>
     
-      <rect x="27" y="255.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="29.5" y="258.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="31.5" cy="260.7" r="1.3" fill="#c9a227"/>
-      <circle cx="36.5" cy="260.7" r="1.3" fill="#c9a227"/>
-      <circle cx="41.5" cy="260.7" r="1.3" fill="#c9a227"/>
-      <rect x="63" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
-      <rect x="65.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
-      <circle cx="67.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="72.5" cy="9.3" r="1.3" fill="#c9a227"/>
-      <circle cx="77.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <rect x="9" y="255.9" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="11.5" y="258.2" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="13.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <circle cx="18.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <circle cx="23.5" cy="260.7" r="1.3" fill="#c9a227"/>
+      <rect x="45" y="4.6" width="19" height="9.5" rx="2.2" fill="#f4f4ef" stroke="#8a8a8a" stroke-width="1"/>
+      <rect x="47.5" y="6.9" width="14" height="5" rx="1.4" fill="#e6e2d2" stroke="#b9b3a0" stroke-width="0.6"/>
+      <circle cx="49.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="54.5" cy="9.3" r="1.3" fill="#c9a227"/>
+      <circle cx="59.5" cy="9.3" r="1.3" fill="#c9a227"/>
     
-      <circle id="p21_connector0pin" cx="27" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p21_connector1pin" cx="36" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p21_connector2pin" cx="45" cy="234" r="1" fill="none" stroke="none"/>
-      <circle id="p21_connector3pin" cx="63" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p21_connector4pin" cx="72" cy="36" r="1" fill="none" stroke="none"/>
-      <circle id="p21_connector5pin" cx="81" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector0pin" cx="9" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector1pin" cx="18" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector2pin" cx="27" cy="234" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector3pin" cx="45" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector4pin" cx="54" cy="36" r="1" fill="none" stroke="none"/>
+      <circle id="p21_connector5pin" cx="63" cy="36" r="1" fill="none" stroke="none"/>
     
      </g>
   </svg>
   <text x="59.00" y="189.10" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.6" fill="#202020" text-anchor="middle">SH1.0-3P-cable-S-BLTR-IN</text>
-  <text x="59.00" y="192.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">32.17×89.46mm</text>
+  <text x="59.00" y="192.30" font-family="DroidSans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#6b6b6b" text-anchor="middle">18.91×75.64mm</text>
   <svg id="p22" x="78.00" y="162.50" width="30.00" height="22.00" viewBox="-1.77 -1.77 3.54 6.08" preserveAspectRatio="xMidYMid meet">
     <g id="p22_breadboard">
       <rect x="-1.27" y="-1.27" width="2.54" height="5.08" fill="#404040" stroke="none"/>
