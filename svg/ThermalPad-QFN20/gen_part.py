@@ -31,11 +31,13 @@ LABEL = "TH"
 
 PCB_SVG = "svg.pcb.%s_pcb.svg" % PART_ID
 ICON_SVG = "svg.icon.%s_icon.svg" % PART_ID
+SCHEM_SVG = "svg.schematic.%s_schematic.svg" % PART_ID
 FZP = "part.%s.fzp" % PART_ID
 FZPZ = "ThermalPad-QFN20.fzpz"
 
 PCB_REF = "pcb/%s_pcb.svg" % PART_ID
 ICON_REF = "icon/%s_icon.svg" % PART_ID
+SCHEM_REF = "schematic/%s_schematic.svg" % PART_ID
 
 # ---- geometry (mm) -- 与 svg/CH32V002F4U6 的 EPAD / 热过孔口径一致 ------------
 EPAD_MM = 1.65            # 铜块边长
@@ -78,13 +80,39 @@ def pcb_svg():
     L.append('    <g id="copper0">\n')
     L.append('<path d="%s" fill="#F7BD13" fill-rule="evenodd" stroke="none"/>\n' % pad_d())
     for k, (dx, dy) in enumerate(via_pts()):
-        L.append('<circle id="connector%dpad" connectorname="VIA%d" cx="%.3f" '
+        L.append('<circle id="connector%dpad" connectorname="EPAD_VIA%d" cx="%.3f" '
                  'cy="%.3f" r="%.3f" stroke="#F7BD13" stroke-width="%.3f" '
                  'fill="none"/>\n' % (k, k + 1, dx, dy, vr, vw))
     L.append('    </g>\n')
     L.append('  </g>\n')
     L.append('</svg>\n')
     return "".join(L)
+
+
+# ---------------------------------------------------------- schematic view
+def schematic_svg():
+    """原理图符号：一根短引线 + 圆点（照 svg/NetLabel-Pad 的口径；只有 connector0 有符号，
+    connector1..8 是 PCB 专用 —— 和以前挂在 U1 名下的 EPAD_VIA1..9 一样）。
+
+    ★ 为什么要有它（2027-01-01）：`pcb_check` 的 ⑤ 按 `EXPECT` 认「焊盘 → 网名」，
+      `TH1` 的 9 只脚如果不进 `EXPECT`，它们就会被当成「GND 粘上了别的脚（短接）」✗；
+      进了 `EXPECT` 又要求原理图上真有这只脚 ⇒ 给 connector0 一个符号，其余 8 只靠 fzp 的
+      `<bus id="EPAD">` 继承网名 ✓（pcb_check 的「同 bus 继承」那条）。
+    """
+    s = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" '
+        'x="0px" y="0px" width="0.1in" height="0.1333333in" viewBox="0 0 9 12" xml:space="preserve">\n'
+        ' <g id="schematic">\n'
+        '  <line class="pin" id="connector0pin" connectorname="GND" fill="none" stroke="#787878" '
+        'stroke-width="0.75" stroke-linecap="round" x1="0.35" y1="6" x2="5.5" y2="6"/>\n'
+        '  <circle cx="0.35" cy="6" r="0.8" fill="none" stroke="#000000" stroke-width="0.5"/>\n'
+        '  <rect class="terminal" id="connector0terminal" x="0.35" y="6" width="0.0001" '
+        'height="0.0001" fill="none" stroke="none" stroke-width="0"/>\n'
+        ' </g>\n'
+        '</svg>\n'
+    )
+    return s
 
 
 # ---------------------------------------------------------------- icon view
@@ -106,15 +134,18 @@ def icon_svg():
 def fzp_xml():
     conns = []
     for k in range(len(via_pts())):
+        sch = ('    <schematicView><p layer="schematic" svgId="connector0pin" '
+               'terminalId="connector0terminal"/></schematicView>\n' if k == 0 else '')
         conns.append(
-            '  <connector id="connector%d" name="VIA%d" type="male">\n'
+            '  <connector id="connector%d" name="EPAD_VIA%d" type="male">\n'
             '   <description>thermal via %d - plated through, same copper as the '
             'thermal pad</description>\n'
-            '   <views><pcbView>\n'
+            '   <views>\n%s'
+            '    <pcbView>\n'
             '    <p layer="copper0" svgId="connector%dpad"/>\n'
             '    <p layer="copper1" svgId="connector%dpad"/>\n'
             '   </pcbView></views>\n'
-            '  </connector>\n' % (k, k + 1, k + 1, k, k))
+            '  </connector>\n' % (k, k + 1, k + 1, sch, k, k))
     members = "".join('   <nodeMember connectorId="connector%d"/>\n' % k
                       for k in range(len(via_pts())))
     return (
@@ -138,6 +169,8 @@ def fzp_xml():
         'copper layer.</description>\n'
         ' <views>\n'
         '  <iconView><layers image="%s"><layer layerId="icon"/></layers></iconView>\n'
+        '  <schematicView><layers image="%s"><layer layerId="schematic"/></layers>'
+        '</schematicView>\n'
         '  <pcbView><layers image="%s"><layer layerId="copper1"/>'
         '<layer layerId="copper0"/></layers></pcbView>\n'
         ' </views>\n'
@@ -146,12 +179,13 @@ def fzp_xml():
         ' </buses>\n'
         ' <connectors>\n%s </connectors>\n'
         '</module>\n'
-    ) % (TITLE, LABEL, ICON_REF, PCB_REF, members, "".join(conns))
+    ) % (TITLE, LABEL, ICON_REF, SCHEM_REF, PCB_REF, members, "".join(conns))
 
 
 def main():
     files = {
         PCB_SVG: pcb_svg(),
+        SCHEM_SVG: schematic_svg(),
         ICON_SVG: icon_svg(),
         FZP: fzp_xml(),
     }
