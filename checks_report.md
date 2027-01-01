@@ -1,22 +1,22 @@
 # checks 报告（fritzing-parts-langhua）
 
-跑的时间：2027-01-01 01:46:01 ｜ python 3.13.14 ｜ 平台 win32
+跑的时间：2027-01-01 13:17:34 ｜ python 3.13.14 ｜ 平台 win32
 结果：**7 过 / 0 跳过 / 0 不合格**
 
 | 闸门 | 结果 | 用时 |
 |---|---|---|
-| G1 文本卫生（全仓） | PASS | 1.1s |
+| G1 文本卫生（全仓） | PASS | 1.0s |
 | G2 README 一致性（全仓） | PASS | 0.1s |
-| G3 生成器可重生成（全仓） | PASS | 20.6s |
+| G3 生成器可重生成（全仓） | PASS | 23.2s |
 | G4 fzpz 装箱一致（全仓） | PASS | 0.4s |
-| G5 元件闸门（改动件） | PASS | 6.9s |
-| G6 单位口径（全仓） | PASS | 0.2s |
-| G7 元件箱小节覆盖（全仓） | PASS | 0.2s |
+| G5 元件闸门（改动件） | PASS | 6.2s |
+| G6 单位口径（全仓） | PASS | 0.3s |
+| G7 元件箱小节覆盖（全仓） | PASS | 0.4s |
 
 ## 明细
 
 ### G1 文本卫生（全仓） -> PASS
-- tracked 文件 1399 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
+- tracked 文件 1471 个；BOM 0、非 UTF-8 0、索引非 LF 0、垃圾路径 0
 
 ### G2 README 一致性（全仓） -> PASS
 - check_readme_table.py rc=0；=== 全部通过 ===
@@ -32,55 +32,41 @@
 - 注（外来包，仓库里没有同名源文件 ⇒ 不判它）：LM393-A3144-HALL-3PINS.fzpz（5 条）
 
 ### G5 元件闸门（改动件） -> PASS
-- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 25 个件
-- 已过：SH1.0-3P-cable / fzp_check rc=0
-- 已过：SH1.0-3P-cable-BLTR / fzp_check rc=0
-- 已过：SH1.0-3P-cable-BLTR-IN / fzp_check rc=0
+- B 档范围 = 本次改动到的件（基线 HEAD~1）；共 18 个件
+- 已过：CH32V002D4U6 / fzp_check rc=0
+- 已过：CH32V002D4U6 / schem_check rc=0
+- 已过：CH32V002F4U6 / fzp_check rc=0
+- 已过：CH32V002F4U6 / schem_check rc=0
+- 已过：CH32V003F4U6 / fzp_check rc=0
+- 已过：CH32V003F4U6 / schem_check rc=0
+- 已过：CH32V006F8U7 / fzp_check rc=0
+- 已过：CH32V006F8U7 / schem_check rc=0
+- 已过：CH32V203F8U6 / fzp_check rc=0
+- 已过：CH32V203F8U6 / schem_check rc=0
 - 已过：SH1.0-3P-cable-BLTR-IN-NC / fzp_check rc=0
 - 已过：SH1.0-3P-cable-BLTR-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-BLTR-OUT / fzp_check rc=0
 - 已过：SH1.0-3P-cable-BLTR-OUT-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-IN / fzp_check rc=0
 - 已过：SH1.0-3P-cable-IN-NC / fzp_check rc=0
 - 已过：SH1.0-3P-cable-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-OUT / fzp_check rc=0
 - 已过：SH1.0-3P-cable-OUT-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S-BLTR / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S-BLTR-IN / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-BLTR-IN-NC / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-BLTR-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S-BLTR-OUT / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-BLTR-OUT-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S-IN / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-IN-NC / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-NC / fzp_check rc=0
-- 已过：SH1.0-3P-cable-S-OUT / fzp_check rc=0
 - 已过：SH1.0-3P-cable-S-OUT-NC / fzp_check rc=0
 - 已过：SK-12D02VG3 / fzp_check rc=0
-- 跳过：SH1.0-3P-cable / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-BLTR / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-BLTR-IN / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-BLTR-IN-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-BLTR-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-BLTR-OUT / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-BLTR-OUT-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-IN / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-IN-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-OUT / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-OUT-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S-BLTR / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S-BLTR-IN / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-BLTR-IN-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-BLTR-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S-BLTR-OUT / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-BLTR-OUT-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S-IN / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-IN-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
-- 跳过：SH1.0-3P-cable-S-OUT / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SH1.0-3P-cable-S-OUT-NC / schem_check rc=2（跳过/提示）：=== 不适用：没找到符号框 —— 这看起来不是“矩形符号”原理图 ===
 - 跳过：SK-12D02VG3 / schem_check rc=2（跳过/提示）：=== 不适用：只有 2/5 个脚的引线贴着框 —— 这套符号的脚不是沿方框四边排的 ===
 

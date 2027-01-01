@@ -486,10 +486,12 @@ def pcb_svg():
     for tx, ty, tw, th in thermal_tie_rects():
         L.append('<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" '
                  'fill="#F7BD13" stroke="none"/>\n' % (tx, ty, tw, th))
-    # 热过孔：copper0 嵌在 copper1 里 ⇒ 两面都有铜；每个孔自带 id（自身是连接器）
-    L.append('<g id="copper0">\n')
-    L.append('<path d="%s" fill="#F7BD13" fill-rule="evenodd" stroke="none"/>\n'
-             % thermal_pad_d(0.0, 0.0, EPAD_MM, EPAD_MM))
+    # 热过孔：**只画在 copper1 这一层**（★ 2027-01-01 用户报「U1 变成双面都有引脚」后改）——
+    #   原来这里套了一个 `<g id="copper0">`（再画一遍 EPAD ＋ 9 个过孔圈），Fritzing 见到
+    #   「外层铜组非空 ＋ 里面还套一层非空铜组」就当**两面都有铜** ⇒ 件放到背面（`bottom="true"`）时
+    #   整块铜（20 个盘 ＋ EPAD ＋ 9 圈）**正反两面各出一份** ✗（实测 Gerber：`copperTop.gtl`
+    #   里 U1 的 20 个盘、9 个圈、EPAD 全都在，坐标与底层一模一样 ✓）。
+    #   ⇒ 单层画法（与库里的 0603/0805 SMD 件同口径：`<g id="copper1">` ＋ `<g id="silkscreen">`）。
     vo = THERMAL_VIA_DRILL + 2 * THERMAL_VIA_RING      # 铜盘外径 0.40
     vr = (vo + THERMAL_VIA_DRILL) / 4.0                # 0.150 ⇒ 2r−stroke = 0.20 ✓
     vw = (vo - THERMAL_VIA_DRILL) / 2.0                # 0.100
@@ -498,7 +500,6 @@ def pcb_svg():
                  'cy="%.3f" r="%.3f" stroke="#F7BD13" stroke-width="%.3f" '
                  'fill="none"/>\n'
                  % (n + 1 + k, PAD_NAME, k + 1, dx, dy, vr, vw))
-    L.append('</g>\n')
     L.append('  </g>\n')
     L.append('  <g id="silkscreen">\n')
     b = BODY_MM / 2.0
@@ -551,19 +552,19 @@ def fzp_xml():
         '    <pcbView><p layer="copper1" svgId="connector%dpad"/></pcbView>\n'
         '   </views>\n'
         '  </connector>\n' % (n, PAD_NAME, PAD_NAME, n, n, n, n))
-    # 热过孔：每个孔 = 一个连接器（copper0/copper1 两面）⇒ 两面都能拉线 ✓
+    # 热过孔：每个孔 = 一个连接器 —— ★ 只声明 copper1（单层 ✓ 2027-01-01 改，同上：声明两层
+    #   ⇒ Fritzing 当成两层都有铜 ⇒ 件放背面时正反各出一份 ✗）
     via_pts = thermal_via_pts(EPAD_MM, EPAD_MM)
     for k in range(len(via_pts)):
         cid = n + 1 + k
         conns.append(
             '  <connector id="connector%d" name="%s_VIA%d" type="male">\n'
-            '   <description>thermal via %d of the exposed pad - plated through, '
-            'same net as the exposed pad, routable on both copper layers</description>\n'
+            '   <description>thermal via %d of the exposed pad - same copper as the '
+            'exposed pad</description>\n'
             '   <views><pcbView>\n'
-            '    <p layer="copper0" svgId="connector%dpad"/>\n'
             '    <p layer="copper1" svgId="connector%dpad"/>\n'
             '   </pcbView></views>\n'
-            '  </connector>\n' % (cid, PAD_NAME, k + 1, k + 1, cid, cid))
+            '  </connector>\n' % (cid, PAD_NAME, k + 1, k + 1, cid))
     # 总线：GND/VSS 引脚 + 散热盘 + 它自己的热过孔 —— **同一块铜 / 同一个网**
     #   ★ 用户 2026-10-17 定：引脚里的 GND/VSS 都要与散热盘连上（与 BQ25570 同做法），
     #     所以这里合为一条 GND 总线（原先“散热盘不进 GND 总线”那条对本品作废）。
@@ -596,7 +597,7 @@ def fzp_xml():
         '  <iconView><layers image="icon/%s_icon.svg"><layer layerId="icon"/></layers></iconView>\n'
         '  <breadboardView fliphorizontal="true" flipvertical="true"><layers image="breadboard/%s_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>\n'
         '  <schematicView fliphorizontal="true" flipvertical="true"><layers image="schematic/%s_schematic.svg"><layer layerId="schematic"/></layers></schematicView>\n'
-        '  <pcbView><layers image="pcb/%s_pcb.svg"><layer layerId="silkscreen"/><layer layerId="copper0"/><layer layerId="copper1"/></layers></pcbView>\n'
+        '  <pcbView><layers image="pcb/%s_pcb.svg"><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>\n'
         ' </views>\n'
         '%s <connectors>\n%s</connectors>\n'
         '</module>\n'
