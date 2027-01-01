@@ -658,6 +658,9 @@ SPEC = [
     ("NFC_Coil_6T_0p2_I10p6_1", 2, [("connector0", "connector1", 8.032,
                                       "线圈两端：Δx=7.62、Δy=−2.54（各自等于 2.54×整数 ⇒ 同一 2.54 网格；"
                                       "见 docs/pcb-rules.md §8）")]),
+    ("NFC_Coil_6T_0p2_I14p7_1", 2, [("connector0", "connector1", 8.032,
+                                      "线圈两端：同 I10p6（**焊盘没动**，只是匝间 0.583→0.2 mm、"
+                                      "空心 ⌀10.6→⌀14.7）")]),
     ("lijaenargnn-ResistorModuleID", 2, [("connector0", "connector1", 1.70,
                                          "core `pcb/SMD_0603.svg`（2026-09-30 实测 ✓）")]),
     ("a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID", 2,
