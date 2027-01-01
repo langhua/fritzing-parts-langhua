@@ -655,6 +655,9 @@ SPEC = [
     ("WS2812B_1010_1", 4, [("connector0", "connector1", 0.85, "1010 land pattern（本库 gen_part.py）")]),
     ("SH-1.0-3P-V", 3, [("connector0", "connector1", 1.00, "SH1.0 脚距（图纸 DIM）")]),
     ("NFC_Coil_20mm_6T_0p2_1", 2, [("connector0", "connector1", 7.40, "线圈两端（本库 pcb svg）")]),
+    ("NFC_Coil_6T_0p2_I10p6_1", 2, [("connector0", "connector1", 8.032,
+                                      "线圈两端：Δx=7.62、Δy=−2.54（各自等于 2.54×整数 ⇒ 同一 2.54 网格；"
+                                      "见 docs/pcb-rules.md §8）")]),
     ("lijaenargnn-ResistorModuleID", 2, [("connector0", "connector1", 1.70,
                                          "core `pcb/SMD_0603.svg`（2026-09-30 实测 ✓）")]),
     ("a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID", 2,

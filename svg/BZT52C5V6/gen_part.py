@@ -105,32 +105,36 @@ def gen_breadboard_svg():
 
 
 def gen_schematic_svg():
-    """稳压管符号（BAT54 同款 Fritzing 风格）：左 = K（connector0），右 = A（connector1）。"""
+    """稳压管符号：照 Fritzing 核心 `diode_zener.svg` 的画法（**空心三角 ＋ Z 形阴极条**），
+    镜像成「左 = K（connector0）、右 = A（connector1）」。
+
+    ★ 用户 2027-01-02：「把 D9 换为 Fritzing 自带的齐纳二极管，它的画法更专业」——
+      原来那个是**实心黑三角 ＋ 三条独立竖线**（自己画的，粗），这次按核心件的**比例与线宽**
+      （stroke 0.7、white 填充、折角 round）重画，只做左右镜像（核心件是「阴极在右」）。
+    ★ 两个 `terminal` 的坐标（0.35 / 57.951、y=7.56）**一个字没动** ⇒ 走线不用改 ✓。
+    """
     y = 7.56
     L = [SVG_HDR,
          '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" '
          'width="0.6477778in" height="0.168in" viewBox="0 0 58.3 15.12" xml:space="preserve">\n',
          ' <g id="schematic">\n',
-         # pin K（左）
+         # pin K（左）：0.35 → 阴极条（x=24.0）
          '  <line class="pin" id="connector0pin" connectorname="K" fill="none" stroke="#787878" '
-         'stroke-width="0.75" stroke-linecap="round" x1="0.35" y1="%.2f" x2="22.0" y2="%.2f"/>\n'
+         'stroke-width="0.75" stroke-linecap="round" x1="0.35" y1="%.2f" x2="24.0" y2="%.2f"/>\n'
          % (y, y),
          '  <rect class="terminal" id="connector0terminal" x="0.35" y="%.2f" width="0.0001" '
          'height="0.0001" stroke="none" stroke-width="0" fill="none"/>\n' % y,
          '  <text transform="matrix(1 0 0 1 6.86 6.51)" fill="#8C8C8C" font-family="DroidSans" '
          'font-size="2.5">K</text>\n',
-         # 阴极条 + 稳压管 Z 形两折
-         '  <line fill="none" stroke="#000000" stroke-width="0.9" stroke-linecap="round" '
-         'x1="22.0" y1="4.40" x2="22.0" y2="10.72"/>\n',
-         '  <line fill="none" stroke="#000000" stroke-width="0.9" stroke-linecap="round" '
-         'x1="22.0" y1="4.40" x2="23.30" y2="3.10"/>\n',
-         '  <line fill="none" stroke="#000000" stroke-width="0.9" stroke-linecap="round" '
-         'x1="22.0" y1="10.72" x2="20.70" y2="12.02"/>\n',
-         # 三角形（阳极在右 → 尖朝左指阴极条）
-         '  <polygon fill="#000000" stroke="none" points="36.5,4.68 36.5,10.44 22.3,7.56"/>\n',
+         # 阴极条（Z 形：上端朝外（左）、下端朝内（右）—— 核心件那头是反的，镜像过来）
+         '  <polyline fill="none" stroke="#000000" stroke-width="0.7" stroke-linecap="round" '
+         'stroke-linejoin="round" points="22.5,3.96 24.0,3.96 24.0,11.16 25.5,11.16"/>\n',
+         # 阳极三角（**空心**、白底 —— 阳极在右 ⇒ 尖朝左指阴极条）
+         '  <polygon fill="#FFFFFF" stroke="#000000" stroke-width="0.7" stroke-linecap="round" '
+         'stroke-linejoin="round" points="32.4,3.96 32.4,11.16 24.0,7.56"/>\n',
+         # 阳极引线 → pin A（右）
          '  <line fill="none" stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
-         'x1="36.5" y1="%.2f" x2="43.55" y2="%.2f"/>\n' % (y, y),
-         # pin A（右）
+         'x1="32.4" y1="%.2f" x2="43.55" y2="%.2f"/>\n' % (y, y),
          '  <line class="pin" id="connector1pin" connectorname="A" fill="none" stroke="#787878" '
          'stroke-width="0.75" stroke-linecap="round" x1="43.55" y1="%.2f" x2="57.951" y2="%.2f"/>\n'
          % (y, y),

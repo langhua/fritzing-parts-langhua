@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（197 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（198 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -85,8 +85,8 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | BAT54 | SOT-23 **单**肖特基二极管（30 V / 200 mA；**1=A、3=K、2=n.c.**；丝印 **KL1**）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54.fzpz` |
 | BAT54S | SOT-23 **双**肖特基二极管（串联对：1=A1、3=中节点、2=K2；丝印 KL4）。★ **裸 SOT-23 ⇒ 只能上 PCB**，面包板上请用 `BAT54S-Ada7510`（板＋芯片整体件）| `fzpz/BAT54S.fzpz` |
 | BQ25570 | TI **bq25570** 能量采集 PMIC（VQFN-20 RGR 3.5×3.5mm、0.5mm 脚距：纳功耗 boost 充电器 + MPPT + 纳功耗 buck；裸露 **PowerPAD** 与两只 VSS、NC 9/17 同网并带 3×3 ⌀0.20 热过孔；**面包板 = CJMCU-2557 模块** 30×28.5mm，左缘 GND/V_EN/EN/V_OK、右缘三对端子 **TB1(INPUT±) / J1(BAT±) / TB2(OUTPUT±)** —— 端子孔按 **MX3.0 `2*1P` 插座**画，**孔距 3.00mm**、孔 **⌀1.02mm**） | `fzpz/BQ25570.fzpz` |
-| BZT52C5V6 | **5.6V 稳压二极管（SOD-123，500 mW，±5%，丝印 W9）**；脚 `connector0`=**K（阴极/色环端）**、`connector1`=**A（阳极）**；**面包板 = 焊在 2 针 2.54 mm 排针上**（像 `TVS-Ada2P`：5.08 × 2.54 mm 黑塑体 + 针顶横焊 SOD-123，两针正好 **100 mil** ⇒ 直接跨相邻两孔）★ PCB 视图仍是裸 SOD-123 贴片焊盘，排针只是面包板载体 | `fzpz/BZT52C5V6.fzpz` |
-| BZT52B5V1 | **5.1V 稳压二极管（SOD-123，350 mW，B 档 ±2%，丝印 2W8）**；脚 `connector0`=**K（阴极/色环端）**、`connector1`=**A（阳极）**；**面包板 = 焊在 2 针 2.54 mm 排针上**（同 `BZT52C5V6` / `TVS-Ada2P`：5.08 × 2.54 mm 黑塑体 + 针顶横焊 SOD-123，两针正好 **100 mil** ⇒ 直接跨相邻两孔）★ 台架 120 上 5.6V `BZT52C5V6` 实测没能阻止过压致 006 重启，这颗 5.1V 是下一颗候选；PCB 仍是裸 SOD-123 贴片焊盘 | `fzpz/BZT52B5V1.fzpz` |
+| BZT52C5V6 | **5.6V 稳压二极管（SOD-123，500 mW，±5%，丝印 W9）**；脚 `connector0`=**K（阴极/色环端）**、`connector1`=**A（阳极）**；**面包板 = 焊在 2 针 2.54 mm 排针上**（像 `TVS-Ada2P`：5.08 × 2.54 mm 黑塑体 + 针顶横焊 SOD-123，两针正好 **100 mil** ⇒ 直接跨相邻两孔）★ PCB 视图仍是裸 SOD-123 贴片焊盘，排针只是面包板载体；**原理图符号照 Fritzing 核心 `diode_zener.svg`**（空心三角 ＋ Z 形阴极条，2027-01-02）| `fzpz/BZT52C5V6.fzpz` |
+| BZT52B5V1 | **5.1V 稳压二极管（SOD-123，350 mW，B 档 ±2%，丝印 2W8）**；脚 `connector0`=**K（阴极/色环端）**、`connector1`=**A（阳极）**；**面包板 = 焊在 2 针 2.54 mm 排针上**（同 `BZT52C5V6` / `TVS-Ada2P`：5.08 × 2.54 mm 黑塑体 + 针顶横焊 SOD-123，两针正好 **100 mil** ⇒ 直接跨相邻两孔）★ 台架 120 上 5.6V `BZT52C5V6` 实测没能阻止过压致 006 重启，这颗 5.1V 是下一颗候选；PCB 仍是裸 SOD-123 贴片焊盘；**原理图符号照 Fritzing 核心 `diode_zener.svg`**（空心三角 ＋ Z 形阴极条，2027-01-02）| `fzpz/BZT52B5V1.fzpz` |
 | CH32V002D4U6 | CH32V002 主控（QingKe RISC-V MCU，QFN12，12 脚 + EPAD 散热焊盘） | `fzpz/CH32V002D4U6.fzpz` |
 | CH32V002F4U6 | CH32V002 主控（QFN20，20 脚 + EPAD） | `fzpz/CH32V002F4U6.fzpz` |
 | CH32V002J4M6 | CH32V002 主控（SOP8，8 脚） | `fzpz/CH32V002J4M6.fzpz` |
@@ -174,8 +174,9 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | CH213 | **理想二极管芯片**（沁恒 `CH213` 家族，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ 件名取**家族名 `CH213`**（2026-12-14 用户："改成 CH213 吧，通用些"）⇒ `CH213C/D/E/F/K` 都用这一件；具体某颗的型号自己记在草图上。★ 防倒灌就用这件 ✓ | `fzpz/CH213.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
-| ThermalPad-QFN20 | QFN20 的**散热盘底托**：1.65×1.65 mm 铜块 ＋ 3×3 个 Ø0.20 通孔热过孔（外径 Ø0.40、间距 0.50）。**放顶层、对准 QFN 的 EPAD** —— 芯片那面的 EPAD 焊盘在 QFN 件里，本件负责双面散热铜＋通孔（Fritzing 里同一个件做不到「引脚单面＋中心盘双面」，见 `svg/CH32V002F4U6/gen_part.py` 头注）。只有 icon + PCB 视图 | `fzpz/ThermalPad-QFN20.fzpz` |
+| ThermalPad-QFN20 | QFN20 的**散热盘底托**：1.65×1.65 mm 铜块 ＋ 3×3 个 Ø0.20 通孔热过孔（外径 Ø0.40、间距 0.50）。**放顶层、对准 QFN 的 EPAD** —— 芯片那面的 EPAD 焊盘在 QFN 件里，本件负责双面散热铜＋通孔（Fritzing 里同一个件做不到「引脚单面＋中心盘双面」，见 `svg/CH32V002F4U6/gen_part.py` 头注）。**原理图符号（2027-01-02 改）**：8×8 方盘 ＋ 3×3 过孔点 ＋ **向下的引脚**（`k=1`，脚位 `6,13`）；位号前缀 **`HS`**，实例写 **`HS_U1`**（=「前缀_归属元件号」，见 `docs/schem-drawing-rules.md` B6.4） | `fzpz/ThermalPad-QFN20.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |
+| NFC Coil (big bore) | 13.56MHz NFC 感应线圈**大空心版**（2027-01-01）：同一圈 6 匝 / 0.2mm / `OUTER_R` 10.0，但 `INNER_R` 4.0→**5.3**（空心 ⌀10.6）、6 圈全部外推 ⇒ 感生电压（∝Σr²）估 **+16%**（不减匝就不掉电压），空心区 ⌀8.6→⌀11.3（线圈投影里唯一能打过孔/放通孔件的地方）；**两端焊盘 = 2.54 排针盘**（⌀2.0 / 孔 ⌀1.0，与 `NetLabel-Pad` 同规格）、**都落在同一张 2.54 网格上**：内盘 `(3.85, 0)`、外盘 `(11.47, −2.54)`（Δx=7.62、Δy=−2.54 各是 2.54 的整数倍；外盘**故意偏出螺旋那条射线一格** —— 同列两针在面包板上是**同一条 5 孔 bus**，会把线圈短路，见 `docs/pcb-rules.md` §8）；canvas 26×26（外盘伸到 r=12.47）、丝印圆在外盘那一侧留 ±8° 缺口。生成器复用 `svg/NFC-Coil/gen_part.py`（只覆盖几何常数） | `fzpz/NFC-Coil-I10p6.fzpz` |
 | PB86-A0 | PB86-A0 按键（黑/蓝/灰/绿/红/黄 6 色）。★ 2026-12-14：**红色那颗的 `moduleId` 改成干净的 `PB86-A0-RED`**（原来只有它是裸 `PB86-A0`，与文件名/标题都对不上 ⇒ Fritzing 里显示成 "PB86-A0" 而不是 "-RED"）；其余五色仍是导入时的 `PB86-A0-<COLOR>_<hash>_<n>`（可用 `tools/rename_moduleid.py --to …` 同样清掉） | `fzpz/PB86-A0-*.fzpz` |
 | PC817_SOP4 | Sharp PC817 光耦（SMD） | `fzpz/PC817_SOP4.fzpz` |
 | RJ45-8P8C | RJ45 网口（8P8C 直插，本体 11.63×27.00mm；面包板 = 绿色转接板） | `fzpz/RJ45-8P8C.fzpz` |

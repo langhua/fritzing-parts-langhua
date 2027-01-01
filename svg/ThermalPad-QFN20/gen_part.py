@@ -4,6 +4,10 @@
 QFN20 的**散热盘底托**：一块 1.65 x 1.65 mm 铜块 ＋ 3x3 个 Ø0.20 通孔热过孔。
 放在**顶层**、位置对准芯片的 EPAD（芯片本体在底层，EPAD 焊盘在 QFN 件里）。
 
+★★ 2027-01-02（用户定）：原理图符号改画成**散热盘本身**（方盘 + 3×3 过孔点、**引脚朝下**），
+   位号前缀 `TH` → **`HS`**，实例写 **`HS_U1`**（「前缀_归属元件号」，照 TI 的 `HS_M1` 口径；
+   见 eeworld 帖《见过么？原理图图中散热器符号表示》）⇒ 细节见 `schematic_svg()` 的注释。
+
 为什么单独成一个件（2027-01-01 用户定）：
   用户报「QFN20 件放背面后**引脚**也在顶层画了一份」，同时「中心盘是双面铜、散热的」。
   Fritzing 的口径（`modelpartshared.cpp::flipSMDAnd()` / `itembase.cpp::getFlipDoc()`）：
@@ -27,7 +31,7 @@ OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 PART_ID = "ThermalPad-QFN20_1"
 TITLE = "QFN20 THERMAL PAD"
-LABEL = "TH"
+LABEL = "HS"          # ★ 2027-01-02 由 `TH` 改 `HS`：照 TI 的位号口径「前缀_归属元件号」（`HS_U1`）
 
 PCB_SVG = "svg.pcb.%s_pcb.svg" % PART_ID
 ICON_SVG = "svg.icon.%s_icon.svg" % PART_ID
@@ -90,29 +94,57 @@ def pcb_svg():
 
 
 # ---------------------------------------------------------- schematic view
+# ★★ 2027-01-02 用户定：原理图符号**画成散热盘本身**（照实物：一块方铜盘 ＋ 3×3 热过孔），
+#   引脚在**下方**（脚 → 图在上，和参考画法一致：散热器符号直接落到 GND）——
+#   原来是「一根短引线 + 一个圆点」（照 `NetLabel-Pad` 的口径）⇒ 在图上完全看不出这是散热盘 ✗。
+#   参照：eeworld 帖《见过么？原理图图中散热器符号表示》里的 TI 画法（圆弧 + 放射鳍片，
+#   脚朝下接 GND，位号 `HS_M1` = **前缀_归属元件号**）⇒ 我们的位号跟着定成 **`HS_U1`**（U1 的散热盘），
+#   所以 fzp 的 `<label>` 也由 `TH` 改成 **`HS`**。
+#   ⚠ 方盘**不按实物比例**（1.65 mm ＝ 5.85 单位，画不下 9 个 Ø0.2 孔）；符号按「看得清」定：
+#     8×8 单位盘、9 个 Ø1.24 的点。
+SCH_W, SCH_H = 12.0, 14.0                 # viewBox（user 单位）⇒ 声明尺寸 = W/H ÷ 90 in ⇒ k = 1 ✓
+PLATE_X0, PLATE_Y0, PLATE_S = 2.0, 1.0, 8.0
+SCH_VIA_R = 0.62                          # 过孔点半径（Ø1.24）
+SCH_VIA_P = 2.4                           # 过孔点间距（3×3）
+PIN_X = PLATE_X0 + PLATE_S / 2.0          # 6.0 —— 引脚在画的**中线上**（下方）
+PIN_Y0 = PLATE_Y0 + PLATE_S               # 9.0（盘下沿）
+PIN_Y1 = PIN_Y0 + 4.0                     # 13.0 —— 脚的外端（= 接线柱 / terminal 的位置）
+
+
 def schematic_svg():
-    """原理图符号：一根短引线 + 圆点（照 svg/NetLabel-Pad 的口径；只有 connector0 有符号，
-    connector1..8 是 PCB 专用 —— 和以前挂在 U1 名下的 EPAD_VIA1..9 一样）。
+    """原理图符号：**方盘（8×8）＋ 3×3 热过孔点 ＋ 向下的引脚**（2027-01-02 用户定）。
 
     ★ 为什么要有它（2027-01-01）：`pcb_check` 的 ⑤ 按 `EXPECT` 认「焊盘 → 网名」，
-      `TH1` 的 9 只脚如果不进 `EXPECT`，它们就会被当成「GND 粘上了别的脚（短接）」✗；
+      `HS_U1` 的 9 只脚如果不进 `EXPECT`，它们就会被当成「GND 粘上了别的脚（短接）」✗；
       进了 `EXPECT` 又要求原理图上真有这只脚 ⇒ 给 connector0 一个符号，其余 8 只靠 fzp 的
       `<bus id="EPAD">` 继承网名 ✓（pcb_check 的「同 bus 继承」那条）。
+    ★ 引脚只画 `connector0`（其余 8 只过孔在原理图上不画）—— 与 fzp 的 `schematicView` 一致。
+    ★ 尺寸与 `k`：`width="0.1333333in"` ÷ viewBox 宽 12 × 3.5433 = **1.0** ⇒ 用户单位 = sketch 单位
+      （和改版前一样都是 k=1 ✓，但**脚位从 (0.35,6) 变成了 (6,13)**
+       ⇒ 原理图上那个实例的 `geometry` 要跟着平移 (6−0.35, 13−6) = (5.65, 7) 的反向，
+         见 Aurora 仓 `hardware/pixel/fix_sch202_byHand3.py`）。
     """
-    s = (
-        '<?xml version="1.0" encoding="utf-8"?>\n'
-        '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" '
-        'x="0px" y="0px" width="0.1in" height="0.1333333in" viewBox="0 0 9 12" xml:space="preserve">\n'
-        ' <g id="schematic">\n'
-        '  <line class="pin" id="connector0pin" connectorname="GND" fill="none" stroke="#787878" '
-        'stroke-width="0.75" stroke-linecap="round" x1="0.35" y1="6" x2="5.5" y2="6"/>\n'
-        '  <circle cx="0.35" cy="6" r="0.8" fill="none" stroke="#000000" stroke-width="0.5"/>\n'
-        '  <rect class="terminal" id="connector0terminal" x="0.35" y="6" width="0.0001" '
-        'height="0.0001" fill="none" stroke="none" stroke-width="0"/>\n'
-        ' </g>\n'
-        '</svg>\n'
-    )
-    return s
+    L = []
+    L.append('<?xml version="1.0" encoding="utf-8"?>\n')
+    L.append('<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" '
+             'width="%.7fin" height="%.7fin" viewBox="0 0 %.0f %.0f" xml:space="preserve">\n'
+             % (SCH_W / 90.0, SCH_H / 90.0, SCH_W, SCH_H))
+    L.append(' <g id="schematic">\n')
+    L.append('  <rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" fill="none" '
+             'stroke="#000000" stroke-width="0.7"/>\n'
+             % (PLATE_X0, PLATE_Y0, PLATE_S, PLATE_S))
+    for k, (dx, dy) in enumerate(via_pts()):
+        L.append('  <circle id="via%d" cx="%.3f" cy="%.3f" r="%.3f" fill="#000000" stroke="none"/>\n'
+                 % (k + 1, PIN_X + dx / VIA_PITCH * SCH_VIA_P,
+                    PLATE_Y0 + PLATE_S / 2.0 + dy / VIA_PITCH * SCH_VIA_P, SCH_VIA_R))
+    L.append('  <line class="pin" id="connector0pin" connectorname="EPAD_VIA1" fill="none" '
+             'stroke="#787878" stroke-width="0.75" stroke-linecap="round" '
+             'x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f"/>\n' % (PIN_X, PIN_Y0, PIN_X, PIN_Y1))
+    L.append('  <rect class="terminal" id="connector0terminal" x="%.3f" y="%.3f" width="0.0001" '
+             'height="0.0001" fill="none" stroke="none" stroke-width="0"/>\n' % (PIN_X, PIN_Y1))
+    L.append(' </g>\n')
+    L.append('</svg>\n')
+    return "".join(L)
 
 
 # ---------------------------------------------------------------- icon view

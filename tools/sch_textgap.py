@@ -205,7 +205,12 @@ def items(root, packed=None):
         tg = child(d["sv"], "titleGeometry")
         if tg is None or (tg.get("visible") or "true") == "false":
             continue
-        lines = ST.fritzing_lines(d["title"], d["path"], d["vals"])
+        # ★★ 2027-01-01：实例显式写的 `<displayKey>` 才是**画出来的那几行** ✓ —— 与
+        #   `render_sch.py` / Fritzing 自己的 `partlabel.cpp:336/414` 同一口径 ✓
+        #   （原来这里没传 `keys` ⇒ 拿 fzp 的 `showInLabel` 推断 ⇒ 判据量的是"可能画出来
+        #    的行"、与图上的 2 行不一致 ✗ ⇒ 位号块被算大、自动修把文字推到很远 ✗）
+        keys = [q.get("key") for q in tg.findall("displayKey")]
+        lines = ST.fritzing_lines(d["title"], d["path"], d["vals"], keys)
         if not lines:
             continue
         fs = float(tg.get("fontSize") or 5.0)

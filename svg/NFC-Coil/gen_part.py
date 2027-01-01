@@ -27,24 +27,51 @@ PAD_R = 0.5         # mm
 # single-coil breadboard/PCB artwork uses the array-safe outer radius
 ARRAY_OUTER_R = 9.5  # mm (OD 19)
 
+# ---- part identity (overridable by a sibling generator, e.g. the big-bore
+# variant in ../NFC-Coil-6T-I10p6) ----
+PART_NUMBER = "NFC-Coil-20-6T"
+OUTER_D_MM = 20
+INNER_D_MM = 8
+TITLE = "NFC Coil"
+DESC = "13.56 MHz NFC sensing coil (PCB spiral, 20 mm OD, 6 turns)"
+# 0 = derive from OUTER_R (OUTER_R*2 + 4); a variant with pads outside the
+# spiral needs its own, bigger canvas.
+CANVAS_MM = 0.0
+# half-angle (deg) of the silkscreen circle to leave out around SILK_GAP_AT
+# where a pad sits (0 = draw the circle unbroken, the 2026-08 part)
+SILK_GAP_DEG = 0.0
+SILK_GAP_AT = 0.0
+
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 PART_ID = "NFC_Coil_20mm_6T_0p2_1"
 
-# View SVG filenames (Fritzing convention inside fzpz: flat svg.* files)
-PCB_SVG = "svg.pcb.%s_pcb.svg" % PART_ID
-SCHEM_SVG = "svg.schematic.%s_schematic.svg" % PART_ID
-BB_SVG = "svg.breadboard.%s_breadboard.svg" % PART_ID
-ICON_SVG = "svg.icon.%s_icon.svg" % PART_ID
-FZP = "part.%s.fzp" % PART_ID
-FZPZ = "NFC-Coil.fzpz"
+def names(pid=None):
+    """All per-part identifiers, derived from PART_ID (a sibling generator can
+    override PART_ID and still get consistent file names)."""
+    pid = PART_ID if pid is None else pid
+    return dict(
+        # View SVG filenames (Fritzing convention inside fzpz: flat svg.* files)
+        pcb="svg.pcb.%s_pcb.svg" % pid,
+        schem="svg.schematic.%s_schematic.svg" % pid,
+        bb="svg.breadboard.%s_breadboard.svg" % pid,
+        icon="svg.icon.%s_icon.svg" % pid,
+        fzp="part.%s.fzp" % pid,
+        # Standard Fritzing .fzp references images by SUBDIRECTORY path
+        # (icon/, breadboard/, schematic/, pcb/) even though the zip stores
+        # them as flat svg.* files. Fritzing relocates them on import.
+        icon_ref="icon/%s_icon.svg" % pid,
+        bb_ref="breadboard/%s_breadboard.svg" % pid,
+        schem_ref="schematic/%s_schematic.svg" % pid,
+        pcb_ref="pcb/%s_pcb.svg" % pid,
+    )
 
-# Standard Fritzing .fzp references images by SUBDIRECTORY path
-# (icon/, breadboard/, schematic/, pcb/) even though the zip stores them
-# as flat svg.* files. Fritzing relocates them on import.
-ICON_REF = "icon/%s_icon.svg" % PART_ID
-BB_REF = "breadboard/%s_breadboard.svg" % PART_ID
-SCHEM_REF = "schematic/%s_schematic.svg" % PART_ID
-PCB_REF = "pcb/%s_pcb.svg" % PART_ID
+
+_N = names()
+PCB_SVG, SCHEM_SVG, BB_SVG, ICON_SVG = _N["pcb"], _N["schem"], _N["bb"], _N["icon"]
+FZP = _N["fzp"]
+FZPZ = "NFC-Coil.fzpz"
+ICON_REF, BB_REF, SCHEM_REF, PCB_REF = (_N["icon_ref"], _N["bb_ref"],
+                                        _N["schem_ref"], _N["pcb_ref"])
 
 
 def spiral_centerline(outer_r=OUTER_R):
@@ -109,15 +136,14 @@ def pcb_svg():
     viewBox -12 -12 24 24 (24x24 mm), same as breadboard view.
     """
     pts = spiral_centerline(OUTER_R)
-    p_in = pts[0]      # inner end at r=4 -> connector0
-    p_out = pts[-1]    # outer end at r=10 -> connector1
-    size = OUTER_R * 2 + 4
-    # move pads AWAY from the neighbouring spiral turns:
-    #   inner pad pulled inward  r=4 -> r=3.3
-    #   outer pad pushed outward r=10 -> r=10.7
-    # short copper stubs keep electrical contact with the coil ends.
-    INNER_PAD_R = 3.3
-    OUTER_PAD_R = 10.7
+    p_in = pts[0]      # inner end at r=INNER_R -> connector0
+    p_out = pts[-1]    # outer end at r=OUTER_R -> connector1
+    size = CANVAS_MM or (OUTER_R * 2 + 4)
+    # pads sit at the module-level INNER_PAD / OUTER_PAD (away from the
+    # neighbouring spiral turns); short copper stubs keep contact with the
+    # coil ends.
+    ring_r = (PAD_OD + PAD_HOLE) / 4.0     # pad centreline radius
+    ring_w = (PAD_OD - PAD_HOLE) / 2.0     # copper ring width
     s = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<svg xmlns="http://www.w3.org/2000/svg" '
@@ -134,14 +160,16 @@ def pcb_svg():
     # connection stubs from the coil ends to the displaced pads
     s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
           'stroke="#f7bf13" stroke-width="%.2f" fill="none"/>\n'
-          % (INNER_PAD_R, 0.0, p_in[0], p_in[1], TRACE_W))
+          % (INNER_PAD[0], INNER_PAD[1], p_in[0], p_in[1], TRACE_W))
     s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
           'stroke="#f7bf13" stroke-width="%.2f" fill="none"/>\n'
-          % (p_out[0], p_out[1], OUTER_PAD_R, 0.0, TRACE_W))
+          % (p_out[0], p_out[1], OUTER_PAD[0], OUTER_PAD[1], TRACE_W))
     # through-hole pads, each id appears ONCE
     s += '    <g id="copper0">\n'
-    s += '      <circle cx="%.3f" cy="0.000" r="0.55" id="connector0pin" fill="none" stroke="#f7bf13" stroke-width="0.5"/>\n' % INNER_PAD_R
-    s += '      <circle cx="%.3f" cy="0.000" r="0.55" id="connector1pin" fill="none" stroke="#f7bf13" stroke-width="0.5"/>\n' % OUTER_PAD_R
+    s += ('      <circle cx="%.3f" cy="%.3f" r="%g" id="connector0pin" fill="none" '
+          'stroke="#f7bf13" stroke-width="%g"/>\n' % (INNER_PAD + (ring_r, ring_w)))
+    s += ('      <circle cx="%.3f" cy="%.3f" r="%g" id="connector1pin" fill="none" '
+          'stroke="#f7bf13" stroke-width="%g"/>\n' % (OUTER_PAD + (ring_r, ring_w)))
     s += '    </g>\n'
     s += '  </g>\n'
     # silkscreen: dashed outline circle, drawn as a chain of <line> arcs.
@@ -161,6 +189,11 @@ def pcb_svg():
         for j in range(segs):
             t0 = a0 + (a1 - a0) * j / segs
             t1 = a0 + (a1 - a0) * (j + 1) / segs
+            if SILK_GAP_DEG:
+                tm = 0.5 * (t0 + t1) % (2.0 * math.pi)
+                _d = abs(tm - math.radians(SILK_GAP_AT) % (2.0 * math.pi))
+                if min(_d, 2.0 * math.pi - _d) < math.radians(SILK_GAP_DEG):
+                    continue          # leave the silk off the pad at SILK_GAP_AT
             s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
                   'stroke="#ffffff" stroke-width="%.1f" fill="none"/>\n'
                   % (silk_r * math.cos(t0), silk_r * math.sin(t0),
@@ -208,10 +241,11 @@ def schematic_svg():
 # "icon 改成与面包板一致") -- the icon is literally the breadboard picture
 # scaled onto the 32-unit icon canvas, so the two can never drift apart.
 BB_CANVAS_MM = 26.0      # breadboard canvas: 26 x 26 mm, viewBox "-1 -1 26 26"
-INNER_PAD_R = 3.30       # same as the PCB view
-OUTER_PAD_R = 10.70      # same as the PCB view (pitch 7.40)
-PAD_OD = 1.6             # same as the PCB view
-PAD_HOLE = 0.6           # same as the PCB view
+BB_BOARD_MM = 24.0       # green board square in the breadboard/icon view
+INNER_PAD = (3.30, 0.0)      # pad centre, mm, in the coil-centred frame
+OUTER_PAD = (10.70, 0.0)     # pitch 7.40 mm (a variant may move the pads)
+PAD_OD = 1.6                 # same as the PCB view
+PAD_HOLE = 0.6               # same as the PCB view
 
 
 def board_artwork(pin_ids=True):
@@ -227,22 +261,28 @@ def board_artwork(pin_ids=True):
     ring_w = (PAD_OD - PAD_HOLE) / 2.0     # 0.50 = stroke width
     hole_r = PAD_HOLE / 2.0
 
-    s = '    <rect x="0" y="0" width="24" height="24" rx="1.5" ry="1.5" fill="#2f7d32" stroke="#1d4d1f" stroke-width="0.6"/>\n'
+    s = ('    <rect x="0" y="0" width="%g" height="%g" rx="1.5" ry="1.5" fill="#2f7d32" '
+         'stroke="#1d4d1f" stroke-width="0.6"/>\n' % (BB_BOARD_MM, BB_BOARD_MM))
     # golden spiral phi20 (OUTER_R), centered, NOT scaled — same as the PCB view
-    s += '    <g transform="translate(12 12)">\n'
+    s += '    <g transform="translate(%g %g)">\n' % (BB_BOARD_MM / 2.0, BB_BOARD_MM / 2.0)
     s += '      <path d="%s" fill="#f7bf13" stroke="none"/>\n' % d
     # copper stubs from the coil ends to the two through-hole pads
-    s += ('      <line x1="%.2f" y1="0" x2="%.2f" y2="0" stroke="#f7bf13" stroke-width="%.1f"/>\n'
-          % (INNER_PAD_R, pts[0][0], TRACE_W))
-    s += ('      <line x1="%.2f" y1="0" x2="%.2f" y2="0" stroke="#f7bf13" stroke-width="%.1f"/>\n'
-          % (pts[-1][0], OUTER_PAD_R, TRACE_W))
+    # (zero coordinates keep the historical `y="0"` spelling)
+    nz = lambda v: ("%.2f" % v) if v else "0"
+    s += ('      <line x1="%s" y1="%s" x2="%.2f" y2="0" stroke="#f7bf13" '
+          'stroke-width="%.1f"/>\n' % (nz(INNER_PAD[0]), nz(INNER_PAD[1]),
+                                       pts[0][0], TRACE_W))
+    s += ('      <line x1="%.2f" y1="0" x2="%s" y2="%s" stroke="#f7bf13" '
+          'stroke-width="%.1f"/>\n' % (pts[-1][0], nz(OUTER_PAD[0]),
+                                       nz(OUTER_PAD[1]), TRACE_W))
     # through-hole pads: gold ring + drilled hole (id on the ring only)
-    for cid, cx in (("connector0pin", INNER_PAD_R),
-                    ("connector1pin", OUTER_PAD_R)):
+    for cid, cxy in (("connector0pin", INNER_PAD),
+                     ("connector1pin", OUTER_PAD)):
         pid = (' id="%s"' % cid) if pin_ids else ''
-        s += ('      <circle cx="%.2f" cy="0" r="%.2f" fill="none" stroke="#f7bf13" '
-              'stroke-width="%.2f"%s/>\n' % (cx, ring_r, ring_w, pid))
-        s += ('      <circle cx="%.2f" cy="0" r="%.2f" fill="#1d1d1d"/>\n' % (cx, hole_r))
+        s += ('      <circle cx="%s" cy="%s" r="%.2f" fill="none" stroke="#f7bf13" '
+              'stroke-width="%.2f"%s/>\n' % (nz(cxy[0]), nz(cxy[1]), ring_r, ring_w, pid))
+        s += ('      <circle cx="%s" cy="%s" r="%.2f" fill="#1d1d1d"/>\n'
+              % (nz(cxy[0]), nz(cxy[1]), hole_r))
     s += '    </g>\n'
     return s
 
@@ -315,20 +355,20 @@ def fzp_xml():
         '<module fritzingVersion="0.9.9b" moduleId="%s">\n'
         ' <version>1</version>\n'
         ' <author>Shi Jinghai</author>\n'
-        ' <title>NFC Coil</title>\n'
+        ' <title>%s</title>\n'
         ' <label>L</label>\n'
         ' <date>2026-08-24</date>\n'
         ' <tags><tag>coil</tag><tag>inductor</tag><tag>nfc</tag><tag>sensor</tag></tags>\n'
         ' <properties>\n'
         '  <property name="family">coil</property>\n'
         '  <property name="type">PCB spiral</property>\n'
-        '  <property name="part number">NFC-Coil-20-6T</property>\n'
+        '  <property name="part number">%s</property>\n'
         '  <property name="package">PCB</property>\n'
-        '  <property name="outer diameter (mm)">20</property>\n'
-        '  <property name="inner diameter (mm)">8</property>\n'
-        '  <property name="turns">6</property>\n'
+        '  <property name="outer diameter (mm)">%g</property>\n'
+        '  <property name="inner diameter (mm)">%g</property>\n'
+        '  <property name="turns">%d</property>\n'
         ' </properties>\n'
-        ' <description>13.56 MHz NFC sensing coil (PCB spiral, 20 mm OD, 6 turns)</description>\n'
+        ' <description>%s</description>\n'
         ' <views>\n'
         '  <iconView>\n'
         '   <layers image="%s">\n'
@@ -378,16 +418,19 @@ def fzp_xml():
         '  </connector>\n'
         ' </connectors>\n'
         '</module>\n'
-    ) % (PART_ID, ICON_REF, BB_REF, SCHEM_REF, PCB_REF)
+    ) % (PART_ID, TITLE, PART_NUMBER, OUTER_D_MM, INNER_D_MM, TURNS, DESC,
+         names()["icon_ref"], names()["bb_ref"], names()["schem_ref"],
+         names()["pcb_ref"])
 
 
 def main():
+    nm = names()
     files = {
-        PCB_SVG: pcb_svg(),
-        SCHEM_SVG: schematic_svg(),
-        BB_SVG: breadboard_svg(),
-        ICON_SVG: icon_svg(),
-        FZP: fzp_xml(),
+        nm["pcb"]: pcb_svg(),
+        nm["schem"]: schematic_svg(),
+        nm["bb"]: breadboard_svg(),
+        nm["icon"]: icon_svg(),
+        nm["fzp"]: fzp_xml(),
     }
     for name, content in files.items():
         with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:

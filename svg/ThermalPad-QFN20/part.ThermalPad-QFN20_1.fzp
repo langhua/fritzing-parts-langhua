@@ -3,7 +3,7 @@
  <version>1</version>
  <author>Shi Jinghai</author>
  <title>QFN20 THERMAL PAD</title>
- <label>TH</label>
+ <label>HS</label>
  <date>2027-01-01</date>
  <tags><tag>thermal pad</tag><tag>exposed pad</tag><tag>via</tag><tag>QFN20</tag><tag>through-hole</tag></tags>
  <properties>
