@@ -41,6 +41,11 @@ CANVAS_MM = 0.0
 # where a pad sits (0 = draw the circle unbroken, the 2026-08 part)
 SILK_GAP_DEG = 0.0
 SILK_GAP_AT = 0.0
+# 2027-01-02：螺旋的**末端极角**（deg，0 = 收在 +x 射线上，原来的件）。
+#   变体的外盘不在 +x 射线上时，把它设成**外盘的极角** ⇒ 外端那根引出线变成**径向**的
+#   ⇒ 与末端切线成直角 ✓（不设的话引出线是根斜弦，跟切线夹成 **30° 的锐角** ✗ ——
+#   大孔径变体 `NFC-Coil-6T-I10p6` 就是这么被用户看出来的）。
+SPIRAL_END_DEG = 0.0
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 PART_ID = "NFC_Coil_20mm_6T_0p2_1"
@@ -77,12 +82,25 @@ ICON_REF, BB_REF, SCHEM_REF, PCB_REF = (_N["icon_ref"], _N["bb_ref"],
 def spiral_centerline(outer_r=OUTER_R):
     a = (outer_r - INNER_R) / (2.0 * math.pi * TURNS)
     n = int(TURNS * 120)
+    theta_end = 2.0 * math.pi * TURNS + math.radians(SPIRAL_END_DEG)
     pts = []
     for i in range(n + 1):
-        theta = 2.0 * math.pi * TURNS * i / n
+        theta = theta_end * i / n
         r = INNER_R + a * theta
         pts.append((r * math.cos(theta), r * math.sin(theta)))
     return pts
+
+
+def lead_out(pad, end, r0):
+    """`pad` 圆心 → `end` 那条引出线的**起点**：落在离 pad 圆心 `r0` 处 ✓
+
+    ★ 2027-01-02：`r0` = **钻孔半径 + 线宽的一半**（圆头端帽正好切在孔边上 ✓）——
+      原来从 pad **圆心**画起 ✗ ⇒ 孔里横着一道铜 ✗（用户在 PCB 视图里看到的「缺了一块」就是它；
+      钻孔当然会把它钻掉，但**画出来的铜不该进孔** ✓）。
+    """
+    dx, dy = end[0] - pad[0], end[1] - pad[1]
+    L = math.hypot(dx, dy)
+    return (pad[0] + dx / L * r0, pad[1] + dy / L * r0)
 
 
 def ribbon_path(outer_r=OUTER_R):
@@ -155,15 +173,19 @@ def pcb_svg():
     s += '  <g id="copper1">\n'
     for i in range(len(pts) - 1):
         s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
-              'stroke="#f7bf13" stroke-width="%.2f" fill="none"/>\n'
+              'stroke="#f7bf13" stroke-width="%.2f" stroke-linecap="round" '
+              'fill="none"/>\n'
               % (pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], TRACE_W))
     # connection stubs from the coil ends to the displaced pads
+    # ★ 起点落在**钻孔边缘**（`PAD_HOLE/2`）—— 别从 pad 圆心画起 ✗（那道铜会横在孔里 ✗）
+    s0 = lead_out(INNER_PAD, p_in, PAD_HOLE / 2.0 + TRACE_W / 2.0)
+    s1 = lead_out(OUTER_PAD, p_out, PAD_HOLE / 2.0 + TRACE_W / 2.0)
     s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
-          'stroke="#f7bf13" stroke-width="%.2f" fill="none"/>\n'
-          % (INNER_PAD[0], INNER_PAD[1], p_in[0], p_in[1], TRACE_W))
+          'stroke="#f7bf13" stroke-width="%.2f" stroke-linecap="round" fill="none"/>\n'
+          % (s0[0], s0[1], p_in[0], p_in[1], TRACE_W))
     s += ('    <line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" '
-          'stroke="#f7bf13" stroke-width="%.2f" fill="none"/>\n'
-          % (p_out[0], p_out[1], OUTER_PAD[0], OUTER_PAD[1], TRACE_W))
+          'stroke="#f7bf13" stroke-width="%.2f" stroke-linecap="round" fill="none"/>\n'
+          % (p_out[0], p_out[1], s1[0], s1[1], TRACE_W))
     # through-hole pads, each id appears ONCE
     s += '    <g id="copper0">\n'
     s += ('      <circle cx="%.3f" cy="%.3f" r="%g" id="connector0pin" fill="none" '
@@ -267,14 +289,15 @@ def board_artwork(pin_ids=True):
     s += '    <g transform="translate(%g %g)">\n' % (BB_BOARD_MM / 2.0, BB_BOARD_MM / 2.0)
     s += '      <path d="%s" fill="#f7bf13" stroke="none"/>\n' % d
     # copper stubs from the coil ends to the two through-hole pads
-    # (zero coordinates keep the historical `y="0"` spelling)
+    # (zero coordinates keep the historical `y="0"` spelling; ★ 2027-01-02：末端 y
+    #  不许再写死 0 —— 变体把螺旋末端挪到外盘极角（SPIRAL_END_DEG）后 y ≠ 0 ✓)
     nz = lambda v: ("%.2f" % v) if v else "0"
-    s += ('      <line x1="%s" y1="%s" x2="%.2f" y2="0" stroke="#f7bf13" '
+    s += ('      <line x1="%s" y1="%s" x2="%.2f" y2="%s" stroke="#f7bf13" '
           'stroke-width="%.1f"/>\n' % (nz(INNER_PAD[0]), nz(INNER_PAD[1]),
-                                       pts[0][0], TRACE_W))
-    s += ('      <line x1="%.2f" y1="0" x2="%s" y2="%s" stroke="#f7bf13" '
-          'stroke-width="%.1f"/>\n' % (pts[-1][0], nz(OUTER_PAD[0]),
-                                       nz(OUTER_PAD[1]), TRACE_W))
+                                       pts[0][0], nz(pts[0][1]), TRACE_W))
+    s += ('      <line x1="%.2f" y1="%s" x2="%s" y2="%s" stroke="#f7bf13" '
+          'stroke-width="%.1f"/>\n' % (pts[-1][0], nz(pts[-1][1]),
+                                       nz(OUTER_PAD[0]), nz(OUTER_PAD[1]), TRACE_W))
     # through-hole pads: gold ring + drilled hole (id on the ring only)
     for cid, cxy in (("connector0pin", INNER_PAD),
                      ("connector1pin", OUTER_PAD)):
@@ -433,7 +456,9 @@ def main():
         nm["fzp"]: fzp_xml(),
     }
     for name, content in files.items():
-        with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:
+        # ★ 2027-01-02：`newline="\n"` —— 不加的话 Windows 上写成 CRLF ✗ ⇒
+        #   `run_checks` G4 会说「zip 载荷不是 LF」✗（换平台解出来与 svg/ 不一致）
+        with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
         print("wrote", name)
 
@@ -444,7 +469,10 @@ def main():
     fzpz_path = os.path.join(fzpz_dir, FZPZ)
     with zipfile.ZipFile(fzpz_path, "w", zipfile.ZIP_DEFLATED) as z:
         for name in files:
-            z.write(os.path.join(OUT_DIR, name), arcname=name)
+            zi = zipfile.ZipInfo(name, date_time=(2027, 1, 2, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            z.writestr(zi, files[name].encode("utf-8"))
     print("wrote", fzpz_path)
 
 

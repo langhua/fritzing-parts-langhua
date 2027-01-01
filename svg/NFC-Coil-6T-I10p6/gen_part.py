@@ -55,6 +55,10 @@ CANVAS_MM = 26.0         # mm  viewBox -13..13
 BB_BOARD_MM = 25.0       # mm  green board square in the breadboard view
 SILK_GAP_DEG = 8.0       # leave the silk circle off the outer pad
 SILK_GAP_AT = math.degrees(math.atan2(OUTER_PAD[1], OUTER_PAD[0]))
+# ★ 2027-01-02：螺旋的**末端极角 = 外盘极角**（−12.49°）⇒ 外端那根引出线是**径向**的
+#   ⇒ 与末端切线成 90°（原来外盘偏了 12.5°，引出线成斜弦 ⇒ 跟切线夹成 **30° 的锐角** ✗）
+#   代价：螺旋少 0.035 圈（6 → 5.965，感量 ~−1%），铜还全在原来的环带里 ✓
+SPIRAL_END_DEG = SILK_GAP_AT
 
 
 def main():
@@ -79,6 +83,7 @@ def main():
     g.BB_BOARD_MM = BB_BOARD_MM
     g.SILK_GAP_DEG = SILK_GAP_DEG
     g.SILK_GAP_AT = SILK_GAP_AT
+    g.SPIRAL_END_DEG = SPIRAL_END_DEG
     g.main()
 
 
