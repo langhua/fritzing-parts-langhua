@@ -71,15 +71,16 @@ BB_DOT_INSET = 10.0      # breadboard: dot centre from the body's left edge
 GND_PINS = []            # 如果有多个**同网络的 GND 脚**才建总线；裸露焊盘永不入总线
 PAD_NAME = "EPAD"        # 裸露焊盘（datasheet pin 0）：必须叫 EPAD/EP（AGENTS §5）
 
-# ---- 散热盘热过孔（2026-10-17 用户定，全库统一）--------------------------------
-#  ① 正面焊盘里**挖出**热过孔（even-odd），Fritzing 里看得到孔；
-#  ② 背面 copper0 画一块**同尺寸**散热铜；
-#  ③ **每个过孔自己是一个连接器**（copper0/copper1 两面都声明）⇒ 两面都能拉线；
-#  ④ 过孔与焊盘是**同一块铜** ⇒ 进同一条总线（点任一孔，整块盘一起高亮）。
-THERMAL_VIA_DRILL = 0.20
-THERMAL_VIA_RING = 0.10
-THERMAL_VIA_PITCH = 0.50
-THERMAL_VIA_CLEAR = 0.05   # 过孔铜盘外缘到焊盘边缘的最小余量（mm）
+# ---- 散热盘：本件只画**单层 SMD**（2027-01-01 用户定）--------------------------
+#  ★ 用户报「件放背面后**引脚**也在顶层画了一份」，同时「中心盘是双面铜、散热用的」。
+#    Fritzing 的口径（`modelpartshared.cpp::flipSMDAnd()` / `itembase.cpp::getFlipDoc()`）：
+#    · 件里声明了 copper0 ⇒ 按 THT 件处理（`copper0+copper1` 都在 `<layers>`）
+#      ⇒ 放背面时**铜组两层各画一份**（实测 Gerber：20 个盘两层都有）；
+#    · 只声明 copper1 ⇒ 纯 SMD 件 ⇒ 放背面时整件只在底层（C2/C3 实证）。
+#    ⇒ **同一个件做不到「引脚单面 + 中心盘双面」**。所以：
+#    · 本件 = 单层 SMD：20 个引脚 ＋ 实心 EPAD 焊盘（都在芯片那一面）；
+#    · 双面散热铜 ＋ 通孔热过孔 ⇒ 独立的 THT 小件 `svg/ThermalPad-QFN20`
+#      （放顶层、位置对准 EPAD；9 个 Ø0.20 通孔 + 1.65 mm 铜块）。
 
 PIN_NAMES = ["PD7", "PA1", "PA2", "VSS", "PD0", "VDD", "PC0", "PC1", "PC2", "PC3",
              "PC4", "PC5", "PC6", "PC7", "PD1", "PD2", "PD3", "PD4", "PD5", "PD6"]
@@ -164,41 +165,10 @@ def pad_rect_mm(i):
     return (cx - PAD_W_MM / 2.0, cy - PAD_L_MM / 2.0, PAD_W_MM, PAD_L_MM)
 
 
-VIA_LADDER = ((4, 4), (4, 3), (3, 4), (3, 3), (3, 2), (2, 3), (2, 2), (1, 1))
-#   ★ 阵列优先级（用户 2026-10-17 定）：4×4 → 4×3 → 3×3 → 3×2 → 2×2；
-#     竖长焊盘再插转置档（3×4 / 2×3），最后兜底 1 个居中。
-
-
-def thermal_via_grid(w, h):
-    """能塞进 w×h 焊盘的最大阵列 → (nx, ny)。"""
-    def need(k):
-        return ((k - 1) / 2.0 * THERMAL_VIA_PITCH
-                + (THERMAL_VIA_DRILL + 2 * THERMAL_VIA_RING) / 2.0)
-    for nx, ny in VIA_LADDER:
-        if (need(nx) <= w / 2.0 - THERMAL_VIA_CLEAR
-                and need(ny) <= h / 2.0 - THERMAL_VIA_CLEAR):
-            return nx, ny
-    return 1, 1
-
-
-def thermal_via_pts(w, h):
-    """[(dx, dy), ...]：相对焊盘中心的过孔位置（逐行、从上到下）。"""
-    nx, ny = thermal_via_grid(w, h)
-    xs = [(i - (nx - 1) / 2.0) * THERMAL_VIA_PITCH for i in range(nx)]
-    ys = [(j - (ny - 1) / 2.0) * THERMAL_VIA_PITCH for j in range(ny)]
-    return [(dx, dy) for dy in ys for dx in xs]
-
-
-def thermal_pad_d(cx, cy, w, h):
-    """焊盘矩形 + 把每个过孔**从铜里挖掉**（even-odd）⇒ 显示出孔 ✓。"""
-    r = THERMAL_VIA_DRILL / 2.0
-    d = ["M%.3f %.3f L%.3f %.3f L%.3f %.3f L%.3f %.3f Z"
-         % (cx - w / 2, cy - h / 2, cx + w / 2, cy - h / 2,
-            cx + w / 2, cy + h / 2, cx - w / 2, cy + h / 2)]
-    for dx, dy in thermal_via_pts(w, h):
-        d.append("M%.3f %.3f a%.3f %.3f 0 1 0 %.3f 0 a%.3f %.3f 0 1 0 %.3f 0 Z"
-                 % (cx + dx - r, cy + dy, r, r, 2 * r, r, r, -2 * r))
-    return " ".join(d)
+def epad_d(w, h):
+    """裸露焊盘的铜：一块**实心**方盘（热过孔已挪到独立的 THT 件 ThermalPad-QFN20）。"""
+    return ("M%.3f %.3f L%.3f %.3f L%.3f %.3f L%.3f %.3f Z"
+            % (-w / 2, -h / 2, w / 2, -h / 2, w / 2, h / 2, -w / 2, h / 2))
 
 
 def thermal_tie_rects():
@@ -481,25 +451,11 @@ def pcb_svg():
                  % (i - 1, x, y, w, h, pin_name(i)))
     L.append('<path id="connector%dpad" d="%s" fill="#F7BD13" fill-rule="evenodd" '
              'stroke="none" connectorname="%s"/>\n'
-             % (n, thermal_pad_d(0.0, 0.0, EPAD_MM, EPAD_MM), PAD_NAME))
+             % (n, epad_d(EPAD_MM, EPAD_MM), PAD_NAME))
     # GND/VSS 脚 → 散热盘的直通铜（与引脚同宽，radial；不碰邻脚）
     for tx, ty, tw, th in thermal_tie_rects():
         L.append('<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" '
                  'fill="#F7BD13" stroke="none"/>\n' % (tx, ty, tw, th))
-    # 热过孔：**只画在 copper1 这一层**（★ 2027-01-01 用户报「U1 变成双面都有引脚」后改）——
-    #   原来这里套了一个 `<g id="copper0">`（再画一遍 EPAD ＋ 9 个过孔圈），Fritzing 见到
-    #   「外层铜组非空 ＋ 里面还套一层非空铜组」就当**两面都有铜** ⇒ 件放到背面（`bottom="true"`）时
-    #   整块铜（20 个盘 ＋ EPAD ＋ 9 圈）**正反两面各出一份** ✗（实测 Gerber：`copperTop.gtl`
-    #   里 U1 的 20 个盘、9 个圈、EPAD 全都在，坐标与底层一模一样 ✓）。
-    #   ⇒ 单层画法（与库里的 0603/0805 SMD 件同口径：`<g id="copper1">` ＋ `<g id="silkscreen">`）。
-    vo = THERMAL_VIA_DRILL + 2 * THERMAL_VIA_RING      # 铜盘外径 0.40
-    vr = (vo + THERMAL_VIA_DRILL) / 4.0                # 0.150 ⇒ 2r−stroke = 0.20 ✓
-    vw = (vo - THERMAL_VIA_DRILL) / 2.0                # 0.100
-    for k, (dx, dy) in enumerate(thermal_via_pts(EPAD_MM, EPAD_MM)):
-        L.append('<circle id="connector%dpad" connectorname="%s_VIA%d" cx="%.3f" '
-                 'cy="%.3f" r="%.3f" stroke="#F7BD13" stroke-width="%.3f" '
-                 'fill="none"/>\n'
-                 % (n + 1 + k, PAD_NAME, k + 1, dx, dy, vr, vw))
     L.append('  </g>\n')
     L.append('  <g id="silkscreen">\n')
     b = BODY_MM / 2.0
@@ -552,29 +508,11 @@ def fzp_xml():
         '    <pcbView><p layer="copper1" svgId="connector%dpad"/></pcbView>\n'
         '   </views>\n'
         '  </connector>\n' % (n, PAD_NAME, PAD_NAME, n, n, n, n))
-    # 热过孔：每个孔 = 一个连接器 —— ★ 只声明 copper1（单层 ✓ 2027-01-01 改，同上：声明两层
-    #   ⇒ Fritzing 当成两层都有铜 ⇒ 件放背面时正反各出一份 ✗）
-    via_pts = thermal_via_pts(EPAD_MM, EPAD_MM)
-    for k in range(len(via_pts)):
-        cid = n + 1 + k
-        conns.append(
-            '  <connector id="connector%d" name="%s_VIA%d" type="male">\n'
-            '   <description>thermal via %d of the exposed pad - same copper as the '
-            'exposed pad</description>\n'
-            '   <views><pcbView>\n'
-            '    <p layer="copper1" svgId="connector%dpad"/>\n'
-            '   </pcbView></views>\n'
-            '  </connector>\n' % (cid, PAD_NAME, k + 1, k + 1, cid))
-    # 总线：GND/VSS 引脚 + 散热盘 + 它自己的热过孔 —— **同一块铜 / 同一个网**
-    #   ★ 用户 2026-10-17 定：引脚里的 GND/VSS 都要与散热盘连上（与 BQ25570 同做法），
-    #     所以这里合为一条 GND 总线（原先“散热盘不进 GND 总线”那条对本品作废）。
+    # 总线：**不建**（AGENTS §5：裸露焊盘单独成网）。
+    #   原来有一条 `<bus id="GND">`（VSS 脚 ＋ 散热盘 ＋ 它自己的热过孔，2026-10-17 定）——
+    #   热过孔已挪到独立的 THT 件 `svg/ThermalPad-QFN20`，盘上没有热过孔了 ⇒
+    #   按 §5 回到「焊盘自己一个脚」的口径（fzp_check 那条闸门也是这个意思）。
     buses = []
-    gnd_pins = [i for i, nm in enumerate(PIN_NAMES) if nm in ("GND", "VSS")]
-    members = (["connector%d" % i for i in gnd_pins]
-               + ["connector%d" % n]
-               + ["connector%d" % (n + 1 + k) for k in range(len(via_pts))])
-    buses.append('  <bus id="GND">\n%s  </bus>\n'
-                 % "".join('   <nodeMember connectorId="%s"/>\n' % c for c in members))
     bus = ' <buses>\n%s </buses>\n' % "".join(buses)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -73,7 +73,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 
 ## 已有部件
 
-> 下表由 `fzpz/` 目录自动核对生成（196 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
+> 下表由 `fzpz/` 目录自动核对生成（197 个 `.fzpz`），全部部件源文件在 `svg/<部件>/` 下，生成脚本为 `gen_part.py` 等。
 
 | 部件 | 说明 | 交付物 |
 |---|---|---|
@@ -174,6 +174,7 @@ python tools/order_bins.py --write    # 排成 Core → 我们 7 个箱 → 其�
 | CH213 | **理想二极管芯片**（沁恒 `CH213` 家族，SOT23-3；面包板视图**本身就是 2.54 mm 插件** —— SOT-23 本体 ＋ 三个过孔焊盘；原理图 = 理想二极管符号，脚 `1`=GND、`2`=VO−（阴极）、`3`=VI+（阳极））。官方：`2.2–5.5 V`、典型 10 mV 开启、**17 mV @200 mA**、`Rds(on)` 84 mΩ、**关断反向漏 0.01 µA**、静态 3 µA、过流/短路 6 µs 限流＋过温保护。★ 件名取**家族名 `CH213`**（2026-12-14 用户："改成 CH213 吧，通用些"）⇒ `CH213C/D/E/F/K` 都用这一件；具体某颗的型号自己记在草图上。★ 防倒灌就用这件 ✓ | `fzpz/CH213.fzpz` |
 | PinHeader-1x2~1x10 | 2.54mm **1×N 公排针**（N = 2…10 共 9 档；直插；焊盘 φ2.0/孔 φ1.0，**1 脚 = 方环**；脚名 = `1`…`N`；几何出处 = Fritzing 核心库 3 脚 0.1in 公排针） | `fzpz/PinHeader-*.fzpz` |
 | NetLabel-Pad | 网络标签式接口焊盘：原理图显示信号名、PCB 为大圆通孔焊盘（φ3mm/孔φ1.2mm，可插 2.54 排针） | `fzpz/NetLabel-Pad.fzpz` |
+| ThermalPad-QFN20 | QFN20 的**散热盘底托**：1.65×1.65 mm 铜块 ＋ 3×3 个 Ø0.20 通孔热过孔（外径 Ø0.40、间距 0.50）。**放顶层、对准 QFN 的 EPAD** —— 芯片那面的 EPAD 焊盘在 QFN 件里，本件负责双面散热铜＋通孔（Fritzing 里同一个件做不到「引脚单面＋中心盘双面」，见 `svg/CH32V002F4U6/gen_part.py` 头注）。只有 icon + PCB 视图 | `fzpz/ThermalPad-QFN20.fzpz` |
 | NFC Coil | 13.56MHz NFC 感应线圈（PCB 螺旋，20mm、6 匝，通孔） | `fzpz/NFC-Coil.fzpz` |
 | PB86-A0 | PB86-A0 按键（黑/蓝/灰/绿/红/黄 6 色）。★ 2026-12-14：**红色那颗的 `moduleId` 改成干净的 `PB86-A0-RED`**（原来只有它是裸 `PB86-A0`，与文件名/标题都对不上 ⇒ Fritzing 里显示成 "PB86-A0" 而不是 "-RED"）；其余五色仍是导入时的 `PB86-A0-<COLOR>_<hash>_<n>`（可用 `tools/rename_moduleid.py --to …` 同样清掉） | `fzpz/PB86-A0-*.fzpz` |
 | PC817_SOP4 | Sharp PC817 光耦（SMD） | `fzpz/PC817_SOP4.fzpz` |

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- QFN20 THERMAL PAD -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3.00mm" height="3.00mm" viewBox="-1.5 -1.5 3 3">
+  <g id="copper1">
+<path d="M-0.825 -0.825 L0.825 -0.825 L0.825 0.825 L-0.825 0.825 Z M-0.600 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.600 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.600 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z" fill="#F7BD13" fill-rule="evenodd" stroke="none"/>
+    <g id="copper0">
+<path d="M-0.825 -0.825 L0.825 -0.825 L0.825 0.825 L-0.825 0.825 Z M-0.600 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 -0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.600 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 0.000 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.600 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M-0.100 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z M0.400 0.500 a0.100 0.100 0 1 0 0.200 0 a0.100 0.100 0 1 0 -0.200 0 Z" fill="#F7BD13" fill-rule="evenodd" stroke="none"/>
+<circle id="connector0pad" connectorname="VIA1" cx="-0.500" cy="-0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector1pad" connectorname="VIA2" cx="0.000" cy="-0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector2pad" connectorname="VIA3" cx="0.500" cy="-0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector3pad" connectorname="VIA4" cx="-0.500" cy="0.000" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector4pad" connectorname="VIA5" cx="0.000" cy="0.000" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector5pad" connectorname="VIA6" cx="0.500" cy="0.000" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector6pad" connectorname="VIA7" cx="-0.500" cy="0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector7pad" connectorname="VIA8" cx="0.000" cy="0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+<circle id="connector8pad" connectorname="VIA9" cx="0.500" cy="0.500" r="0.150" stroke="#F7BD13" stroke-width="0.100" fill="none"/>
+    </g>
+  </g>
+</svg>
