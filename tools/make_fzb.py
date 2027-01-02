@@ -88,6 +88,8 @@ SECTIONS = {
         ("显示 / LED 驱动", ["TM1637", "TM1638"]),
         ("网络", ["IP101GR", "H1102NLT"]),
         ("模拟开关 / 多路 / 光耦", ["CD74HC4067", "TS3A44159PWR", "PC817_SOP4"]),
+        # ★ 2027-01-02 加：散热盘（QFN 中心盘）—— 跟 QFN 芯片放一个箱，找 MCU 时顺手看得见
+        ("散热盘（QFN 中心盘）", ["ThermalPad-QFN20"]),
     ],
     "power": [
         ("DC-DC（降/升压）", ["ETA3425S2F", "SY8089", "SM5701", "RT6150AGQW",
@@ -111,7 +113,7 @@ SECTIONS = {
                        "WS2812B-1010-bare-1.27",
                        "WS2812B-5050-4x4", "3Pin-LED"]),
         ("传感器模块", ["INA226-R100", "INA226-R050", "INA226-R010"]),
-        ("感应 / 天线", ["NFC Coil"]),
+        ("感应 / 天线", ["NFC Coil", "NFC Coil (big bore)", "NFC Coil (tight 14.7)"]),
     ],
     "conn": [
         ("插座 / 连接器", ["TypeC16Pin", "USB-B01", "TypeC-4P-Adapter", "FPC-05F-12P-H15",
@@ -136,7 +138,7 @@ SECTIONS = {
                         "SH1.0-3P-cable-S-BLTR-NC", "SH1.0-3P-cable-S-BLTR-OUT-NC",
                         "SH1.0-3P-cable-S-BLTR-IN-NC"]),
         ("开关（拨动 / 滑动 / 轻触）", ["DPDT7x7-6P", "SK-12D02VG3", "DSIC01LS-P", "TS-D014",
-                                     "SMT-SW-PTS-820"]),
+                                     "SMT-SW-PTS-820", "MSK12C02"]),
         ("按键", ["PB86-A0-BLACK", "PB86-A0-BLUE", "PB86-A0-GRAY", "PB86-A0-GREEN",
                  "PB86-A0-RED", "PB86-A0-YELLOW"]),
         ("网络标签焊盘", ["NetLabel-Pad"]),
@@ -497,6 +499,22 @@ def check_sections():
                                     f"⇒ 应该写进 SECTIONS ✗")
     problems += [f"BIN_ONLY_SECTIONS: {l!r} 出现在多个小节里"
                  for l in sorted({l for l in all_bin_only if all_bin_only.count(l) > 1})]
+
+    # ★★ 2027-01-02 加（用户：「我没有找到 MSK12C02」「为什么不放入开关类里」）：
+    #   **本库的每一件都必须进我们自己的某个箱** ✗。上面那几段只查「SHEETS ↔ SECTIONS 自洽」✗ ——
+    #   一件**从没写进分组表**的零件，两边都没有 ⇒ 自洽得完美 ⇒ 一声不响地漏在 MINE 箱里 ✗
+    #   （2026-12-28 起就漏了 4 件：`MSK12C02`、两个线圈变体、`ThermalPad-QFN20`）✓
+    covered = {sub for _s, (_t, _c, items) in SHEETS.items() for sub, _l in items}
+    only_norm = {norm(l) for l in all_bin_only}
+    for fzp in sorted(SVG_DIR.rglob("part.*.fzp")):
+        rel = fzp.parent.relative_to(SVG_DIR).as_posix()
+        if rel in covered:
+            continue
+        rid = repo_module_id(fzp.parent)
+        if norm(rel) in only_norm or norm(rid or "") in only_norm:
+            continue
+        problems.append(f"件 {rel!r}（moduleId={rid}）**没进任何箱** ⇒ 加进 "
+                        f"make_preview.SHEETS ＋ make_fzb.SECTIONS（或 BIN_ONLY_SECTIONS）")
     return problems
 
 

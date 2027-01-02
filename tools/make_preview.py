@@ -60,6 +60,8 @@ SHEETS = {
         ("ATECC608B", "ATECC608B"),
         ("SAM8108", "SAM8108"), ("TM1637", "TM1637"), ("TM1638", "TM1638"),
         ("IP101GR", "IP101GR"), ("H1102NLT", "H1102NLT"), ("EC190708", "EC190708"),
+        # ★ 2027-01-02 加：散热盘（QFN 中心盘 / 改叫 HS_U1 的那件）—— 有 icon、有原理图符号
+        ("ThermalPad-QFN20", "ThermalPad-QFN20"),
     ]),
     "power": ("电源 / 充电 / 保护 / 电池", 5, [
         ("BQ25570", "BQ25570"),
@@ -84,7 +86,12 @@ SHEETS = {
         ("TX-AH-R900PNR", "TX-AH-R900PNR"), ("TXW8301", "TXW8301"),
         # 不收 `TX-AH-R900PNR_rev_1`（icon 与正版逐字节相同，摆两遍是噪声）、
         # 也不收 `T-Halow-RJ45`（那是 T-Halow-RJ45 仓的参考件，不属本库交付物）。
-        ("NFC-Coil", "NFC Coil"), ("WS2812B/5050", "WS2812B-5050"),
+        ("NFC-Coil", "NFC Coil"),
+        # 2027-01-02 加：**同族变体**（大空心 / 紧绕）—— 先前只建了件、没进分组表
+        #   ⇒ 件只躺在 MINE 箱（用户 2027-01-02：「我没有找到 MSK12C02」查出来的同一处毛病）
+        ("NFC-Coil-6T-I10p6", "NFC Coil (big bore)"),
+        ("NFC-Coil-6T-I14p7", "NFC Coil (tight 14.7)"),
+        ("WS2812B/5050", "WS2812B-5050"),
         ("WS2812B/2020", "WS2812B-2020"), ("WS2812B/1010", "WS2812B-1010"),
         # 2026-12-16 加：**裸片版**（没有转接板；直接焊在洞洞板 4 个孔上 ✓ 用户提）
         ("WS2812B/2020_bare", "WS2812B-2020-bare"),
@@ -179,6 +186,9 @@ SHEETS = {
         ("DPDT7x7-6P", "DPDT7x7-6P"), ("SK-12D02VG3", "SK-12D02VG3"),
         ("DSIC01LS-P", "DSIC01LS-P"), ("TS-D014", "TS-D014"),
         ("SMT-SW-PTS-820", "SMT-SW-PTS-820"),
+        # ★★ 2027-01-02 用户：「我没有找到 MSK12C02」—— 它 2026-12-28 就建了件、也进了 sketch，
+        #    却**从没写进分组表** ⇒ 元件箱里没有它、只能靠搜索 ✗ ⇒ 补进来（拨动开关那一节）
+        ("MSK12C02", "MSK12C02"),
         ("NetLabel-Pad", "NetLabel-Pad"),
         ("PB86-A0/black", "PB86-A0-BLACK"), ("PB86-A0/blue", "PB86-A0-BLUE"),
         ("PB86-A0/gray", "PB86-A0-GRAY"), ("PB86-A0/green", "PB86-A0-GREEN"),

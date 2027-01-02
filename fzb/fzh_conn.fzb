@@ -171,6 +171,9 @@
         <instance moduleIdRef="SMT-SW-PTS-820" path="C:/Users/huaru/Documents/Fritzing/parts/user/SMT-SW-PTS-820.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="MSK12C02" path="C:/Users/huaru/Documents/Fritzing/parts/user/MSK12C02.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="按键">
         <views>
             <iconView layer="icon">

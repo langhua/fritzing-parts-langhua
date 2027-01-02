@@ -143,5 +143,15 @@
         <instance moduleIdRef="PC817_9ee982c12a8813a71e233e10b9406004_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/PC817_9ee982c12a8813a71e233e10b9406004_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="__spacer__" modelIndex="3" path="散热盘（QFN 中心盘）">
+        <views>
+            <iconView layer="icon">
+                <geometry z="-1" x="-1" y="-1"/>
+            </iconView>
+        </views>
+        </instance>
+        <instance moduleIdRef="ThermalPad-QFN20" path="C:/Users/huaru/Documents/Fritzing/parts/user/ThermalPad-QFN20.fzp">
+            <views/>
+        </instance>
     </instances>
 </module>

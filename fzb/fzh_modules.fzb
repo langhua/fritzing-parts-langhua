@@ -131,6 +131,12 @@
         <instance moduleIdRef="NFC_Coil_20mm_6T_0p2_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/NFC_Coil_20mm_6T_0p2_1.fzp">
             <views/>
         </instance>
+        <instance moduleIdRef="NFC_Coil_6T_0p2_I10p6_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/NFC_Coil_6T_0p2_I10p6_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="NFC_Coil_6T_0p2_I14p7_1" path="C:/Users/huaru/Documents/Fritzing/parts/user/NFC_Coil_6T_0p2_I14p7_1.fzp">
+            <views/>
+        </instance>
         <instance moduleIdRef="__spacer__" modelIndex="3" path="开发板 / 模块（无预览图的本库件）">
         <views>
             <iconView layer="icon">

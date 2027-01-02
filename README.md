@@ -13,13 +13,13 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 下面几张图就是本库元件的**真实外观**（内容取自各部件 `svg.icon.*_icon.svg`，由
 `tools/make_preview.py` 自动拼版 —— 改了某个 icon，重跑一次脚本这些图就跟着更新）。
 每个格子按各自比例缩放到框内，格下的数字 = 该 icon 文件**自己声明**的尺寸。
-共 191 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
+共 195 个元件（含 `_rev_1` 等变体）；`FPC05-2H10PX`、`LM393-A3144-HALL-3PINS`
 没收录 —— 这两个的 icon 视图直接复用面包板 svg，没有独立 icon 文件（原因写在脚本里）。
 ★ `SYB-118` 自 2026-10-05 起**有自己的 icon** ✓（面包板图**右端切片** ✓：竖排 "SYB-118" 丝印 ＋ 两个安装孔 ✓，**方形 44.92 × 44.92 mm** ✓ —— 用户定"icon 应该是方的，不是长方形的" ✓），生成器 `svg/SYB-118/gen_icon.py` ✓。
 
 **芯片与接口 IC** —— MCU / USB-UART / 存储 / LED 驱动 / 网络
 
-[![芯片与接口 IC：CH340C/E/K/N/X、CH32V203C8T6、CH32V006F8P7/F8U7、CH347F/T、W25Q16JV、TM1637/1638 等](docs/preview/chips.svg)](docs/preview/chips.svg)
+[![芯片与接口 IC：CH340C/E/K/N/X、CH32V203C8T6、CH32V006F8P7/F8U7、CH347F/T、W25Q16JV、TM1637/1638、ThermalPad-QFN20 散热盘 等](docs/preview/chips.svg)](docs/preview/chips.svg)
 
 **电源 / 充电 / 保护 / 电池** —— 能量采集、DC-DC、LDO、充电 IC、锂电保护、电池
 
@@ -27,11 +27,11 @@ Fritzing / Inkscape 里的观感与可插性，仍要你自己拖进去看 ✓�
 
 **模块 / 开发板 / 显示 / 指示** —— WiFi、HaLow、NFC、WS2812B、TFT、霍尔、INA226 电流/电压模块
 
-[![模块与开发板：ESP-12F、ESP32-S3-WROOM-1、ESP32-S3-DevKitC-1、TX-AH-R900PNR、TXW8301、NFC Coil、**INA226-R100/R050/R010 电流/电压模块**、WS2812B、TFTSPI1.9in、**WCH-LinkE 调试器** 等](docs/preview/modules.svg)](docs/preview/modules.svg)
+[![模块与开发板：ESP-12F、ESP32-S3-WROOM-1、ESP32-S3-DevKitC-1、TX-AH-R900PNR、TXW8301、NFC Coil（含 big bore / tight 14.7 两个变体）、**INA226-R100/R050/R010 电流/电压模块**、WS2812B、TFTSPI1.9in、**WCH-LinkE 调试器** 等](docs/preview/modules.svg)](docs/preview/modules.svg)
 
 **连接器 / 开关 / 按键** —— Type-C、USB、FPC、RJ45、SMA、拨动开关、PB86-A0 六色
 
-[![连接器与开关：TypeC16Pin、USB-B01、FPC-05F-12P-H15、RJ45-8P8C、SMA-PJ1.7-L9.5、MX-1.25-3P-V、MX-1.25-2P-H、PH-2.0-3P-V、SH-1.0-3P-V、1×2~1×10 公排针、DPDT7x7-6P、SK-12D02VG3、PB86-A0 六色等](docs/preview/conn.svg)](docs/preview/conn.svg)
+[![连接器与开关：TypeC16Pin、USB-B01、FPC-05F-12P-H15、RJ45-8P8C、SMA-PJ1.7-L9.5、MX-1.25-3P-V、MX-1.25-2P-H、PH-2.0-3P-V、SH-1.0-3P-V、1×2~1×10 公排针、DPDT7x7-6P、SK-12D02VG3、MSK12C02、PB86-A0 六色等](docs/preview/conn.svg)](docs/preview/conn.svg)
 
 **无源件** —— SMD 电阻 10 种尺寸、**SMD 电容 0402/0603 ＋ 两块电容转接板（254 pF / 190 pF）**、**超容（法拉电容）0.47F/1.5F**、晶振、模压功率电感
 

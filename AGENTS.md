@@ -993,12 +993,26 @@
    `--clean-stray` 把 `.fzpz` 内部名的残留**移出** parts ✗ 不删 ✓）——「**执行过部署命令 ≠ Fritzing 里就是新的**」✗。
 3. **登记 `README.md` 的「已有部件」表** —— 一行「部件 | 说明 | 交付物」；
    该件所在分组有预览图时，**图的 caption 里也要点名**；
-4. **入元件箱**：`tools/make_preview.py` 的 `SHEETS` **和** `tools/make_fzb.py` 的 `SECTIONS`
-   都要加（两处必须盖住同一批件，脚本会自检）→ 重跑两个脚本（出预览 SVG + 7 个 `fzh_*.fzb`，并镜像到 `fzb/`）；
+4. **入元件箱（我们自己的箱 ✓，不许只躺 MINE）**：`tools/make_preview.py` 的 `SHEETS` **和**
+   `tools/make_fzb.py` 的 `SECTIONS` 都要加（两处必须盖住同一批件，脚本会自检）→ 重跑两个脚本
+   （出预览 SVG + 7 个 `fzh_*.fzb`，并镜像到 `fzb/`）；
+   ★★ **自己建的件一律进我们自己的 `fzh_*.fzb` 箱，并放进对的小节**（2027-01-02 用户定，原话：
+   「为什么不放入开关类里？这是咱们自己做的开关元件啊，你为什么这么乱放？建个规则吧，自己建的元件，
+   都放入咱们自己的库里，而不是什么 Mine 或其它，并放入正确分类中」✓）——
+   成因 `MSK12C02`（2026-12-28 建）／`NFC-Coil-6T-I10p6`／`NFC-Coil-6T-I14p7`／`ThermalPad-QFN20`
+   **四件只建了件、从没写进分组表** ⇒ 元件箱里没有、只在 `MINE` 里躺着（用户 2027-01-02：
+   「我没有找到 MSK12C02」）✗。
+   ★ 判据（`make_fzb.py` 的 `check_sections()`，绑定 G7）：**逐件点名**——
+   `svg/**/part.*.fzp` 里每一件都必须落在 `SECTIONS` 或 `BIN_ONLY_SECTIONS` 里，
+   漏一件就 FAIL（"件 X（moduleId=…）没进任何箱"）✓。
    ★★ **只加 `SHEETS` ⇒ 元件箱里没有它 ⇒ 用户只能靠搜索找**（2026-12-14 用户原话「为什么要搜索才能看到？
    之前的元件也有这个问题」，`BAT54C-Ada7510`/`PMOS-Ada7510`/`IdealDiode-Ada7510` 三件都栽在只做了一半 ✗）。
    ⇒ 现在有闸门 **G7 元件箱小节覆盖**（`run_checks.py`，跑 `make_fzb.py --list`；只读、不写文件 ✓）：
    漏一个零件就 FAIL ✓，不用再靠"记得手动跑 make_fzb"✗。
+   ★ 小节怎么选（2027-01-02）：按**功能/用法**归位，跟用户找它的心智走 ——
+   滑动开关 `MSK12C02` → `conn` 箱「开关（拨动 / 滑动 / 轻触）」✓；
+   同族线圈变体 → `modules` 箱「感应 / 天线」（与 `NFC Coil` 同节）✓；
+   散热盘 `ThermalPad-QFN20` → `chips` 箱「散热盘（QFN 中心盘）」(跟 QFN 芯片同箱，找 MCU 顺手看得见) ✓。
    ★ **本库有件、但拼不进预览图**（icon 视图复用面包板 svg，如 `FPC05-2H10PX`）时：
    它进不了 `SECTIONS`（那套表按 `SHEETS` 分组校验）⇒ 写进 **`BIN_ONLY_SECTIONS`** ✓
    （2026-12-14 加：`FPC05-2H10PX` / `T-Halow-RJ45` / `TX-AH-R900PNR rev.1` / `LM393-A3144-HALL-3PINS`
