@@ -42,6 +42,14 @@
    </layers>
   </iconView>
  </views>
+ <buses>
+  <bus id="SHELL">
+   <nodeMember connectorId="connector3"/>
+   <nodeMember connectorId="connector4"/>
+   <nodeMember connectorId="connector5"/>
+   <nodeMember connectorId="connector6"/>
+  </bus>
+ </buses>
  <connectors>
   <connector id="connector0" name="1" type="male">
    <description>pin 1 = throw A (pin 1, right signal pad)</description>
@@ -96,6 +104,30 @@
     </schematicView>
     <pcbView>
      <p layer="copper1" svgId="connector3pin"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="4" type="male">
+   <description>shell / shield tab (same metal frame as connector3)</description>
+   <views>
+    <pcbView>
+     <p layer="copper1" svgId="connector4pin"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="4" type="male">
+   <description>shell / shield tab (same metal frame as connector3)</description>
+   <views>
+    <pcbView>
+     <p layer="copper1" svgId="connector5pin"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="4" type="male">
+   <description>shell / shield tab (same metal frame as connector3)</description>
+   <views>
+    <pcbView>
+     <p layer="copper1" svgId="connector6pin"/>
     </pcbView>
    </views>
   </connector>

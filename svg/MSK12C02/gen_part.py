@@ -10,9 +10,12 @@ Source: SHOUHAN MSK12C02 datasheet (LCSC C431540 / C431541).
   * The PCB footprint needs two dia 0.9 mm non-plated holes at those peg spots;
     the board generator adds them as HoleModuleID holes (H3/H4).
 
-Only one of the 4 shell pads is exposed as connector3 ("4") -- the frame ties
-all four together.  The other three are drawn as plain copper pads so they can
-still be soldered and the router keeps clear of them.
+Only one of the 4 shell pads is exposed as connector3 ("4") in the schematic and
+breadboard views -- the frame ties all four together, so wiring that one pin
+grounds the whole shell.  Since 2027-01-02 the other three pads are connectors
+too (connector4..6, PCB view only) and all four sit in one `<bus id="SHELL">`
+(user: "the four corner pads are one bus"), so the PCB knows they are the same
+net and only one of them needs copper.
 """
 import os
 import zipfile
@@ -27,6 +30,12 @@ CONN = [
     (2, "3", "throw B (pin 3, left signal pad)"),
     (3, "4", "shell / shield tabs (4 pads, tied together)"),
 ]
+
+# ★ 2027-01-02（用户：「那四个角的脚，是一个 bus 的」）：4 只壳脚 = 同一块导电金属壳
+#   ⇒ 4 只都建成 connector ＋ 同一 `<bus id="SHELL">`；**只有 connector3 带原理图/面包板视图**
+#   （原理图仍然只有 1 只壳脚，接它一只就等于接了整片壳 ✓），另外 3 只只在 PCB 上，
+#   靠 bus 继承同一个网名（同 `ThermalPad-QFN20` 的 EPAD_VIA2..9 那套 ✓）。
+SHELL_CONNS = [3, 4, 5, 6]
 
 ICON_LABEL = "SW"
 TITLE = "MSK12C02 Slide Switch (SPDT, 7-pad SMD, 8.0x2.85x1.4 mm)"
@@ -134,18 +143,13 @@ def gen_schematic_svg():
 # ------------------------------------------------------------------------ pcb
 def gen_pcb_svg():
     """Footprint from the MSK12C02 datasheet recommended PCB layout (mm)."""
-    pads, plain, silk = [], [], []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            x = CX + sx * TAB_X - TAB_W / 2
-            y = CY + sy * TAB_Y - TAB_H / 2
-            if sx == -1 and sy == -1:
-                pads.append('<rect id="connector3pin" connectorname="4" x="%.3f" y="%.3f" '
-                            'width="%.2f" height="%.2f" fill="#F7BD13" stroke="none"/>'
-                            % (x, y, TAB_W, TAB_H))
-            else:
-                plain.append('<rect x="%.3f" y="%.3f" width="%.2f" height="%.2f" '
-                             'fill="#F7BD13" stroke="none"/>' % (x, y, TAB_W, TAB_H))
+    pads, silk = [], []
+    for k, (sx, sy) in enumerate([(sx, sy) for sx in (-1, 1) for sy in (-1, 1)]):
+        x = CX + sx * TAB_X - TAB_W / 2
+        y = CY + sy * TAB_Y - TAB_H / 2
+        pads.append('<rect id="connector%dpin" connectorname="4" x="%.3f" y="%.3f" '
+                    'width="%.2f" height="%.2f" fill="#F7BD13" stroke="none"/>'
+                    % (SHELL_CONNS[k], x, y, TAB_W, TAB_H))
     for num, dx in SIG:
         cn = {"1": 0, "2": 1, "3": 2}[num]
         x = CX + dx - SIG_W / 2
@@ -170,7 +174,6 @@ def gen_pcb_svg():
             'viewBox="0 0 12.0 12.0">\n'
             '  <g id="copper1">\n    <g id="copper0"/>\n'
             '    ' + "\n    ".join(pads) + '\n'
-            '    ' + "\n    ".join(plain) + '\n'
             '  </g>\n'
             '  <g id="silkscreen">\n    ' + "\n    ".join(silk) + '\n  </g>\n'
             '</svg>\n')
@@ -190,6 +193,17 @@ def gen_fzp():
             '   </views>\n'
             '  </connector>'
             % (cn, esc(num), esc(num), esc(desc), cn, cn, cn, cn))
+    # ★ 2027-01-02：壳的另一半（3 只）—— 只在 PCB 上出现，与 connector3 同一条 <bus id="SHELL">
+    for cn in SHELL_CONNS[1:]:
+        conns.append(
+            '  <connector id="connector%d" name="4" type="male">\n'
+            '   <description>shell / shield tab (same metal frame as connector3)</description>\n'
+            '   <views>\n'
+            '    <pcbView>\n     <p layer="copper1" svgId="connector%dpin"/>\n    </pcbView>\n'
+            '   </views>\n'
+            '  </connector>' % (cn, cn))
+    shell_members = "".join('   <nodeMember connectorId="connector%d"/>\n' % k
+                            for k in SHELL_CONNS)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<module fritzingVersion="1.0.3" moduleId="%s">\n'
             ' <version>1</version>\n <date>2026-12-28</date>\n'
@@ -209,9 +223,10 @@ def gen_fzp():
             '    <layer layerId="copper1"/>\n    <layer layerId="silkscreen"/>\n   </layers>\n  </pcbView>\n'
             '  <iconView>\n   <layers image="icon/%s_icon.svg">\n'
             '    <layer layerId="icon"/>\n   </layers>\n  </iconView>\n'
-            ' </views>\n <connectors>\n%s\n </connectors>\n</module>\n'
+            ' </views>\n <buses>\n  <bus id="SHELL">\n%s  </bus>\n </buses>\n'
+            ' <connectors>\n%s\n </connectors>\n</module>\n'
             % (PART_ID, LABEL, TITLE, PACKAGE, FAMILY, PART_ID, PART_ID, PART_ID, PART_ID,
-               "\n".join(conns)))
+               shell_members, "\n".join(conns)))
 
 
 def main():

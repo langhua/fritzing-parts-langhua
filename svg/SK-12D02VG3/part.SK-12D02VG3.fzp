@@ -42,6 +42,12 @@
    </layers>
   </iconView>
  </views>
+ <buses>
+  <bus id="SHELL">
+   <nodeMember connectorId="connector3"/>
+   <nodeMember connectorId="connector4"/>
+  </bus>
+ </buses>
  <connectors>
   <connector id="connector0" name="1" type="male">
    <description>pin 1 = SPDT terminal (throw)</description>

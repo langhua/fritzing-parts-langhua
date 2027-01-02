@@ -313,6 +313,13 @@ def gen_fzp():
             f'    <layer layerId="silkscreen"/>\n   </layers>\n  </pcbView>\n'
             f'  <iconView>\n   <layers image="icon/{PART_ID}_icon.svg">\n'
             f'    <layer layerId="icon"/>\n   </layers>\n  </iconView>\n </views>\n'
+            # ★ 2027-01-02（用户：「4、5 脚是在一个 bus 的，实物是导电的金属壳，接一个即可」）：
+            #   4/5 是同一片金属壳上的两个固定脚 ⇒ 同一条 `<bus id="SHELL">`
+            #   ⇒ 原理图画一只、接一只就够 ✓；PCB 两只盘都还是同一个网 ✓
+            f' <buses>\n  <bus id="SHELL">\n'
+            f'   <nodeMember connectorId="connector3"/>\n'
+            f'   <nodeMember connectorId="connector4"/>\n'
+            f'  </bus>\n </buses>\n'
             f' <connectors>\n' + "\n".join(conns) + '\n </connectors>\n</module>\n')
 
 
